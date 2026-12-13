@@ -1,0 +1,41 @@
+{
+  "total_records": 441,
+  "truth_rows": 441,
+  "customer_companies": 60,
+  "lead_companies": 24,
+  "identity_records": 304,
+  "record_types": {
+    "order": 110,
+    "enquiry": 40,
+    "session": 86,
+    "gst": 103,
+    "udyam": 51,
+    "job_post": 23,
+    "tender": 28
+  },
+  "nonempty_gstins": 403,
+  "invalid_gstins": 0,
+  "missing_gstins": 38,
+  "missing_phones": 31,
+  "missing_emails": 21,
+  "cross_company_shared_phone_values": 6,
+  "cross_company_shared_ip_values": 6,
+  "companies_with_branch_gstin_records": 17,
+  "companies_with_name_variations": 63,
+  "records_csv_contains_company_id": false,
+  "naive_baseline": {
+    "identity_records": 304,
+    "true_pairs": 499,
+    "predicted_pairs": 10433,
+    "total_pairs": 46056,
+    "tp": 499,
+    "fp": 9934,
+    "fn": 0,
+    "tn": 35623,
+    "match_rate": 1.0,
+    "false_merge_rate": 0.952171,
+    "precision": 0.047829,
+    "recall": 1.0,
+    "f1": 0.091292
+  }
+}

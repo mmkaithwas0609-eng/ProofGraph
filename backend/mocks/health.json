@@ -1,0 +1,6 @@
+{
+  "db": true,
+  "records": 3000,
+  "accounts": 550,
+  "dataset_seed": 10
+}

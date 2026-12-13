@@ -1,0 +1,282 @@
+{
+  "110001": {
+    "district": "New Delhi",
+    "state": "Delhi"
+  },
+  "110002": {
+    "district": "Delhi",
+    "state": "Delhi"
+  },
+  "110003": {
+    "district": "Delhi",
+    "state": "Delhi"
+  },
+  "110004": {
+    "district": "Delhi",
+    "state": "Delhi"
+  },
+  "110006": {
+    "district": "New Delhi",
+    "state": "Delhi"
+  },
+  "110017": {
+    "district": "South Delhi",
+    "state": "Delhi"
+  },
+  "110020": {
+    "district": "New Delhi",
+    "state": "Delhi"
+  },
+  "122001": {
+    "district": "Kolkata",
+    "state": "West Bengal"
+  },
+  "201301": {
+    "district": "Gautam Buddha Nagar",
+    "state": "Uttar Pradesh"
+  },
+  "208001": {
+    "district": "Kanpur Nagar",
+    "state": "Uttar Pradesh"
+  },
+  "215001": {
+    "district": "Nagpur",
+    "state": "Maharashtra"
+  },
+  "215002": {
+    "district": "Nagpur",
+    "state": "Maharashtra"
+  },
+  "220001": {
+    "district": "Jaipur",
+    "state": "Rajasthan"
+  },
+  "226001": {
+    "district": "Lucknow",
+    "state": "Uttar Pradesh"
+  },
+  "226002": {
+    "district": "Kanpur",
+    "state": "Uttar Pradesh"
+  },
+  "302001": {
+    "district": "Jaipur",
+    "state": "Rajasthan"
+  },
+  "380001": {
+    "district": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  "380015": {
+    "district": "Ahmedabad",
+    "state": "Gujarat"
+  },
+  "400001": {
+    "district": "Mumbai",
+    "state": "Maharashtra"
+  },
+  "400002": {
+    "district": "Mumbai",
+    "state": "Maharashtra"
+  },
+  "400003": {
+    "district": "Mumbai",
+    "state": "Maharashtra"
+  },
+  "400004": {
+    "district": "Mumbai",
+    "state": "Maharashtra"
+  },
+  "400093": {
+    "district": "Mumbai",
+    "state": "Maharashtra"
+  },
+  "411001": {
+    "district": "Pune",
+    "state": "Maharashtra"
+  },
+  "411002": {
+    "district": "Pune",
+    "state": "Maharashtra"
+  },
+  "411005": {
+    "district": "Pune",
+    "state": "Maharashtra"
+  },
+  "411007": {
+    "district": "Pune",
+    "state": "Maharashtra"
+  },
+  "411026": {
+    "district": "Pune",
+    "state": "Maharashtra"
+  },
+  "411057": {
+    "district": "Pune",
+    "state": "Maharashtra"
+  },
+  "422001": {
+    "district": "Nashik",
+    "state": "Maharashtra"
+  },
+  "440001": {
+    "district": "Nagpur",
+    "state": "Maharashtra"
+  },
+  "452001": {
+    "district": "Nagpur",
+    "state": "Maharashtra"
+  },
+  "500001": {
+    "district": "Hyderabad",
+    "state": "Telangana"
+  },
+  "500002": {
+    "district": "Hyderabad",
+    "state": "Telangana"
+  },
+  "500003": {
+    "district": "Hyderabad",
+    "state": "Telangana"
+  },
+  "500004": {
+    "district": "Hyderabad",
+    "state": "Telangana"
+  },
+  "500032": {
+    "district": "Hyderabad",
+    "state": "Telangana"
+  },
+  "500081": {
+    "district": "Hyderabad",
+    "state": "Telangana"
+  },
+  "506001": {
+    "district": "Warangal",
+    "state": "Telangana"
+  },
+  "522001": {
+    "district": "Indore",
+    "state": "Madhya Pradesh"
+  },
+  "560001": {
+    "district": "Bengaluru Urban",
+    "state": "Karnataka"
+  },
+  "560011": {
+    "district": "Bengaluru Urban",
+    "state": "Karnataka"
+  },
+  "560029": {
+    "district": "Bengaluru Urban",
+    "state": "Karnataka"
+  },
+  "560033": {
+    "district": "Bengaluru Urban",
+    "state": "Karnataka"
+  },
+  "560044": {
+    "district": "Tumkur",
+    "state": "Karnataka"
+  },
+  "560058": {
+    "district": "Bengaluru Urban",
+    "state": "Karnataka"
+  },
+  "560063": {
+    "district": "Tumkur",
+    "state": "Karnataka"
+  },
+  "560073": {
+    "district": "Bengaluru Urban",
+    "state": "Karnataka"
+  },
+  "560092": {
+    "district": "Bengaluru Urban",
+    "state": "Karnataka"
+  },
+  "560100": {
+    "district": "Bengaluru Urban",
+    "state": "Karnataka"
+  },
+  "570001": {
+    "district": "Mysuru",
+    "state": "Karnataka"
+  },
+  "570016": {
+    "district": "Mysuru",
+    "state": "Karnataka"
+  },
+  "575001": {
+    "district": "Dakshina Kannada",
+    "state": "Karnataka"
+  },
+  "580020": {
+    "district": "Dharwad",
+    "state": "Karnataka"
+  },
+  "590001": {
+    "district": "Belagavi",
+    "state": "Karnataka"
+  },
+  "600001": {
+    "district": "Chennai",
+    "state": "Tamil Nadu"
+  },
+  "600002": {
+    "district": "Chennai",
+    "state": "Tamil Nadu"
+  },
+  "600003": {
+    "district": "Chennai",
+    "state": "Tamil Nadu"
+  },
+  "600004": {
+    "district": "Chennai",
+    "state": "Tamil Nadu"
+  },
+  "600032": {
+    "district": "Chennai",
+    "state": "Tamil Nadu"
+  },
+  "600058": {
+    "district": "Chennai",
+    "state": "Tamil Nadu"
+  },
+  "625001": {
+    "district": "Madurai",
+    "state": "Tamil Nadu"
+  },
+  "641001": {
+    "district": "Coimbatore",
+    "state": "Tamil Nadu"
+  },
+  "641021": {
+    "district": "Coimbatore",
+    "state": "Tamil Nadu"
+  },
+  "682001": {
+    "district": "Ernakulam",
+    "state": "Kerala"
+  },
+  "682030": {
+    "district": "Ernakulam",
+    "state": "Kerala"
+  },
+  "688001": {
+    "district": "Jaipur",
+    "state": "Rajasthan"
+  },
+  "695001": {
+    "district": "Bhopal",
+    "state": "Madhya Pradesh"
+  },
+  "700001": {
+    "district": "Kolkata",
+    "state": "West Bengal"
+  },
+  "700091": {
+    "district": "Kolkata",
+    "state": "West Bengal"
+  }
+}

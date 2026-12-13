@@ -1,0 +1,6 @@
+{
+  "Drone build": ["Frame", "Motors", "ESCs", "Flight controller", "LiPo battery", "Propellers", "GPS module", "Radio receiver"],
+  "AMR build": ["Chassis", "Drive motors", "LiDAR sensor", "Camera module", "Battery pack", "Motor controller", "Computer unit", "Emergency stop", "Wheels and tires", "Safety bumper"],
+  "3D-printer farm": ["Printer frame", "Print head", "Extruder", "Build plate", "Filament spool", "Stepper motors", "Controller board", "Power supply", "Cooling fans"],
+  "Factory automation": ["PLC controller", "Conveyor belt", "Robotic arm", "Sensors", "HMI panel", "Pneumatic actuators", "Safety interlocks", "Power supply unit", "Network switch", "Status lights"]
+}

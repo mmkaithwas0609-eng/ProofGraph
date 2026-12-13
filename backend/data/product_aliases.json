@@ -1,0 +1,22 @@
+{
+  "_note": "M4 adapter: maps M1 generator product names to M2 builds.json part names. Delete this file once M1 and M2 use the same names. Parts with no close match (servo motor, wheel encoder) keep their own name and do not count toward a build.",
+  "flight controller": "Flight controller",
+  "LiPo battery": "LiPo battery",
+  "frame": "Frame",
+  "motors": "Motors",
+  "ESC": "ESCs",
+  "GPS module": "GPS module",
+  "motor driver": "Motor controller",
+  "LiDAR": "LiDAR sensor",
+  "battery pack": "Battery pack",
+  "controller": "Computer unit",
+  "stepper motor": "Stepper motors",
+  "hotend": "Print head",
+  "extruder": "Extruder",
+  "print bed": "Build plate",
+  "controller board": "Controller board",
+  "PLC": "PLC controller",
+  "proximity sensor": "Sensors",
+  "HMI": "HMI panel",
+  "conveyor belt": "Conveyor belt"
+}

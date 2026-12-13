@@ -1,0 +1,117 @@
+[
+  {
+    "a": {
+      "record_id": "R00024",
+      "type": "order",
+      "summary": "order: Helis Robotics Private Limited (accounts@helios43.in, PIN 560071)"
+    },
+    "b": {
+      "record_id": "R00025",
+      "type": "order",
+      "summary": "order: HELIOS ROBOTICS PRIVATE LIMITED (GSTIN 29CEDCT7727N1ZB, accounts@helios43.in, PIN 560058)"
+    },
+    "probability": 0.982,
+    "points": 1.5,
+    "evidence": {
+      "strong": [],
+      "weak": [
+        "same company email domain (helios43.in)",
+        "similar names ('helis robotics' ~ 'helios robotics', 0.94)",
+        "shared IP (10.20.1.5)"
+      ],
+      "against": []
+    }
+  },
+  {
+    "a": {
+      "record_id": "R00024",
+      "type": "order",
+      "summary": "order: Helis Robotics Private Limited (accounts@helios43.in, PIN 560071)"
+    },
+    "b": {
+      "record_id": "R00027",
+      "type": "session",
+      "summary": "session: Helios Robotics Private Limited (GSTIN 29CEDCT7727N1ZB, user3@helios43.in, PIN 560073)"
+    },
+    "probability": 0.982,
+    "points": 1.5,
+    "evidence": {
+      "strong": [],
+      "weak": [
+        "same company email domain (helios43.in)",
+        "similar names ('helis robotics' ~ 'helios robotics', 0.94)",
+        "shared IP (10.20.1.5)"
+      ],
+      "against": []
+    }
+  },
+  {
+    "a": {
+      "record_id": "R00024",
+      "type": "order",
+      "summary": "order: Helis Robotics Private Limited (accounts@helios43.in, PIN 560071)"
+    },
+    "b": {
+      "record_id": "R00028",
+      "type": "session",
+      "summary": "session: Helios Robotics Private Limited (GSTIN 29CEDCT7727N1ZB, user9@helios43.in, PIN 560100)"
+    },
+    "probability": 0.982,
+    "points": 1.5,
+    "evidence": {
+      "strong": [],
+      "weak": [
+        "same company email domain (helios43.in)",
+        "similar names ('helis robotics' ~ 'helios robotics', 0.94)",
+        "shared IP (10.20.1.5)"
+      ],
+      "against": []
+    }
+  },
+  {
+    "a": {
+      "record_id": "R00024",
+      "type": "order",
+      "summary": "order: Helis Robotics Private Limited (accounts@helios43.in, PIN 560071)"
+    },
+    "b": {
+      "record_id": "R00029",
+      "type": "gst",
+      "summary": "gst: Helios Robotics Private Limited (GSTIN 29CEDCT7727N1ZB, accounts@helios43.in, PIN 560058)"
+    },
+    "probability": 0.982,
+    "points": 1.5,
+    "evidence": {
+      "strong": [],
+      "weak": [
+        "same company email domain (helios43.in)",
+        "similar names ('helis robotics' ~ 'helios robotics', 0.94)",
+        "shared IP (10.20.1.5)"
+      ],
+      "against": []
+    }
+  },
+  {
+    "a": {
+      "record_id": "R00052",
+      "type": "enquiry",
+      "summary": "enquiry: Srya Automation Private Limited (aditya.patel645@gmail.com, PIN 175001)"
+    },
+    "b": {
+      "record_id": "R00062",
+      "type": "session",
+      "summary": "session: Surya Automation LLP (GSTIN 29WPTCO7925N1ZT, user8@aadhya201.in, PIN 570016)"
+    },
+    "probability": 0.9526,
+    "points": 1.5,
+    "evidence": {
+      "strong": [
+        "same phone (8090095659)"
+      ],
+      "weak": [
+        "similar names ('srya automation' ~ 'surya automation', 0.92)"
+      ],
+      "against": []
+    }
+  }
+]
