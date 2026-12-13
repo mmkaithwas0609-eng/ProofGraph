@@ -12,7 +12,7 @@ export const USE_MOCKS = true;
 
 const STORAGE_KEY = 'proofgraph.useMocks';
 const env = import.meta.env || {};
-export const API_URL = env.VITE_API_URL || 'http://localhost:8000';
+export const API_URL = env.VITE_API_URL || '';
 export const TIMEOUTS = { read: 1800, write: 20000, regenerate: 90000 };
 
 export function usingMocks() {

@@ -69,6 +69,14 @@ cd backend && python -m pytest -q       # 55 tests: M1 15, M2 27, M4 13
 cd frontend && npm test                  # 80 tests (M3)
 ```
 
+## Deploy on Vercel
+
+Deploy the repository root; `vercel.json` builds the FastAPI backend and Vite frontend as separate services and routes `/api/*` to the backend. Set `DATABASE_URL` in the Vercel project environment to the Supabase PostgreSQL transaction-pooler connection string with SSL enabled. The backend creates its tables and loads the shipped synthetic dataset the first time the database is empty. Review labels, erasures and regenerated datasets are then persisted in PostgreSQL.
+
+For the optional browser Supabase client, also set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel's project environment. Local values go in `frontend/.env.local`; use `frontend/.env.example` as a template. These `VITE_` values are public in the browser bundle: never put a Supabase secret/service-role key in them.
+
+Do not commit the database connection string or `.env.local`. Local development continues to use `backend/data/proofgraph.db`.
+
 ## Demo controls
 
 | Want | Do |

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { API_URL, TIMEOUTS, USE_MOCKS, api, setUseMocks, shape, usingMocks } from '../src/api.js';
+import { TIMEOUTS, USE_MOCKS, api, setUseMocks, shape, usingMocks } from '../src/api.js';
 import { mockApi, normaliseName, resetMocks, scoreClaim } from '../src/mocks/mockApi.js';
 import { ago, inr, isPin, mergeGates, pct, typeName } from '../src/format.js';
 import { addRecent, getRecents } from '../src/recents.js';
@@ -71,7 +71,7 @@ describe('live mode', () => {
 
   it('sends the section 6 paths, queries and bodies', async () => {
     const fetch = vi.fn((url) => {
-      const path = new URL(url).pathname;
+      const path = new URL(url, 'http://localhost').pathname;
       const name = path.includes('account') ? 'account' : path.includes('label') ? 'metrics' : path.includes('person') ? 'people' : path.split('/')[2];
       return reply(name === 'privacy' ? CONTRACT.receipt : CONTRACT[name] || {});
     });
@@ -84,7 +84,11 @@ describe('live mode', () => {
     await api.labelPair('R_1', 'R_2', 'same');
     await api.erasePerson('P_031');
     await api.regenerate({ seed: 7, companies: 60, noise: 0.3 });
-    const urls = fetch.mock.calls.map(([u]) => u.replace(API_URL, ''));
+    expect(fetch.mock.calls.every(([url]) => url.startsWith('/api/'))).toBe(true);
+    const urls = fetch.mock.calls.map(([url]) => {
+      const parsed = new URL(url, 'http://localhost');
+      return `${parsed.pathname}${parsed.search}`;
+    });
     expect(urls).toEqual([
       '/api/search?q=A+%26+B', '/api/account/A_017?days_ahead=30', '/api/account/A_017',
       '/api/territory?pin=560058&build=Drone+build', '/api/privacy/person?q=rahul',

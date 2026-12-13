@@ -219,7 +219,7 @@ describe('backend down', () => {
 describe('live writes', () => {
   beforeEach(() => setUseMocks(false));
   const server = (failing) => vi.fn((url, init) => {
-    const path = new URL(url).pathname;
+    const path = new URL(url, 'http://localhost').pathname;
     if (init.method === 'POST' && failing) return Promise.resolve(new Response('{}', { status: 500 }));
     const body = path === '/api/review' ? CONTRACT.review : path === '/api/privacy/person' ? CONTRACT.people
       : path === '/api/privacy/erase' ? CONTRACT.receipt : path === '/api/health' ? CONTRACT.health : CONTRACT.metrics;

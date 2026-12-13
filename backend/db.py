@@ -1,9 +1,9 @@
-"""M4 - SQLite storage, the M1 -> M2 record adapter, and the cached engine state.
+"""M4 - SQL storage, the M1 -> M2 record adapter, and the cached engine state.
 
-One SQLite file (data/proofgraph.db) holds the raw records, the answer key,
-review labels, deletion receipts and a summary of the resolved accounts.
-Everything the API serves is rebuilt from it by Store.rebuild(), which runs at
-start-up and after every label, erasure or new dataset.
+Local development uses data/proofgraph.db. When DATABASE_URL is set, the same
+tables are stored in PostgreSQL for durable deployments. Everything the API
+serves is rebuilt from storage at start-up and after every label, erasure or
+new dataset.
 """
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ ALIASES = _load_json("product_aliases.json")
 PRICES = _load_json("prices.json")
 
 
-# ------------------------------------------------------------------ SQLite
+# ------------------------------------------------------------------ storage
 
 SCHEMA = f"""
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -62,7 +62,64 @@ CREATE TABLE IF NOT EXISTS accounts (account_id TEXT PRIMARY KEY, legal_name TEX
 """
 
 
-def connect() -> sqlite3.Connection:
+class PostgresConnection:
+    """Keep the small sqlite-style connection API used by this module."""
+
+    def __init__(self, connection) -> None:
+        self._connection = connection
+        self._lock = threading.RLock()
+        self._transactions = []
+
+    def execute(self, query: str, parameters=()):
+        with self._lock:
+            return self._connection.execute(query.replace("?", "%s"), parameters)
+
+    def executemany(self, query: str, parameters):
+        with self._lock:
+            cursor = self._connection.cursor()
+            return cursor.executemany(query.replace("?", "%s"), parameters)
+
+    def __enter__(self):
+        self._lock.acquire()
+        try:
+            transaction = self._connection.transaction()
+            transaction.__enter__()
+            self._transactions.append(transaction)
+        except Exception:
+            self._lock.release()
+            raise
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        transaction = self._transactions.pop()
+        try:
+            return transaction.__exit__(exc_type, exc_value, traceback)
+        finally:
+            self._lock.release()
+
+
+def connect() -> sqlite3.Connection | PostgresConnection:
+    database_url = os.environ.get("DATABASE_URL")
+    if database_url:
+        import psycopg
+        from psycopg.rows import dict_row
+
+        raw_connection = psycopg.connect(
+            database_url,
+            row_factory=dict_row,
+            autocommit=True,
+            connect_timeout=10,
+            prepare_threshold=None,
+        )
+        con = PostgresConnection(raw_connection)
+        for statement in SCHEMA.split(";"):
+            if statement.strip():
+                con.execute(statement)
+        return con
+
+    if os.environ.get("VERCEL") == "1":
+        raise RuntimeError("DATABASE_URL must be configured for the Vercel deployment.")
+
     DATA.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB_PATH, check_same_thread=False)
     con.row_factory = sqlite3.Row
@@ -75,8 +132,8 @@ def _read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def load_dataset(con: sqlite3.Connection, records: list[dict], truth: list[dict], info: dict) -> None:
-    """Replace the dataset in SQLite. Labels and receipts belong to the old data, so they go too."""
+def load_dataset(con: sqlite3.Connection | PostgresConnection, records: list[dict], truth: list[dict], info: dict) -> None:
+    """Replace the dataset. Labels and receipts belong to the old data, so they go too."""
     with con:
         for table in ("records", "truth", "labels", "receipts", "accounts"):
             con.execute(f"DELETE FROM {table}")
@@ -86,17 +143,28 @@ def load_dataset(con: sqlite3.Connection, records: list[dict], truth: list[dict]
         )
         con.executemany("INSERT INTO truth VALUES (?, ?)", [(t["record_id"], t["company_id"]) for t in truth])
         old = con.execute("SELECT value FROM meta WHERE key = 'version'").fetchone()
-        version = int(old[0]) + 1 if old else 1
+        version = int(old["value"]) + 1 if old else 1
         for key, value in {**info, "receipt_counter": 0, "version": version}.items():
-            con.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (key, str(value)))
+            set_meta(con, key, str(value))
 
 
-def load_csv_if_empty(con: sqlite3.Connection) -> None:
-    if con.execute("SELECT COUNT(*) FROM records").fetchone()[0] == 0:
-        load_dataset(con, _read_csv(RECORDS_CSV), _read_csv(TRUTH_CSV), DEFAULT_DATASET)
+def load_csv_if_empty(con: sqlite3.Connection | PostgresConnection) -> None:
+    with con:
+        if isinstance(con, PostgresConnection):
+            con.execute("LOCK TABLE records IN EXCLUSIVE MODE")
+        count = con.execute("SELECT COUNT(*) AS record_count FROM records").fetchone()["record_count"]
+        if count == 0:
+            load_dataset(con, _read_csv(RECORDS_CSV), _read_csv(TRUTH_CSV), DEFAULT_DATASET)
 
 
-def meta(con: sqlite3.Connection, key: str, default=None):
+def set_meta(con: sqlite3.Connection | PostgresConnection, key: str, value: str) -> None:
+    con.execute(
+        "INSERT INTO meta VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value",
+        (key, value),
+    )
+
+
+def meta(con: sqlite3.Connection | PostgresConnection, key: str, default=None):
     row = con.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
     return row["value"] if row else default
 
@@ -347,8 +415,7 @@ class Store:
             else:
                 self._naive = fast_evaluate(self.rows, self.truth, m1.naive_resolve(self.rows))
                 with self.con:
-                    self.con.execute("INSERT OR REPLACE INTO meta VALUES ('naive_json', ?)",
-                                     (json.dumps({"version": version, "result": self._naive}),))
+                    set_meta(self.con, "naive_json", json.dumps({"version": version, "result": self._naive}))
             self._naive_version = version
         naive = self._naive
         queued = {(q["a"]["record_id"], q["b"]["record_id"]) for q in self.review}
@@ -396,7 +463,9 @@ class Store:
 
     def regenerate(self, seed: int, companies: int, noise: float, records_wanted: int | None = None) -> dict:
         with self.lock:
-            records, truth = generator.make_dataset(seed, companies, noise, output_dir=DATA, records_wanted=records_wanted)
+            output_dir = None if isinstance(self.con, PostgresConnection) else DATA
+            records, truth = generator.make_dataset(seed, companies, noise, output_dir=output_dir,
+                                                    records_wanted=records_wanted)
             companies = len({t["company_id"] for t in truth if t["company_id"].startswith("C")})
             load_dataset(self.con, records, truth, {"seed": seed, "companies": companies, "noise": noise,
                                                     "records": len(records)})
@@ -409,7 +478,7 @@ class Store:
     def next_receipt(self) -> str:
         n = int(meta(self.con, "receipt_counter", 0)) + 1
         with self.con:
-            self.con.execute("INSERT OR REPLACE INTO meta VALUES ('receipt_counter', ?)", (str(n),))
+            set_meta(self.con, "receipt_counter", str(n))
         return f"DPDP-{n:06d}"
 
 
