@@ -32,34 +32,41 @@ export default function ClaimRow({ claim }) {
       </button>
       <div id={panel} className="reveal" aria-hidden={!open}>
         <div className="reveal-inner">
-        <div className="sources">
-        {unknown && <p className="muted">There is too little evidence to state this, so we do not guess.</p>}
-        {claim.state === 'Stale' && <p className="muted">Every source is past its age limit. Check before relying on it.</p>}
-        {claim.sources.length === 0 ? (
-          <p className="muted">No source records were returned for this fact.</p>
-        ) : (
-          <table>
-            <thead>
-              <tr><th>Record</th><th>Type</th><th>Seen</th><th className="num">Reliability × freshness</th></tr>
-            </thead>
-            <tbody>
-              {claim.sources.map((s) => (
-                <tr key={s.record_id}>
-                  <td data-label="Record"><code>{s.record_id}</code></td>
-                  <td data-label="Type">{typeName(s.type)}</td>
-                  <td data-label="Seen">{ago(s.days_ago)}</td>
-                  <td data-label="Reliability × freshness" className="num">
-                    {pct(s.reliability, 0)} × {pct(s.freshness, 0)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-        {claim.origins !== null && claim.origins < claim.sources.length && (
-          <p className="muted small">Copies of the same origin count once: {claim.origins} independent.</p>
-        )}
-        </div>
+          <div className="sources">
+            {unknown && <p className="muted">There is too little evidence to state this, so we do not guess.</p>}
+            {claim.state === 'Stale' && <p className="muted">Every source is past its age limit. Check before relying on it.</p>}
+            {claim.sources.length === 0 ? (
+              <p className="muted">No source records were returned for this fact.</p>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Record</th>
+                    <th>Type</th>
+                    <th>Seen</th>
+                    <th className="num">Reliability × freshness</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {claim.sources.map((s) => (
+                    <tr key={s.record_id}>
+                      <td data-label="Record">
+                        <code>{s.record_id}</code>
+                      </td>
+                      <td data-label="Type">{typeName(s.type)}</td>
+                      <td data-label="Seen">{ago(s.days_ago)}</td>
+                      <td data-label="Reliability × freshness" className="num">
+                        {pct(s.reliability, 0)} × {pct(s.freshness, 0)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {claim.origins !== null && claim.origins < claim.sources.length && (
+              <p className="muted small">Copies of the same origin count once: {claim.origins} independent.</p>
+            )}
+          </div>
         </div>
       </div>
     </li>

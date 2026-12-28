@@ -43,8 +43,12 @@ export default function PitchCard({ pitch }) {
       <h2>{pitch.items.join(' + ')}</h2>
       {pitch.reason && <p>{pitch.reason}</p>}
       {pitch.timing && <p className="pitch-timing">{pitch.timing}</p>}
-      <button type="button" className="btn btn-on-dark" onClick={copy}>Copy pitch</button>
-      <span className="copied" role="status">{copied}</span>
+      <button type="button" className="btn btn-on-dark" onClick={copy}>
+        Copy pitch
+      </button>
+      <span className="copied" role="status">
+        {copied}
+      </span>
     </section>
   );
 }

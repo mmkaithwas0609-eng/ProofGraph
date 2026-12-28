@@ -72,7 +72,13 @@ describe('live mode', () => {
   it('sends the section 6 paths, queries and bodies', async () => {
     const fetch = vi.fn((url) => {
       const path = new URL(url, 'http://localhost').pathname;
-      const name = path.includes('account') ? 'account' : path.includes('label') ? 'metrics' : path.includes('person') ? 'people' : path.split('/')[2];
+      const name = path.includes('account')
+        ? 'account'
+        : path.includes('label')
+          ? 'metrics'
+          : path.includes('person')
+            ? 'people'
+            : path.split('/')[2];
       return reply(name === 'privacy' ? CONTRACT.receipt : CONTRACT[name] || {});
     });
     vi.stubGlobal('fetch', fetch);
@@ -90,9 +96,14 @@ describe('live mode', () => {
       return `${parsed.pathname}${parsed.search}`;
     });
     expect(urls).toEqual([
-      '/api/search?q=A+%26+B', '/api/account/A_017?days_ahead=30', '/api/account/A_017',
-      '/api/territory?pin=560058&build=Drone+build', '/api/privacy/person?q=rahul',
-      '/api/review/label', '/api/privacy/erase', '/api/dataset/regenerate',
+      '/api/search?q=A+%26+B',
+      '/api/account/A_017?days_ahead=30',
+      '/api/account/A_017',
+      '/api/territory?pin=560058&build=Drone+build',
+      '/api/privacy/person?q=rahul',
+      '/api/review/label',
+      '/api/privacy/erase',
+      '/api/dataset/regenerate',
     ]);
     expect(JSON.parse(fetch.mock.calls[5][1].body)).toEqual({ a_id: 'R_1', b_id: 'R_2', label: 'same' });
     expect(JSON.parse(fetch.mock.calls[6][1].body)).toEqual({ person_key: 'P_031' });
@@ -113,14 +124,20 @@ describe('live mode', () => {
 
   it('gives up on a hanging backend after the read timeout', async () => {
     vi.useFakeTimers();
-    vi.stubGlobal('fetch', vi.fn((url, { signal }) => new Promise((_, no) => signal.addEventListener('abort', () => no(new DOMException('', 'AbortError'))))));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url, { signal }) => new Promise((_, no) => signal.addEventListener('abort', () => no(new DOMException('', 'AbortError'))))),
+    );
     const pending = api.leads();
     await vi.advanceTimersByTimeAsync(TIMEOUTS.read + 1);
     expect(await pending).toMatchObject({ source: 'fallback', reason: 'The backend took too long to answer.' });
   });
 
   it('never fakes a write when the backend is down', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('fail'))));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.reject(new TypeError('fail'))),
+    );
     await expect(api.erasePerson('P_031')).rejects.toMatchObject({ kind: 'offline' });
     await expect(api.labelPair('a', 'b', 'same')).rejects.toMatchObject({ kind: 'offline' });
     await expect(api.regenerate({ seed: 1, companies: 10, noise: 0 })).rejects.toMatchObject({ kind: 'offline' });
@@ -128,19 +145,31 @@ describe('live mode', () => {
   });
 
   it('does not replace a 404 or 422 with demo data', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => reply({}, 404)));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => reply({}, 404)),
+    );
     await expect(api.account('A_017')).rejects.toMatchObject({ kind: 'notFound' });
-    vi.stubGlobal('fetch', vi.fn(() => reply({}, 422)));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => reply({}, 422)),
+    );
     await expect(api.search('x')).rejects.toMatchObject({ kind: 'rejected' });
   });
 
   it('reports the real error when demo data has no such account', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('fail'))));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.reject(new TypeError('fail'))),
+    );
     await expect(api.account('A_999')).rejects.toMatchObject({ kind: 'offline' });
   });
 
   it('passes a cancelled request through without a fallback', async () => {
-    vi.stubGlobal('fetch', vi.fn((url, { signal }) => (signal.aborted ? Promise.reject(new DOMException('', 'AbortError')) : reply(CONTRACT.leads))));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url, { signal }) => (signal.aborted ? Promise.reject(new DOMException('', 'AbortError')) : reply(CONTRACT.leads))),
+    );
     const controller = new AbortController();
     controller.abort();
     await expect(api.leads({ signal: controller.signal })).rejects.toMatchObject({ name: 'AbortError' });
@@ -149,8 +178,13 @@ describe('live mode', () => {
 
 describe('demo backend', () => {
   it.each([
-    ['acme', 'name'], ['Acmee Robotics', 'name'], ['M/s. ACME ROBOTICS PVT LTD', 'name'],
-    ['29AAACA', 'gstin'], ['98450 12345', 'phone'], ['acmerobotics.in', 'email_domain'], ['560058', 'pin'],
+    ['acme', 'name'],
+    ['Acmee Robotics', 'name'],
+    ['M/s. ACME ROBOTICS PVT LTD', 'name'],
+    ['29AAACA', 'gstin'],
+    ['98450 12345', 'phone'],
+    ['acmerobotics.in', 'email_domain'],
+    ['560058', 'pin'],
   ])('finds Acme by %s (%s)', (q, on) => {
     expect(mockApi.search(q).results[0]).toMatchObject({ account_id: 'A_017', matched_on: on });
   });
@@ -169,7 +203,14 @@ describe('demo backend', () => {
     const one = scoreClaim({ fact: 'f', value: 'v', sources: [['R1', 'order', 180]] });
     expect(one.confidence).toBe(0.48); // 0.95 x 0.5 = 0.475
     expect(one.state).toBe('Unknown');
-    const mirrored = scoreClaim({ fact: 'f', value: 'v', sources: [['R1', 'tender', 0, 'T'], ['R2', 'tender', 0, 'T']] });
+    const mirrored = scoreClaim({
+      fact: 'f',
+      value: 'v',
+      sources: [
+        ['R1', 'tender', 0, 'T'],
+        ['R2', 'tender', 0, 'T'],
+      ],
+    });
     expect(mirrored).toMatchObject({ confidence: 0.75, origins: 1, state: 'Probable' });
     expect(scoreClaim({ fact: 'f', value: 'v', sources: [['R1', 'session', 15]] }).state).toBe('Stale');
   });

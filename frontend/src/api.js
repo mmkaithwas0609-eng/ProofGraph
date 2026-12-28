@@ -19,7 +19,9 @@ export function usingMocks() {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === 'true' || stored === 'false') return stored === 'true';
-  } catch { /* storage blocked: use the code value */ }
+  } catch {
+    /* storage blocked: use the code value */
+  }
   if (env.VITE_USE_MOCKS === 'true') return true;
   if (env.VITE_USE_MOCKS === 'false') return false;
   return USE_MOCKS;
@@ -29,7 +31,9 @@ export function setUseMocks(value) {
   try {
     if (value === null || value === undefined) window.localStorage.removeItem(STORAGE_KEY);
     else window.localStorage.setItem(STORAGE_KEY, String(Boolean(value)));
-  } catch { /* storage blocked */ }
+  } catch {
+    /* storage blocked */
+  }
 }
 
 if (typeof window !== 'undefined') {
@@ -52,15 +56,21 @@ const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 const arr = (v) => (Array.isArray(v) ? v : []);
 const str = (v, fallback = '') => (typeof v === 'string' || typeof v === 'number' ? String(v) : fallback);
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
-const strings = (v) => arr(v).map((x) => str(x)).filter(Boolean);
+const strings = (v) =>
+  arr(v)
+    .map((x) => str(x))
+    .filter(Boolean);
 
 function need(condition) {
   if (!condition) throw new ApiError('badShape', 'The backend sent an unexpected response.');
 }
 
 const source = (s) => ({
-  record_id: str(obj(s).record_id, '?'), type: str(obj(s).type), days_ago: num(obj(s).days_ago),
-  reliability: num(obj(s).reliability), freshness: num(obj(s).freshness),
+  record_id: str(obj(s).record_id, '?'),
+  type: str(obj(s).type),
+  days_ago: num(obj(s).days_ago),
+  reliability: num(obj(s).reliability),
+  freshness: num(obj(s).freshness),
 });
 
 const record = (r) => ({ record_id: str(obj(r).record_id, '?'), type: str(obj(r).type), summary: str(obj(r).summary) });
@@ -75,10 +85,17 @@ export const shape = {
     return {
       query: str(d.query),
       took_ms: num(d.took_ms),
-      results: d.results.map(obj).filter((r) => r.account_id).map((r) => ({
-        account_id: str(r.account_id), name: str(r.name, 'Unnamed account'), matched_on: str(r.matched_on),
-        district: str(r.district), identity_state: str(r.identity_state, 'Unknown'), records: num(r.records),
-      })),
+      results: d.results
+        .map(obj)
+        .filter((r) => r.account_id)
+        .map((r) => ({
+          account_id: str(r.account_id),
+          name: str(r.name, 'Unnamed account'),
+          matched_on: str(r.matched_on),
+          district: str(r.district),
+          identity_state: str(r.identity_state, 'Unknown'),
+          records: num(r.records),
+        })),
     };
   },
   account(d) {
@@ -98,10 +115,18 @@ export const shape = {
       lifetime_value_inr: num(d.lifetime_value_inr),
       last_order_days: num(d.last_order_days),
       pitch: { items: strings(pitch.items), build: str(pitch.build), reason: str(pitch.reason), timing: str(pitch.timing) },
-      claims: arr(d.claims).map(obj).map((c) => ({
-        fact: str(c.fact, 'Fact'), value: str(c.value), state: str(c.state, 'Unknown'), confidence: num(c.confidence),
-        last_seen_days: num(c.last_seen_days), origins: num(c.origins), pii: Boolean(c.pii), sources: arr(c.sources).map(source),
-      })),
+      claims: arr(d.claims)
+        .map(obj)
+        .map((c) => ({
+          fact: str(c.fact, 'Fact'),
+          value: str(c.value),
+          state: str(c.state, 'Unknown'),
+          confidence: num(c.confidence),
+          last_seen_days: num(c.last_seen_days),
+          origins: num(c.origins),
+          pii: Boolean(c.pii),
+          sources: arr(c.sources).map(source),
+        })),
     };
   },
   territory(d) {
@@ -109,56 +134,104 @@ export const shape = {
     const f = obj(d.filter);
     return {
       filter: { pin: str(f.pin), district: str(f.district), build: str(f.build) },
-      accounts: d.accounts.map(obj).filter((a) => a.account_id).map((a) => ({
-        account_id: str(a.account_id), name: str(a.name, 'Unnamed account'), score: num(a.score),
-        lifetime_value_inr: num(a.lifetime_value_inr), last_order_days: num(a.last_order_days),
-        stage: str(a.stage), top_gap: str(a.top_gap),
-      })),
+      accounts: d.accounts
+        .map(obj)
+        .filter((a) => a.account_id)
+        .map((a) => ({
+          account_id: str(a.account_id),
+          name: str(a.name, 'Unnamed account'),
+          score: num(a.score),
+          lifetime_value_inr: num(a.lifetime_value_inr),
+          last_order_days: num(a.last_order_days),
+          stage: str(a.stage),
+          top_gap: str(a.top_gap),
+        })),
     };
   },
   metrics(d) {
     need(d && typeof d === 'object' && d.proofgraph && d.naive);
     const side = (s) => ({
-      match_rate: num(obj(s).match_rate), false_merge_rate: num(obj(s).false_merge_rate),
-      tp: num(obj(s).tp), fp: num(obj(s).fp), fn: num(obj(s).fn),
+      match_rate: num(obj(s).match_rate),
+      false_merge_rate: num(obj(s).false_merge_rate),
+      tp: num(obj(s).tp),
+      fp: num(obj(s).fp),
+      fn: num(obj(s).fn),
     });
     return {
-      identity_records: num(d.identity_records), true_pairs: num(d.true_pairs),
-      proofgraph: side(d.proofgraph), naive: side(d.naive),
-      errors: arr(d.errors).map(obj).map((e) => ({
-        kind: str(e.kind), a: str(e.a, '?'), b: str(e.b, '?'), evidence: strings(e.evidence),
-        points: num(e.points), probability: num(e.probability), in_review_queue: Boolean(e.in_review_queue),
-      })),
+      identity_records: num(d.identity_records),
+      true_pairs: num(d.true_pairs),
+      proofgraph: side(d.proofgraph),
+      naive: side(d.naive),
+      errors: arr(d.errors)
+        .map(obj)
+        .map((e) => ({
+          kind: str(e.kind),
+          a: str(e.a, '?'),
+          b: str(e.b, '?'),
+          evidence: strings(e.evidence),
+          points: num(e.points),
+          probability: num(e.probability),
+          in_review_queue: Boolean(e.in_review_queue),
+        })),
     };
   },
   review(d) {
     need(Array.isArray(d));
-    return d.map(obj).filter((p) => obj(p.a).record_id && obj(p.b).record_id).map((p) => ({
-      a: record(p.a), b: record(p.b), probability: num(p.probability), points: num(p.points),
-      evidence: { strong: strings(obj(p.evidence).strong), weak: strings(obj(p.evidence).weak), against: strings(obj(p.evidence).against) },
-    }));
+    return d
+      .map(obj)
+      .filter((p) => obj(p.a).record_id && obj(p.b).record_id)
+      .map((p) => ({
+        a: record(p.a),
+        b: record(p.b),
+        probability: num(p.probability),
+        points: num(p.points),
+        evidence: {
+          strong: strings(obj(p.evidence).strong),
+          weak: strings(obj(p.evidence).weak),
+          against: strings(obj(p.evidence).against),
+        },
+      }));
   },
   leads(d) {
     need(Array.isArray(d));
-    return d.map(obj).filter((l) => l.account_id).map((l) => ({
-      account_id: str(l.account_id), name: str(l.name, 'Unnamed account'), district: str(l.district),
-      score: num(l.score), evidence: strings(l.evidence),
-    }));
+    return d
+      .map(obj)
+      .filter((l) => l.account_id)
+      .map((l) => ({
+        account_id: str(l.account_id),
+        name: str(l.name, 'Unnamed account'),
+        district: str(l.district),
+        score: num(l.score),
+        evidence: strings(l.evidence),
+      }));
   },
   people(d) {
     need(Array.isArray(d));
-    return d.map(obj).filter((p) => p.person_key).map((p) => ({
-      person_key: str(p.person_key), name: str(p.name, 'Unnamed person'),
-      records: arr(p.records).map(obj).map((r) => ({
-        record_id: str(r.record_id, '?'), type: str(r.type), fields: strings(r.fields), purpose: str(r.purpose),
-      })),
-    }));
+    return d
+      .map(obj)
+      .filter((p) => p.person_key)
+      .map((p) => ({
+        person_key: str(p.person_key),
+        name: str(p.name, 'Unnamed person'),
+        records: arr(p.records)
+          .map(obj)
+          .map((r) => ({
+            record_id: str(r.record_id, '?'),
+            type: str(r.type),
+            fields: strings(r.fields),
+            purpose: str(r.purpose),
+          })),
+      }));
   },
   receipt(d) {
     need(obj(d).receipt_id);
     return {
-      receipt_id: str(d.receipt_id), time: str(d.time), person_key: str(d.person_key),
-      records_changed: num(d.records_changed), fields_erased: strings(d.fields_erased), kept: str(d.kept),
+      receipt_id: str(d.receipt_id),
+      time: str(d.time),
+      person_key: str(d.person_key),
+      records_changed: num(d.records_changed),
+      fields_erased: strings(d.fields_erased),
+      kept: str(d.kept),
     };
   },
 };
@@ -231,11 +304,58 @@ const query = (params) => {
   return pairs.length ? `?${new URLSearchParams(pairs)}` : '';
 };
 
+async function optional(path, options) {
+  if (usingMocks()) return null;
+  try {
+    return await http(path, options);
+  } catch (error) {
+    if (options?.signal?.aborted) throw error;
+    return null;
+  }
+}
+
 export const api = {
+  // GET /api/v1/model -> { in_use, versions: [{ version, active, metrics: { learned, rules } }] }
+  // (backend/api/routes_model.py). Returns the active learned model, or null while the rules run.
+  model: async ({ signal } = {}) => {
+    const d = obj(await optional('/api/v1/model', { signal }));
+    const versions = Array.isArray(d.versions) ? d.versions : [];
+    const active = obj(versions.find((v) => obj(v).active) || versions.find((v) => obj(v).version === d.in_use));
+    const m = obj(obj(active.metrics).learned);
+    const learned =
+      num(m.match_rate) === null
+        ? null
+        : { version: str(active.version), match_rate: m.match_rate, false_merge_rate: num(m.false_merge_rate) };
+    return { data: learned, source: 'live' };
+  },
+  // POST /api/v1/import (multipart: file, mapping?, record_type?) -> { rows_added, rows_skipped, skipped }
+  // Contract: docs/IMPORT.md. Empty mapping = the server's suggested mapping.
+  importFile: async (file, mapping, recordType) => {
+    if (usingMocks()) throw new ApiError('rejected', 'Importing needs the backend.');
+    const body = new FormData();
+    body.append('file', file);
+    if (mapping && Object.keys(mapping).length) body.append('mapping', JSON.stringify(mapping));
+    if (recordType) body.append('record_type', recordType);
+    const data = obj(await http('/api/v1/import', { method: 'POST', body, timeout: TIMEOUTS.regenerate }));
+    return {
+      data: {
+        imported: num(data.rows_added),
+        skipped: num(data.rows_skipped),
+        skippedRows: Array.isArray(data.skipped) ? data.skipped : [],
+        importId: str(data.import_id),
+      },
+      source: 'live',
+    };
+  },
   health: ({ signal } = {}) => read('/api/health', () => mockApi.health(), shape.health, signal),
   search: (q, { signal } = {}) => read(`/api/search${query({ q })}`, () => mockApi.search(q), shape.search, signal),
   account: (id, daysAhead = 0, { signal } = {}) =>
-    read(`/api/account/${encodeURIComponent(id)}${query({ days_ahead: daysAhead || '' })}`, () => mockApi.account(id, daysAhead), shape.account, signal),
+    read(
+      `/api/account/${encodeURIComponent(id)}${query({ days_ahead: daysAhead || '' })}`,
+      () => mockApi.account(id, daysAhead),
+      shape.account,
+      signal,
+    ),
   territory: ({ pin, district, build } = {}, { signal } = {}) =>
     read(`/api/territory${query({ pin, district, build })}`, () => mockApi.territory({ pin, district, build }), shape.territory, signal),
   metrics: ({ signal } = {}) => read('/api/metrics', () => mockApi.metrics(), shape.metrics, signal),
@@ -244,9 +364,14 @@ export const api = {
   findPerson: (q, { signal } = {}) => read(`/api/privacy/person${query({ q })}`, () => mockApi.findPerson(q), shape.people, signal),
   labelPair: (aId, bId, label) =>
     write('/api/review/label', { a_id: aId, b_id: bId, label }, () => mockApi.labelPair(aId, bId, label), shape.metrics),
-  erasePerson: (personKey) =>
-    write('/api/privacy/erase', { person_key: personKey }, () => mockApi.erasePerson(personKey), shape.receipt),
+  erasePerson: (personKey) => write('/api/privacy/erase', { person_key: personKey }, () => mockApi.erasePerson(personKey), shape.receipt),
   // The contract does not fix this response shape, so any successful reply is accepted.
   regenerate: ({ seed, companies, noise }) =>
-    write('/api/dataset/regenerate', { seed, companies, noise }, () => ({}), (d) => d, TIMEOUTS.regenerate),
+    write(
+      '/api/dataset/regenerate',
+      { seed, companies, noise },
+      () => ({}),
+      (d) => d,
+      TIMEOUTS.regenerate,
+    ),
 };

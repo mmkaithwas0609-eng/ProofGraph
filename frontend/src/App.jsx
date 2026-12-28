@@ -14,12 +14,24 @@ import Roadmap from './pages/Roadmap.jsx';
 // The chart library is the heaviest part, so it loads only when Accuracy is opened.
 const Accuracy = lazy(() => import('./pages/Accuracy.jsx'));
 
-const MAIN = [['/', 'Search', 'search'], ['/territory', 'Territory', 'territory'], ['/leads', 'Leads', 'leads'], ['/accuracy', 'Accuracy', 'accuracy']];
-const MORE = [['/review', 'Review queue', 'review'], ['/privacy', 'Privacy', 'privacy'], ['/roadmap', 'Roadmap', 'roadmap']];
+const MAIN = [
+  ['/', 'Search', 'search'],
+  ['/territory', 'Territory', 'territory'],
+  ['/leads', 'Leads', 'leads'],
+  ['/accuracy', 'Accuracy', 'accuracy'],
+];
+const MORE = [
+  ['/review', 'Review queue', 'review'],
+  ['/privacy', 'Privacy', 'privacy'],
+  ['/roadmap', 'Roadmap', 'roadmap'],
+];
 
 function Links({ items }) {
   return items.map(([to, label, icon]) => (
-    <NavLink key={to} to={to} end={to === '/'}><Icon name={icon} /><span>{label}</span></NavLink>
+    <NavLink key={to} to={to} end={to === '/'}>
+      <Icon name={icon} />
+      <span>{label}</span>
+    </NavLink>
   ));
 }
 
@@ -57,39 +69,58 @@ export default function App() {
   const live = health?.source === 'live';
   let status = 'Connecting to the backend';
   if (demo) status = 'Demo data, no backend';
-  else if (live) status = `Live: ${health.data.records ?? '?'} records, ${health.data.accounts ?? '?'} accounts, seed ${health.data.dataset_seed ?? '?'}`;
+  else if (live)
+    status = `Live: ${health.data.records ?? '?'} records, ${health.data.accounts ?? '?'} accounts, seed ${health.data.dataset_seed ?? '?'}`;
   else if (health) status = 'Backend not reachable';
 
   return (
     <div className="shell">
-      <a className="skip" href="#main">Skip to content</a>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <header className="top">
-        <Link to="/" className="brand"><span className="brand-mark" aria-hidden="true">✓</span>ProofGraph</Link>
+        <Link to="/" className="brand">
+          <span className="brand-mark" aria-hidden="true">
+            ✓
+          </span>
+          ProofGraph
+        </Link>
         <p className={`status ${live ? 'is-live' : ''}`}>{status}</p>
       </header>
 
       <nav className="side" aria-label="Main">
         <Links items={MAIN} />
         <Links items={MORE} />
-        <p className="hint">Press <kbd>/</kbd> to search</p>
+        <p className="hint">
+          Press <kbd>/</kbd> to search
+        </p>
       </nav>
 
       <main id="main">
         <ErrorBoundary key={pathname}>
           <Suspense fallback={<Loading />}>
             <div className="page">
-            <Routes>
-              <Route path="/" element={<Search />} />
-              <Route path="/account" element={<Brief />} />
-              <Route path="/account/:id" element={<Brief />} />
-              <Route path="/territory" element={<Territory />} />
-              <Route path="/accuracy" element={<Accuracy />} />
-              <Route path="/review" element={<Review />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/leads" element={<Leads />} />
-              <Route path="/roadmap" element={<Roadmap />} />
-              <Route path="*" element={<Empty title="Page not found"><Link className="btn" to="/">Go to search</Link></Empty>} />
-            </Routes>
+              <Routes>
+                <Route path="/" element={<Search />} />
+                <Route path="/account" element={<Brief />} />
+                <Route path="/account/:id" element={<Brief />} />
+                <Route path="/territory" element={<Territory />} />
+                <Route path="/accuracy" element={<Accuracy />} />
+                <Route path="/review" element={<Review />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/leads" element={<Leads />} />
+                <Route path="/roadmap" element={<Roadmap />} />
+                <Route
+                  path="*"
+                  element={
+                    <Empty title="Page not found">
+                      <Link className="btn" to="/">
+                        Go to search
+                      </Link>
+                    </Empty>
+                  }
+                />
+              </Routes>
             </div>
           </Suspense>
         </ErrorBoundary>
@@ -97,8 +128,14 @@ export default function App() {
 
       <nav className="tabs" aria-label="Main">
         <Links items={MAIN} />
-        <button type="button" aria-expanded={more} className={MORE.some(([to]) => to === pathname) ? 'active' : ''} onClick={() => setMore(!more)}>
-          <Icon name="more" /><span>More</span>
+        <button
+          type="button"
+          aria-expanded={more}
+          className={MORE.some(([to]) => to === pathname) ? 'active' : ''}
+          onClick={() => setMore(!more)}
+        >
+          <Icon name="more" />
+          <span>More</span>
         </button>
       </nav>
       {more && (

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 import random
 import re
 import string
@@ -305,6 +306,21 @@ SHARED_IPS = [f"103.20.30.{i}" for i in range(10, 16)]
 RECORDS_PER_COMPANY = 7.6  # average records per customer company, leads included
 
 
+# DATASET=full (default) is the shipped 3,000-record set; DATASET=demo is a small one for hosting.
+DATASETS = {
+    "full": {"seed": 10, "records": 3000, "noise": 0.35},
+    "demo": {"seed": 10, "records": 300, "noise": 0.35},
+}
+
+
+def dataset_config(name: str | None = None) -> dict[str, Any]:
+    """Settings for the named dataset, or for $DATASET when no name is given."""
+    name = (name or os.environ.get("DATASET") or "full").strip().lower()
+    if name not in DATASETS:
+        raise ValueError(f"DATASET must be one of {sorted(DATASETS)}, not {name!r}")
+    return dict(DATASETS[name])
+
+
 def companies_for(records: int) -> int:
     """Customer companies needed for about `records` records (a few spare, trimmed later)."""
     return max(10, int(records / RECORDS_PER_COMPANY) + 12)
@@ -425,8 +441,12 @@ def main() -> None:
     parser.add_argument("--records", type=int, default=None,
                         help="exact number of records (overrides --companies)")
     parser.add_argument("--output", default="data")
+    parser.add_argument("--dataset", choices=sorted(DATASETS), help="preset; overrides seed, records and noise")
     args = parser.parse_args()
 
+    if args.dataset:
+        preset = dataset_config(args.dataset)
+        args.seed, args.records, args.noise = preset["seed"], preset["records"], preset["noise"]
     records, truth = make_dataset(args.seed, args.companies, args.noise, args.output, args.records)
     valid_gstins = [r["gstin"] for r in records if r["gstin"]]
     invalid = [g for g in valid_gstins if not gst_check(g)]

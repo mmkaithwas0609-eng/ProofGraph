@@ -1,9 +1,34 @@
+# Dependencies and builds
 node_modules/
 dist/
 coverage/
 venv/
 .venv/
-.env.local
 __pycache__/
+*.pyc
 .pytest_cache/
+.ruff_cache/
+
+# Local data the app creates (never commit)
 backend/data/proofgraph.db
+backend/data/proofgraph.db-*
+backend/data/models/
+
+# Secrets
+.env
+.env.local
+*.env.local
+backend/.env
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Android build output (Capacitor)
+frontend/android/app/build/
+frontend/android/.gradle/
+*.apk
+*.aab
+*.keystore

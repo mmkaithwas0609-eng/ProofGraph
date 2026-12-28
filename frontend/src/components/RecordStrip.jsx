@@ -7,14 +7,20 @@ export default function RecordStrip({ merged }) {
   if (!total) return null;
   return (
     <div className="strip">
-      <p className="strip-title">{total} {total === 1 ? 'record' : 'records'} joined into this profile</p>
+      <p className="strip-title">
+        {total} {total === 1 ? 'record' : 'records'} joined into this profile
+      </p>
       <ul>
         {entries.map(([type, count]) => (
           <li key={type}>
             <span className="squares" aria-hidden="true">
-              {Array.from({ length: Math.min(count, 12) }, (_, i) => <i key={i} />)}
+              {Array.from({ length: Math.min(count, 12) }, (_, i) => (
+                <i key={i} />
+              ))}
             </span>
-            <span>{count} {typeName(type, count)}</span>
+            <span>
+              {count} {typeName(type, count)}
+            </span>
           </li>
         ))}
       </ul>

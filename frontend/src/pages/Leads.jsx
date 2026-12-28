@@ -12,7 +12,11 @@ export default function Leads() {
       <SourceNotice source={source} reason={reason} onRetry={reload} />
       {loading && <Loading label="Finding leads" />}
       {error && <ErrorState error={error} onRetry={reload} what="leads" />}
-      {data && data.length === 0 && <Empty title="No leads yet"><p>No public record matches your customers’ industries.</p></Empty>}
+      {data && data.length === 0 && (
+        <Empty title="No leads yet">
+          <p>No public record matches your customers’ industries.</p>
+        </Empty>
+      )}
       {data && data.length > 0 && (
         <ol className="list ranked">
           {data.map((l) => (
@@ -21,9 +25,16 @@ export default function Leads() {
                 <span className="row-main">
                   <strong>{l.name}</strong>
                   <span className="muted small">{l.district}</span>
-                  {l.evidence.map((e) => <span key={e} className="small">{e}</span>)}
+                  {l.evidence.map((e) => (
+                    <span key={e} className="small">
+                      {e}
+                    </span>
+                  ))}
                 </span>
-                <span className="score">{l.score ?? '—'}<small>score</small></span>
+                <span className="score">
+                  {l.score ?? '—'}
+                  <small>score</small>
+                </span>
               </Link>
             </li>
           ))}
