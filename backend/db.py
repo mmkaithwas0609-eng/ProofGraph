@@ -25,10 +25,28 @@ import resolver
 from common import pin_district
 
 BASE = Path(__file__).resolve().parent
-DATA = Path(os.environ.get("PROOFGRAPH_DATA", BASE / "data"))  # tests point this at a temp copy
-DB_PATH = DATA / "proofgraph.db"
-RECORDS_CSV = DATA / "records.csv"
-TRUTH_CSV = DATA / "truth.csv"
+STATIC = BASE / "data"  # lookup tables that ship with the code (aliases, prices)
+
+
+def data_dir() -> Path:
+    """Folder for the dataset and the SQLite file.
+
+    Read on every call, not once at import: pytest imports this module while
+    collecting tests, before a test can point PROOFGRAPH_DATA at a temporary
+    copy. Reading it once let a test overwrite the shipped records.csv.
+    """
+    return Path(os.environ.get("PROOFGRAPH_DATA", BASE / "data"))
+
+
+def dataset_files() -> tuple[Path, Path]:
+    """records + truth CSVs. DATASET=demo picks the small demo set (used on Vercel),
+    falling back to the full set when the demo files are missing."""
+    folder = data_dir()
+    if os.environ.get("DATASET", "full").lower() == "demo":
+        demo = (folder / "records_demo.csv", folder / "truth_demo.csv")
+        if demo[0].exists() and demo[1].exists():
+            return demo
+    return folder / "records.csv", folder / "truth.csv"
 
 RECORD_COLUMNS = list(generator.RECORD_FIELDS)
 DEFAULT_DATASET = {"seed": 10, "records": 3000, "noise": 0.35}  # how the shipped CSVs were made
@@ -39,7 +57,7 @@ ROLE_MAILBOXES = ("accounts", "sales", "info", "admin", "billing")
 
 
 def _load_json(name: str) -> dict:
-    data = json.loads((DATA / name).read_text(encoding="utf-8"))
+    data = json.loads((STATIC / name).read_text(encoding="utf-8"))
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
@@ -120,8 +138,9 @@ def connect() -> sqlite3.Connection | PostgresConnection:
     if os.environ.get("VERCEL") == "1":
         raise RuntimeError("DATABASE_URL must be configured for the Vercel deployment.")
 
-    DATA.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB_PATH, check_same_thread=False)
+    folder = data_dir()
+    folder.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(folder / "proofgraph.db", check_same_thread=False)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
     return con
@@ -154,7 +173,10 @@ def load_csv_if_empty(con: sqlite3.Connection | PostgresConnection) -> None:
             con.execute("LOCK TABLE records IN EXCLUSIVE MODE")
         count = con.execute("SELECT COUNT(*) AS record_count FROM records").fetchone()["record_count"]
         if count == 0:
-            load_dataset(con, _read_csv(RECORDS_CSV), _read_csv(TRUTH_CSV), DEFAULT_DATASET)
+            records_csv, truth_csv = dataset_files()
+            records = _read_csv(records_csv)
+            info = DEFAULT_DATASET if records_csv.name == "records.csv" else {**DEFAULT_DATASET, "records": len(records)}
+            load_dataset(con, records, _read_csv(truth_csv), info)
 
 
 def set_meta(con: sqlite3.Connection | PostgresConnection, key: str, value: str) -> None:
@@ -429,7 +451,9 @@ class Store:
                 "points": points, "probability": round(0.0 if blocked else resolver._prob(score), 3),
                 "in_review_queue": pair in queued,
             })
-        side = lambda r: {k: r[k] for k in ("match_rate", "false_merge_rate", "tp", "fp", "fn")}
+        def side(r: dict) -> dict:
+            return {k: r[k] for k in ("match_rate", "false_merge_rate", "tp", "fp", "fn")}
+
         return {
             "identity_records": ours["identity_records"],
             "true_pairs": ours["true_pairs"],
@@ -463,8 +487,8 @@ class Store:
 
     def regenerate(self, seed: int, companies: int, noise: float, records_wanted: int | None = None) -> dict:
         with self.lock:
-            output_dir = None if isinstance(self.con, PostgresConnection) else DATA
-            records, truth = generator.make_dataset(seed, companies, noise, output_dir=output_dir,
+            # A new dataset lives in the database only; the shipped CSVs are never overwritten.
+            records, truth = generator.make_dataset(seed, companies, noise, output_dir=None,
                                                     records_wanted=records_wanted)
             companies = len({t["company_id"] for t in truth if t["company_id"].startswith("C")})
             load_dataset(self.con, records, truth, {"seed": seed, "companies": companies, "noise": noise,

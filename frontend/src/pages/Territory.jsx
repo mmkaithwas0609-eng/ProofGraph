@@ -52,14 +52,27 @@ export default function Territory() {
         </label>
         <label>
           Build
-          <select value={build} onChange={(e) => (pin || district ? go(pin || district, e.target.value) : setParams({ build: e.target.value }))}>
+          <select
+            value={build}
+            onChange={(e) => (pin || district ? go(pin || district, e.target.value) : setParams({ build: e.target.value }))}
+          >
             <option value="">All builds</option>
-            {BUILDS.map((b) => <option key={b} value={b}>{b}</option>)}
+            {BUILDS.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
           </select>
         </label>
-        <button type="submit" className="btn">Show accounts</button>
+        <button type="submit" className="btn">
+          Show accounts
+        </button>
       </form>
-      {problem && <p className="field-error" role="alert">{problem}</p>}
+      {problem && (
+        <p className="field-error" role="alert">
+          {problem}
+        </p>
+      )}
 
       {!key && (
         <Empty title="Pick an area">
@@ -72,17 +85,35 @@ export default function Territory() {
         {error && <ErrorState error={error} onRetry={reload} what="this area" />}
         {data && data.accounts.length === 0 && (
           <Empty title="No account matches">
-            <p>Nothing found for {where || 'this area'}{build ? ` with a ${build.toLowerCase()}` : ''}. Try the district name or another PIN.</p>
-            {build && <button type="button" className="btn" onClick={() => go(pin || district, '')}>Show all builds</button>}
+            <p>
+              Nothing found for {where || 'this area'}
+              {build ? ` with a ${build.toLowerCase()}` : ''}. Try the district name or another PIN.
+            </p>
+            {build && (
+              <button type="button" className="btn" onClick={() => go(pin || district, '')}>
+                Show all builds
+              </button>
+            )}
           </Empty>
         )}
         {data && data.accounts.length > 0 && (
           <>
-            <p className="muted">{data.accounts.length} {data.accounts.length === 1 ? 'account' : 'accounts'} in {where}. Call the top one first.</p>
+            <p className="muted">
+              {data.accounts.length} {data.accounts.length === 1 ? 'account' : 'accounts'} in {where}. Call the top one first.
+            </p>
             <dl className="summary">
-              <div><dt>Bought in this list</dt><dd>{inr(data.accounts.reduce((sum, a) => sum + (a.lifetime_value_inr || 0), 0))}</dd></div>
-              <div><dt>Ordered in last 40 days</dt><dd>{data.accounts.filter((a) => a.last_order_days !== null && a.last_order_days <= 40).length}</dd></div>
-              <div><dt>With a part to pitch</dt><dd>{data.accounts.filter((a) => a.top_gap).length}</dd></div>
+              <div>
+                <dt>Bought in this list</dt>
+                <dd>{inr(data.accounts.reduce((sum, a) => sum + (a.lifetime_value_inr || 0), 0))}</dd>
+              </div>
+              <div>
+                <dt>Ordered in last 40 days</dt>
+                <dd>{data.accounts.filter((a) => a.last_order_days !== null && a.last_order_days <= 40).length}</dd>
+              </div>
+              <div>
+                <dt>With a part to pitch</dt>
+                <dd>{data.accounts.filter((a) => a.top_gap).length}</dd>
+              </div>
             </dl>
             <ol className="list ranked">
               {data.accounts.map((a) => (
@@ -91,10 +122,13 @@ export default function Territory() {
                     <span className="row-main">
                       <strong>{a.name}</strong>
                       <span className="muted small">
-                        {inr(a.lifetime_value_inr)} bought, {a.last_order_days === null ? 'no orders yet' : `last order ${ago(a.last_order_days)}`}
+                        {inr(a.lifetime_value_inr)} bought,{' '}
+                        {a.last_order_days === null ? 'no orders yet' : `last order ${ago(a.last_order_days)}`}
                       </span>
                       {a.top_gap && <span className="gap">Missing: {a.top_gap}</span>}
-                      <span className="scorebar" aria-hidden="true"><i style={{ width: `${top ? ((a.score || 0) / top) * 100 : 0}%` }} /></span>
+                      <span className="scorebar" aria-hidden="true">
+                        <i style={{ width: `${top ? ((a.score || 0) / top) * 100 : 0}%` }} />
+                      </span>
                     </span>
                     {a.stage && <span className="stage">{a.stage}</span>}
                   </Link>

@@ -11,7 +11,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "lint": "eslint . && prettier --check src tests",
+    "format": "prettier --write src tests"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
@@ -29,6 +31,12 @@
     "@vitest/coverage-v8": "^3.2.7",
     "jsdom": "^25.0.1",
     "vite": "^6.4.6",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   }
 }

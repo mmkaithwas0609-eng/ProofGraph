@@ -14,5 +14,7 @@ export function addRecent(id, name) {
   try {
     const next = [{ id, name }, ...getRecents().filter((x) => x.id !== id)].slice(0, 4);
     window.localStorage.setItem(KEY, JSON.stringify(next));
-  } catch { /* storage blocked */ }
+  } catch {
+    /* storage blocked */
+  }
 }

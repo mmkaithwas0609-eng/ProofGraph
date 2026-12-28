@@ -19,7 +19,13 @@ function Spy() {
   location = useLocation();
   return null;
 }
-const open = (path) => render(<MemoryRouter initialEntries={[path]}><App /><Spy /></MemoryRouter>);
+const open = (path) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+      <Spy />
+    </MemoryRouter>,
+  );
 const click = (name) => fireEvent.click(screen.getByRole('button', { name }));
 const type = (label, value) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 const BOX = /Company name, GSTIN/;
@@ -28,7 +34,11 @@ beforeEach(() => {
   window.localStorage.clear();
   resetMocks();
   window.scrollTo = () => {};
-  window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+  window.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
   vi.spyOn(console, 'warn').mockImplementation(() => {});
 });
 afterEach(() => {
@@ -102,7 +112,13 @@ describe('brief', () => {
   });
 
   it('groups claims by what they are about', () => {
-    const groups = groupClaims([{ fact: 'GSTIN' }, { fact: 'Contact person', pii: true }, { fact: 'Bought' }, { fact: 'Open tender' }, { fact: 'Something' }]);
+    const groups = groupClaims([
+      { fact: 'GSTIN' },
+      { fact: 'Contact person', pii: true },
+      { fact: 'Bought' },
+      { fact: 'Open tender' },
+      { fact: 'Something' },
+    ]);
     expect(groups.map(([t]) => t)).toEqual(['Identity', 'Purchases', 'Interest and signals', 'Contacts', 'Other facts']);
   });
 });
@@ -136,7 +152,9 @@ describe('accuracy, review, privacy, leads, roadmap', () => {
   });
 
   it('states plainly when naive matching finds more', () => {
-    expect(summarise(CONTRACT.metrics)).toBe('Naive matching finds 0.5 points more of the true matches. Of the pairs each one merges, naive gets 26.1% wrong and ProofGraph 0.4%.');
+    expect(summarise(CONTRACT.metrics)).toBe(
+      'Naive matching finds 0.5 points more of the true matches. Of the pairs each one merges, naive gets 26.1% wrong and ProofGraph 0.4%.',
+    );
     expect(summarise({ proofgraph: { match_rate: null }, naive: {} })).toBe('');
   });
 
@@ -189,7 +207,10 @@ describe('accuracy, review, privacy, leads, roadmap', () => {
 describe('backend down', () => {
   beforeEach(() => {
     setUseMocks(false);
-    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('down'))));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.reject(new TypeError('down'))),
+    );
   });
 
   it('keeps reading from saved data and says so', async () => {
@@ -218,13 +239,22 @@ describe('backend down', () => {
 
 describe('live writes', () => {
   beforeEach(() => setUseMocks(false));
-  const server = (failing) => vi.fn((url, init) => {
-    const path = new URL(url, 'http://localhost').pathname;
-    if (init.method === 'POST' && failing) return Promise.resolve(new Response('{}', { status: 500 }));
-    const body = path === '/api/review' ? CONTRACT.review : path === '/api/privacy/person' ? CONTRACT.people
-      : path === '/api/privacy/erase' ? CONTRACT.receipt : path === '/api/health' ? CONTRACT.health : CONTRACT.metrics;
-    return Promise.resolve(new Response(JSON.stringify(body)));
-  });
+  const server = (failing) =>
+    vi.fn((url, init) => {
+      const path = new URL(url, 'http://localhost').pathname;
+      if (init.method === 'POST' && failing) return Promise.resolve(new Response('{}', { status: 500 }));
+      const body =
+        path === '/api/review'
+          ? CONTRACT.review
+          : path === '/api/privacy/person'
+            ? CONTRACT.people
+            : path === '/api/privacy/erase'
+              ? CONTRACT.receipt
+              : path === '/api/health'
+                ? CONTRACT.health
+                : CONTRACT.metrics;
+      return Promise.resolve(new Response(JSON.stringify(body)));
+    });
 
   it('says an answer was not saved when the backend refuses it', async () => {
     vi.stubGlobal('fetch', server(true));
@@ -255,7 +285,13 @@ describe('live writes', () => {
 
 describe('components', () => {
   it('badge and meter cope with odd values', () => {
-    render(<><StateBadge state="constructor" /><ConfidenceBar value={7} /><ConfidenceBar value={null} /></>);
+    render(
+      <>
+        <StateBadge state="constructor" />
+        <ConfidenceBar value={7} />
+        <ConfidenceBar value={null} />
+      </>,
+    );
     expect(screen.getByText('Unknown')).toBeTruthy();
     expect(screen.getAllByRole('meter').map((m) => m.getAttribute('aria-valuenow'))).toEqual(['100', '0']);
   });
@@ -276,15 +312,25 @@ describe('components', () => {
 
   it('a crashing screen is contained', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    const Boom = () => { throw new Error('x'); };
-    render(<ErrorBoundary><Boom /></ErrorBoundary>);
+    const Boom = () => {
+      throw new Error('x');
+    };
+    render(
+      <ErrorBoundary>
+        <Boom />
+      </ErrorBoundary>,
+    );
     expect(screen.getByText('This screen hit a problem')).toBeTruthy();
   });
 });
 
 describe('motion', () => {
-  const allowMotion = () => { window.matchMedia = () => ({ matches: false }); };
-  afterEach(() => { delete window.matchMedia; });
+  const allowMotion = () => {
+    window.matchMedia = () => ({ matches: false });
+  };
+  afterEach(() => {
+    delete window.matchMedia;
+  });
 
   it('joins the five records, and can pull them apart again', async () => {
     allowMotion();

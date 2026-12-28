@@ -12,7 +12,12 @@ import RecordStrip from '../components/RecordStrip.jsx';
 import StateBadge from '../components/StateBadge.jsx';
 import { Empty, ErrorState, Loading, SourceNotice } from '../components/States.jsx';
 
-const AHEAD = [[0, 'Today'], [30, '+30 days'], [90, '+90 days'], [365, '+1 year']];
+const AHEAD = [
+  [0, 'Today'],
+  [30, '+30 days'],
+  [90, '+90 days'],
+  [365, '+1 year'],
+];
 
 const GROUPS = [
   ['Identity', /gstin|pan|name|pin|address|udyam|district|state|employee|turnover|industry/i],
@@ -41,10 +46,17 @@ function NoAccount() {
   return (
     <Empty title="No account open">
       <p>Search for a company to open its brief.</p>
-      <Link className="btn" to="/">Go to search</Link>
+      <Link className="btn" to="/">
+        Go to search
+      </Link>
       {recents.length > 0 && (
         <p className="chips">
-          Recent {recents.map((r) => <Link key={r.id} className="chip" to={`/account/${encodeURIComponent(r.id)}`}>{r.name}</Link>)}
+          Recent{' '}
+          {recents.map((r) => (
+            <Link key={r.id} className="chip" to={`/account/${encodeURIComponent(r.id)}`}>
+              {r.name}
+            </Link>
+          ))}
         </p>
       )}
     </Empty>
@@ -53,9 +65,9 @@ function NoAccount() {
 
 function BriefFor({ id }) {
   const [ahead, setAhead] = useState(0);
-  const { data, source, reason, error, loading, reload } = useRequest(
-    (o) => api.account(id, ahead, o), `${id}|${ahead}`, { keepPrevious: true },
-  );
+  const { data, source, reason, error, loading, reload } = useRequest((o) => api.account(id, ahead, o), `${id}|${ahead}`, {
+    keepPrevious: true,
+  });
 
   useEffect(() => {
     if (data) addRecent(data.account_id, data.legal_name);
@@ -65,7 +77,9 @@ function BriefFor({ id }) {
     return (
       <Empty title="No account matches">
         <p>There is no account with the ID “{id}” in this dataset.</p>
-        <Link className="btn" to="/">Search again</Link>
+        <Link className="btn" to="/">
+          Search again
+        </Link>
       </Empty>
     );
   }
@@ -86,8 +100,16 @@ function BriefFor({ id }) {
         </div>
         <Ring value={identity.confidence} label="Confidence in identity" />
         <dl className="facts">
-          <div><dt>Bought so far</dt><dd><Money value={data.lifetime_value_inr} /></dd></div>
-          <div><dt>Last order</dt><dd>{data.last_order_days === null ? 'No orders' : ago(data.last_order_days)}</dd></div>
+          <div>
+            <dt>Bought so far</dt>
+            <dd>
+              <Money value={data.lifetime_value_inr} />
+            </dd>
+          </div>
+          <div>
+            <dt>Last order</dt>
+            <dd>{data.last_order_days === null ? 'No orders' : ago(data.last_order_days)}</dd>
+          </div>
         </dl>
       </header>
 
@@ -101,22 +123,32 @@ function BriefFor({ id }) {
             <p id="ahead-label">Confidence as of</p>
             <div role="group" aria-labelledby="ahead-label" className="segmented">
               {AHEAD.map(([days, label]) => (
-                <button key={days} type="button" aria-pressed={ahead === days} onClick={() => setAhead(days)}>{label}</button>
+                <button key={days} type="button" aria-pressed={ahead === days} onClick={() => setAhead(days)}>
+                  {label}
+                </button>
               ))}
             </div>
           </div>
           {data.claims.length === 0 && (
-            <Empty title="No facts yet"><p>This account has no claims with sources.</p></Empty>
+            <Empty title="No facts yet">
+              <p>This account has no claims with sources.</p>
+            </Empty>
           )}
           {groupClaims(data.claims).map(([title, claims]) => (
             <section key={title}>
               <h2 className="section-title">{title}</h2>
               <ul className="claims">
-                {claims.map((claim, i) => <ClaimRow key={`${claim.fact}|${claim.value}|${i}`} claim={claim} />)}
+                {claims.map((claim, i) => (
+                  <ClaimRow key={`${claim.fact}|${claim.value}|${i}`} claim={claim} />
+                ))}
               </ul>
             </section>
           ))}
-          {data.claims.length > 0 && <p className="muted small">Tap a fact to see where it came from. The marks on each bar are 50% (Probable) and 85% (Confirmed).</p>}
+          {data.claims.length > 0 && (
+            <p className="muted small">
+              Tap a fact to see where it came from. The marks on each bar are 50% (Probable) and 85% (Confirmed).
+            </p>
+          )}
         </div>
       </div>
     </article>

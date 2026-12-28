@@ -19,7 +19,12 @@ function Suggestions() {
   if (!two.length) return null;
   return (
     <p className="chips">
-      Try {two.map((name) => <Link key={name} className="chip" to={`/?q=${encodeURIComponent(name)}`}>{name}</Link>)}
+      Try{' '}
+      {two.map((name) => (
+        <Link key={name} className="chip" to={`/?q=${encodeURIComponent(name)}`}>
+          {name}
+        </Link>
+      ))}
     </p>
   );
 }
@@ -59,19 +64,36 @@ export default function Search() {
         <h1>{q ? 'Search' : 'Who are you calling on?'}</h1>
         {!q && <p className="hero-sub">Every fact about your customer, with its proof.</p>}
         <form className="searchbox" role="search" onSubmit={submit}>
-          <label htmlFor="q" className="sr-only">Company name, GSTIN, phone, email domain or PIN code</label>
+          <label htmlFor="q" className="sr-only">
+            Company name, GSTIN, phone, email domain or PIN code
+          </label>
           <input
-            id="q" type="search" value={text} maxLength={120} autoFocus autoComplete="off" enterKeyHint="search"
-            placeholder="Name, GSTIN or PIN" onChange={(e) => setText(e.target.value)}
+            id="q"
+            type="search"
+            value={text}
+            maxLength={120}
+            autoFocus
+            autoComplete="off"
+            enterKeyHint="search"
+            placeholder="Name, GSTIN or PIN"
+            onChange={(e) => setText(e.target.value)}
           />
-          <button type="submit" className="btn btn-hot">Search</button>
+          <button type="submit" className="btn btn-hot">
+            Search
+          </button>
         </form>
         {!q && usingMocks() && (
           <p className="chips start">
             Try
-            <Link className="chip" to="/?q=Acme%20Robotics">Acme Robotics</Link>
-            <Link className="chip" to="/territory?pin=560058">560058</Link>
-            <Link className="chip" to="/?q=29AAACA">29AAACA</Link>
+            <Link className="chip" to="/?q=Acme%20Robotics">
+              Acme Robotics
+            </Link>
+            <Link className="chip" to="/territory?pin=560058">
+              560058
+            </Link>
+            <Link className="chip" to="/?q=29AAACA">
+              29AAACA
+            </Link>
           </p>
         )}
       </div>
@@ -83,7 +105,13 @@ export default function Search() {
             <>
               <h2 className="section-title">Recently opened</h2>
               <ul className="list">
-                {recents.map((r) => <li key={r.id}><Link className="row" to={`/account/${encodeURIComponent(r.id)}`}><strong>{r.name}</strong></Link></li>)}
+                {recents.map((r) => (
+                  <li key={r.id}>
+                    <Link className="row" to={`/account/${encodeURIComponent(r.id)}`}>
+                      <strong>{r.name}</strong>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </>
           )}
@@ -115,7 +143,13 @@ export default function Search() {
                       <span className="row-main">
                         <strong>{r.name}</strong>
                         <span className="muted small">
-                          {[r.district, r.records !== null && `${r.records} records`, MATCHED[r.matched_on] && `matched on ${MATCHED[r.matched_on]}`].filter(Boolean).join(', ')}
+                          {[
+                            r.district,
+                            r.records !== null && `${r.records} records`,
+                            MATCHED[r.matched_on] && `matched on ${MATCHED[r.matched_on]}`,
+                          ]
+                            .filter(Boolean)
+                            .join(', ')}
                         </span>
                       </span>
                       <StateBadge state={r.identity_state} />

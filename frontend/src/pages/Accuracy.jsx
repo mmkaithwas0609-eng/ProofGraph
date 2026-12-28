@@ -9,22 +9,41 @@ import { motionOK } from '../motion.js';
 import MetricTile from '../components/MetricTile.jsx';
 import { Empty, ErrorState, Loading, SourceNotice } from '../components/States.jsx';
 
-const COLOURS = { ProofGraph: '#e5303f', Naive: '#8d878a' };
+const COLOURS = { ProofGraph: '#e5303f', Learned: '#f5f2f2', Naive: '#8d878a' };
 
-function Comparison({ title, ours, naive }) {
-  const rows = [{ name: 'ProofGraph', rate: ours }, { name: 'Naive', rate: naive }];
+function Comparison({ title, ours, naive, learned }) {
+  const rows = [
+    { name: 'ProofGraph', rate: ours },
+    ...(learned === undefined ? [] : [{ name: 'Learned', rate: learned }]),
+    { name: 'Naive', rate: naive },
+  ];
   if (ours === null && naive === null) return null;
   return (
     <figure className="chart">
       <figcaption>{title}</figcaption>
-      <div role="img" aria-label={`${title}: ProofGraph ${pct(ours)}, naive matching ${pct(naive)}`}>
-        <ResponsiveContainer width="100%" height={112}>
+      <div role="img" aria-label={`${title}: ${rows.map((r) => `${r.name} ${pct(r.rate)}`).join(', ')}`}>
+        <ResponsiveContainer width="100%" height={rows.length * 56}>
           <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 56, bottom: 0, left: 0 }}>
             <XAxis type="number" domain={[0, 1]} hide />
-            <YAxis type="category" dataKey="name" width={86} tickLine={false} axisLine={{ stroke: '#4a4246' }} tick={{ fill: '#f5f2f2', fontSize: 13 }} />
-            <Tooltip contentStyle={{ background: '#000', border: '1px solid #4a4246', borderRadius: 8 }} itemStyle={{ color: '#f5f2f2' }} labelStyle={{ color: '#f5f2f2' }} formatter={(v) => [pct(v), title]} cursor={{ fill: '#262326' }} />
+            <YAxis
+              type="category"
+              dataKey="name"
+              width={86}
+              tickLine={false}
+              axisLine={{ stroke: '#4a4246' }}
+              tick={{ fill: '#f5f2f2', fontSize: 13 }}
+            />
+            <Tooltip
+              contentStyle={{ background: '#000', border: '1px solid #4a4246', borderRadius: 8 }}
+              itemStyle={{ color: '#f5f2f2' }}
+              labelStyle={{ color: '#f5f2f2' }}
+              formatter={(v) => [pct(v), title]}
+              cursor={{ fill: '#262326' }}
+            />
             <Bar dataKey="rate" barSize={26} radius={[0, 4, 4, 0]} isAnimationActive={motionOK()} animationDuration={900}>
-              {rows.map((r) => <Cell key={r.name} fill={COLOURS[r.name]} />)}
+              {rows.map((r) => (
+                <Cell key={r.name} fill={COLOURS[r.name]} />
+              ))}
               <LabelList dataKey="rate" position="right" formatter={(v) => pct(v)} fill="#f5f2f2" fontSize={13} />
             </Bar>
           </BarChart>
@@ -55,10 +74,18 @@ function Mistake({ e }) {
   return (
     <li className="card">
       <p className={`kind ${wrong ? 'miss' : ''}`}>{wrong ? 'Wrong merge' : 'Missed match'}</p>
-      <p><code>{e.a}</code> and <code>{e.b}</code></p>
-      <p className="muted small">Evidence: {e.evidence.join(', ') || 'none listed'}. {e.points ?? '—'} points, {pct(e.probability, 0)} probability.</p>
+      <p>
+        <code>{e.a}</code> and <code>{e.b}</code>
+      </p>
+      <p className="muted small">
+        Evidence: {e.evidence.join(', ') || 'none listed'}. {e.points ?? '—'} points, {pct(e.probability, 0)} probability.
+      </p>
       {!wrong && short.length > 0 && <p className="small">Held back because {short.join(' and ')}.</p>}
-      {e.in_review_queue && <Link className="btn btn-small" to="/review">Decide in the review queue</Link>}
+      {e.in_review_queue && (
+        <Link className="btn btn-small" to="/review">
+          Decide in the review queue
+        </Link>
+      )}
     </li>
   );
 }
@@ -88,13 +115,28 @@ function Regenerate({ onDone }) {
         <p className="muted">This needs the backend. Demo data cannot be regenerated.</p>
       ) : (
         <form className="filters" onSubmit={submit}>
-          <label>Seed<input type="number" required min="0" step="1" value={form.seed} onChange={set('seed')} /></label>
-          <label>Companies<input type="number" required min="10" max="200" step="1" value={form.companies} onChange={set('companies')} /></label>
-          <label>Noise (0 to 1)<input type="number" required min="0" max="1" step="0.05" value={form.noise} onChange={set('noise')} /></label>
-          <button type="submit" className="btn" disabled={state.busy}>{state.busy ? 'Generating…' : 'Generate dataset'}</button>
+          <label>
+            Seed
+            <input type="number" required min="0" step="1" value={form.seed} onChange={set('seed')} />
+          </label>
+          <label>
+            Companies
+            <input type="number" required min="10" max="200" step="1" value={form.companies} onChange={set('companies')} />
+          </label>
+          <label>
+            Noise (0 to 1)
+            <input type="number" required min="0" max="1" step="0.05" value={form.noise} onChange={set('noise')} />
+          </label>
+          <button type="submit" className="btn" disabled={state.busy}>
+            {state.busy ? 'Generating…' : 'Generate dataset'}
+          </button>
         </form>
       )}
-      {state.message && <p role="status" className={state.failed ? 'field-error' : ''}>{state.message}</p>}
+      {state.message && (
+        <p role="status" className={state.failed ? 'field-error' : ''}>
+          {state.message}
+        </p>
+      )}
     </details>
   );
 }
@@ -102,6 +144,7 @@ function Regenerate({ onDone }) {
 export default function Accuracy() {
   const { data, source, reason, error, loading, reload } = useRequest((o) => api.metrics(o), 'metrics', { keepPrevious: true });
 
+  const learned = useRequest((o) => api.model(o), 'model').data;
   return (
     <div>
       <h1>Accuracy</h1>
@@ -111,27 +154,95 @@ export default function Accuracy() {
       {data && (
         <>
           {source !== 'live' && (
-            <p className="notice example"><strong>Example numbers, not measured results.</strong> Connect the backend to measure the real dataset.</p>
+            <p className="notice example">
+              <strong>Example numbers, not measured results.</strong> Connect the backend to measure the real dataset.
+            </p>
           )}
           <p className="lead">{summarise(data)}</p>
           <div className="tiles">
-            <MetricTile title="Match rate" value={data.proofgraph.match_rate} baseline={data.naive.match_rate} target={RULES.targetMatchRate} better="higher" help="True pairs we merged, out of all true pairs." />
-            <MetricTile title="False-merge rate" value={data.proofgraph.false_merge_rate} baseline={data.naive.false_merge_rate} target={RULES.targetFalseMergeRate} better="lower" help="Wrong pairs, out of all pairs we merged." />
+            <MetricTile
+              title="Match rate"
+              value={data.proofgraph.match_rate}
+              baseline={data.naive.match_rate}
+              target={RULES.targetMatchRate}
+              better="higher"
+              help="True pairs we merged, out of all true pairs."
+            />
+            <MetricTile
+              title="False-merge rate"
+              value={data.proofgraph.false_merge_rate}
+              baseline={data.naive.false_merge_rate}
+              target={RULES.targetFalseMergeRate}
+              better="lower"
+              help="Wrong pairs, out of all pairs we merged."
+            />
           </div>
           <div className="charts">
-            <Comparison title="Match rate (higher is better)" ours={data.proofgraph.match_rate} naive={data.naive.match_rate} />
-            <Comparison title="False-merge rate (lower is better)" ours={data.proofgraph.false_merge_rate} naive={data.naive.false_merge_rate} />
+            <Comparison
+              title="Match rate (higher is better)"
+              ours={data.proofgraph.match_rate}
+              naive={data.naive.match_rate}
+              learned={learned?.match_rate}
+            />
+            <Comparison
+              title="False-merge rate (lower is better)"
+              ours={data.proofgraph.false_merge_rate}
+              naive={data.naive.false_merge_rate}
+              learned={learned?.false_merge_rate ?? undefined}
+            />
+          </div>
+          <div className="table-wrap">
+            <table className="grid-table">
+              <thead>
+                <tr>
+                  <th>Matcher</th>
+                  <th>Match rate</th>
+                  <th>False merges</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Rules (ProofGraph today)</td>
+                  <td>{pct(data.proofgraph.match_rate)}</td>
+                  <td>{pct(data.proofgraph.false_merge_rate)}</td>
+                </tr>
+                <tr>
+                  <td>Learned model</td>
+                  {learned ? (
+                    <>
+                      <td>{pct(learned.match_rate)}</td>
+                      <td>{pct(learned.false_merge_rate)}</td>
+                    </>
+                  ) : (
+                    <td colSpan={2} className="muted">
+                      Not trained yet
+                    </td>
+                  )}
+                </tr>
+                <tr>
+                  <td>Naive key matching</td>
+                  <td>{pct(data.naive.match_rate)}</td>
+                  <td>{pct(data.naive.false_merge_rate)}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
           <p className="muted small">
-            Measured on {data.identity_records ?? '—'} identity records with {data.true_pairs ?? '—'} true pairs.
-            Correct merges {data.proofgraph.tp ?? '—'}, wrong {data.proofgraph.fp ?? '—'}, missed {data.proofgraph.fn ?? '—'}.
-            Naive matching merges on any shared GSTIN, phone, email or IP, or a similar name.
+            Measured on {data.identity_records ?? '—'} identity records with {data.true_pairs ?? '—'} true pairs. Correct merges{' '}
+            {data.proofgraph.tp ?? '—'}, wrong {data.proofgraph.fp ?? '—'}, missed {data.proofgraph.fn ?? '—'}. Naive matching merges on any
+            shared GSTIN, phone, email or IP, or a similar name.
           </p>
           <h2 className="section-title">Where it goes wrong</h2>
           {data.errors.length === 0 ? (
-            <Empty title="No mistakes listed"><p>The backend returned an empty error list for this dataset.</p></Empty>
+            <Empty title="No mistakes listed">
+              <p>The backend returned an empty error list for this dataset.</p>
+            </Empty>
           ) : (
-            <ul className="cards">{data.errors.map((e) => <Mistake key={`${e.a}|${e.b}`} e={e} />)}</ul>
+            <ul className="cards">
+              {data.errors.map((e) => (
+                <Mistake key={`${e.a}|${e.b}`} e={e} />
+              ))}
+            </ul>
           )}
           <Regenerate onDone={reload} />
         </>

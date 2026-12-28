@@ -9,6 +9,12 @@ Result: 99.7% match rate, 0.0% false merges (naive key-matching: 99.0% false mer
 
 The first start takes about 15 seconds (it scores the naive baseline once and saves it); later starts take about 4 seconds.
 
+![Home screen](docs/screenshots/desktop-home.png)
+
+| Customer brief | Accuracy |
+|---|---|
+| ![Brief](docs/screenshots/desktop-brief.png) | ![Accuracy](docs/screenshots/desktop-accuracy.png) |
+
 ## Run on Windows (easiest)
 
 Install once:

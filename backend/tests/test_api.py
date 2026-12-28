@@ -68,7 +68,7 @@ def test_territory_by_pin(client):
     body = client.get("/api/territory", params={"pin": "560058"}).json()
     assert body["filter"]["district"] == "Bengaluru Urban"
     scores = [a["score"] for a in body["accounts"]]
-    assert body["accounts"]
+    assert body["accounts"] and all(s >= 0 for s in scores)
 
 
 def test_metrics_compare_with_naive(client):

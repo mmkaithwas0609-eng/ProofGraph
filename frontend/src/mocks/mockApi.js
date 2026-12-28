@@ -21,7 +21,15 @@ export function scoreClaim(claim, daysAhead = 0) {
   const sources = claim.sources.map(([record_id, type, days, origin]) => {
     const rule = SOURCE_RULES[type];
     const age = days + daysAhead;
-    return { record_id, type, days_ago: age, origin: origin || record_id, reliability: rule.reliability, freshness: 0.5 ** (age / rule.halfLife), stale: age > rule.staleAfter };
+    return {
+      record_id,
+      type,
+      days_ago: age,
+      origin: origin || record_id,
+      reliability: rule.reliability,
+      freshness: 0.5 ** (age / rule.halfLife),
+      stale: age > rule.staleAfter,
+    };
   });
   const best = new Map();
   for (const s of sources) {
@@ -111,7 +119,11 @@ export const mockApi = {
       .filter((x) => x.on)
       .slice(0, 6)
       .map(({ a, on }) => ({
-        account_id: a.id, name: a.name, matched_on: on, district: a.district, identity_state: a.state,
+        account_id: a.id,
+        name: a.name,
+        matched_on: on,
+        district: a.district,
+        identity_state: a.state,
         records: Object.values(a.merged).reduce((x, y) => x + y, 0),
       }));
     return { query: q, took_ms: 1, results };
@@ -140,8 +152,13 @@ export const mockApi = {
     const accounts = ACCOUNTS.filter((a) => (wantedPin ? a.pin === wantedPin : wanted && a.district.toLowerCase() === wanted))
       .filter((a) => !build || a.pitch.build === build)
       .map((a) => ({
-        account_id: a.id, name: a.name, score: territoryScore(a), lifetime_value_inr: a.value,
-        last_order_days: a.lastOrder, stage: a.stage, top_gap: a.pitch.items[0] || null,
+        account_id: a.id,
+        name: a.name,
+        score: territoryScore(a),
+        lifetime_value_inr: a.value,
+        last_order_days: a.lastOrder,
+        stage: a.stage,
+        top_gap: a.pitch.items[0] || null,
       }))
       .sort((x, y) => y.score - x.score);
     const found = ACCOUNTS.find((a) => a.district.toLowerCase() === wanted)?.district;
