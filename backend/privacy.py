@@ -90,7 +90,8 @@ def erase_person(store: Store, key: str) -> dict | None:
             "kept": KEPT,
         }
         with store.con:
-            store.con.execute("INSERT INTO receipts VALUES (?, ?, ?, ?, ?)",
+            store.con.execute("INSERT INTO receipts (receipt_id, time, person_key, records_changed, fields_erased)"
+                              " VALUES (?, ?, ?, ?, ?)",
                               (receipt["receipt_id"], receipt["time"], key, receipt["records_changed"],
                                ",".join(receipt["fields_erased"])))
         store.rebuild()

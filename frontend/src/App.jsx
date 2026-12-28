@@ -9,6 +9,7 @@ import Territory from './pages/Territory.jsx';
 import Review from './pages/Review.jsx';
 import Privacy from './pages/Privacy.jsx';
 import Leads from './pages/Leads.jsx';
+import Import from './pages/Import.jsx';
 import Roadmap from './pages/Roadmap.jsx';
 
 // The chart library is the heaviest part, so it loads only when Accuracy is opened.
@@ -21,6 +22,7 @@ const MAIN = [
   ['/accuracy', 'Accuracy', 'accuracy'],
 ];
 const MORE = [
+  ['/import', 'Import', 'import'],
   ['/review', 'Review queue', 'review'],
   ['/privacy', 'Privacy', 'privacy'],
   ['/roadmap', 'Roadmap', 'roadmap'],
@@ -109,6 +111,7 @@ export default function App() {
                 <Route path="/review" element={<Review />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/leads" element={<Leads />} />
+                <Route path="/import" element={<Import />} />
                 <Route path="/roadmap" element={<Roadmap />} />
                 <Route
                   path="*"

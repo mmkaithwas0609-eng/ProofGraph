@@ -329,12 +329,13 @@ export const api = {
     return { data: learned, source: 'live' };
   },
   // POST /api/v1/import (multipart: file, mapping?, record_type?) -> { rows_added, rows_skipped, skipped }
-  // Contract: docs/IMPORT.md. Empty mapping = the server's suggested mapping.
+  // Contract: docs/IMPORT.md. Columns marked "Not in this file" ('') are left out of the mapping.
   importFile: async (file, mapping, recordType) => {
     if (usingMocks()) throw new ApiError('rejected', 'Importing needs the backend.');
+    const chosen = Object.fromEntries(Object.entries(mapping || {}).filter(([, header]) => header));
     const body = new FormData();
     body.append('file', file);
-    if (mapping && Object.keys(mapping).length) body.append('mapping', JSON.stringify(mapping));
+    if (Object.keys(chosen).length) body.append('mapping', JSON.stringify(chosen));
     if (recordType) body.append('record_type', recordType);
     const data = obj(await http('/api/v1/import', { method: 'POST', body, timeout: TIMEOUTS.regenerate }));
     return {

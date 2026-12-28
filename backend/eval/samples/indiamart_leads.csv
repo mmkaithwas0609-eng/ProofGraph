@@ -1,0 +1,101 @@
+Query ID,Query Date,Company,Email,Mobile,Product,City,Pincode
+R00003,2026-07-16,Delta Electronics Private Limited,,9513506295,wheel encoder,Ernakulam,682001
+R00020,2026-01-30,Agni Electronics LLP,vivaan.patel507@gmail.com,9673429821,HMI,Chennai,600001
+R00026,2026-12-02,Helios Robotics Private Limited,diya.menon359@gmail.com,9547658823,LiPo battery,Bengaluru Urban,560073
+R00032,2026-08-02,Helios Robotics LLP,,9547658823,controller,Mysuru,570001
+R00038,2026-02-04,Dhruva Electronics P Ltd,ananya.iyer101@gmail.com,8576347487,controller board,Bengaluru Urban,560100
+R00045,2026-10-20,Dhruva Electronics LLP,aditya.iyer774@gmail.com,8576347487,LiPo battery,Dakshina Kannada,575001
+R00052,2026-02-03,Srya Automation Private Limited,aditya.patel645@gmail.com,8090095659,extruder,Dakshina Kannada,175001
+R00061,2026-10-08,Surya Automation LLP,diya.patel626@gmail.com,,stepper motor,Mysuru,570010
+R00067,2026-10-21,Falcon Manufacturing Private Limited,rahul.rao75@gmail.com,9153722675,controller,Nagpur,440001
+R00076,2026-04-20,Falcon Manufacturing LLP,sanjay.patel510@gmail.com,9153722675,PLC,Ahmedabad,380015
+R00091,2026-09-08,Shri Engineering LLP,kavya.kulkarni280@gmail.com,7069775206,LiDAR,Pune,411026
+R00096,2026-07-07,Kinetic Robotics Limited,vivaan.joshi94@gmail.com,,battery pack,Dharwad,580020
+R00110,2026-11-21,Shree Ganesh Robotics LLP,rahul.patel126@gmail.com,9379111576,wheel encoder,Ahmedabad,380015
+R00124,2026-12-02,Zeal Manufacturing Private Limited,ananya.kulkarni494@gmail.com,6721681088,GPS module,Ahmedabad,380017
+R00136,2026-08-07,Sri Balaji UAV Systems Private Limited,,7027508300,stepper motor,Pune,411026
+R00155,2026-07-30,Zeal UAV System Pvt Ltd,arjun.patel361@gmail.com,,GPS module,Ahmedabad,380001
+R00164,2026-08-24,Amrit Aerospce Pvt Ltd,ananya.patel84@gmail.com,6699029263,hotend,New Delhi,130001
+R00178,2026-10-03,Tejas UAV Systems Limited,arjun.iyer823@gmail.com,7988209457,stepper motor,Bengaluru Urban,560038
+R00186,2026-02-03,Bhavya Engineering Pvt Ltd,sanjay.patel406@gmail.com,8790557748,HMI,Nagpur,440601
+R00203,2026-02-08,Sahyadri Automation Limited,aarav.gupta959@gmail.com,7023431760,wheel encoder,Lucknow,226001
+R00213,2026-07-18,Cobalt Aerospace Pvt Ltd,ishita.kulkarni594@gmail.com,8277407405,motor driver,Coimbatore,641021
+R00230,2026-10-11,indhu Automation Limited,,7368543960,motor driver,Bengaluru Urban,960100
+R00237,2025-12-13,Udaan Automation Pvt Ltd,ananya.gupta380@gmail.com,8108139916,ESC,Belagavi,596001
+R00249,2026-10-14,Aadhya Manufacturing Pvt Ltd,,6126403654,wheel encoder,Belagavi,590001
+R00256,2026-11-04,Jyoti Manufacturing Limitd,priya.kulkarni880@gmail.com,8769675658,conveyor belt,Chennai,600052
+R00269,2026-08-16,Nova Electronics LLP,aditya.kumar212@gmail.com,8284538836,flight controller,Mysuru,570001
+R00281,2026-02-10,Kavei Aerospace LLP,sanjay.menon421@gmail.com,9666905508,HMI,Belagavi,590001
+R00289,2026-05-14,Quantum Automation Limited,,7619611775,frame,Madurai,645001
+R00297,2026-03-26,Saarthi Aerospace Private Limited,sanjay.kulkarni117@gmail.com,8284293892,servo motor,Dharwad,580020
+R00313,2026-05-20,Sudarshan Engineering LLP,rohan.nair481@gmail.com,7900659479,print bed,Mumbai,400005
+R00321,2026-08-20,Varun Engineering Limited,priya.reddy815@gmail.com,7916172909,motors,Nagpur,440001
+R00343,2026-11-26,Charak Robotics Pvt Ltd,rohan.sharma347@gmail.com,8791706578,conveyor belt,Hyderabad,500001
+R00350,2026-11-27,ARJUN UAV SYSTEMS LIMITED,aarav.joshi816@gmail.com,9514617135,LiPo battery,Gautam Buddha Nagar,201361
+R00358,2026-10-18,Meru Manufacturing LLP,arjun.patel124@gmail.com,6902548018,flight controller,Coimbatore,641001
+R00365,2026-05-10,Vayu Manufacturing Private Limited,kavya.kumar142@gmail.com,7292961754,stepper motor,Nashik,422001
+R00378,2026-01-07,Kesari lectronics LLP,aditya.sharma911@gmail.com,7361698755,motors,New Delhi,110020
+R00392,2026-06-27,Madhav Electronics P Ltd,,9787322272,ESC,Kolkata,700091
+R00396,2026-02-13,Deccan UAV Systems Limited,meera.sharma896@gmail.com,8529541928,GPS module,Gautam Buddha Nagar,261301
+R00403,2025-12-14,Sri Lakshmi Manufacturing Private Limited,diya.sharma931@gmail.com,7645240109,stepper motor,Gautam Buddha Nagar,201301
+R00415,2026-11-28,Param Automation Private Limited,ananya.iyer456@gmail.com,9911195389,battery pack,Madurai,625001
+R00424,2026-04-20,Orion Electronics Pvt Ltd,meera.singh280@gmail.com,7069231597,extruder,Nashik,422001
+R00436,2026-01-10,Ravi Automaton Pvt Ltd,rohan.kumar30@gmail.com,,frame,Belagavi,590031
+R00443,2026-02-04,Charak Electronics Pvt Ltd,arjun.patel347@gmail.com,6717602886,hotend,Gautam Buddha Nagar,201501
+R00458,2026-02-22,Sri Balaj Aerospace Limited,rahul.iyer429@gmail.com,7843667952,motor driver,Pune,811001
+R00465,2026-10-22,Sahyadri Electronics Limited,meera.joshi229@gmail.com,6400773330,hotend,Nagpur,445001
+R00472,2026-03-11,Vyom UAV Sstems LLP,arjun.singh584@gmail.com,8905866732,frame,Madurai,625001
+R00486,2026-08-26,Narmada Automation P Ltd,arjun.kulkarni339@gmail.com,9462451138,motor driver,Coimbatore,641001
+R00492,2026-05-01,Brahma Aerospace LLP,sanjay.reddy380@gmail.com,9874649924,controller,Hyderabad,500001
+R00500,2026-05-20,Meru UAV Systems Pvt Ltd,,9530672554,LiPo battery,Belagavi,590001
+R00507,2026-05-17,Pava Manufacturing LLP,kavya.singh51@gmail.com,9103414949,servo motor,Belagavi,590001
+R00527,2026-06-12,Garuda UAV Systems Private Limited,rahul.kulkarni240@gmail.com,8512466972,proximity sensor,Mumbai,405093
+R00532,2026-03-05,Orion Manufacturing Pvt Ltd,rohan.menon992@gmail.com,8707630434,LiDAR,Bengaluru Urban,560101
+R00539,2026-11-26,Eklavya Electronics Pvt Ltd,aarav.sharma504@gmail.com,8328289867,hotend,Ernakulam,682030
+R00546,2026-06-04,Kalpa Engineering Pvt Ltd,arjun.singh389@gmail.com,9197056692,wheel encoder,Coimbatore,641021
+R00555,2026-11-28,BHARAT MANUFACTURING PRIVATE LIMITED,diya.joshi840@gmail.com,8811704458,LiPo battery,Jaipur,502001
+R00564,2026-06-01,Sudarshan Automation Private Lmited,vivaan.gupta747@gmail.com,6762203223,GPS module,Dharwad,580020
+R00570,2026-07-11,Om Sai Engineering Private Limited,neha.gupta954@gmail.com,,servo motor,Gautam Buddha Nagar,201301
+R00578,2026-07-26,Chakra UAV Systems Privat Limited,sanjay.kulkarni302@gmail.com,,battery pack,Chennai,600032
+R00585,2026-06-26,Tapt UAV Systems Pvt Ltd,sanjay.sharma879@gmail.com,,GPS module,Pune,411067
+R00592,2026-09-28,Nova Manufacturing Pvt Ltd,ishita.rao648@gmail.com,7074487446,servo motor,Hyderabad,500001
+R00606,2026-07-27,Shree Lakshmi Robotics Pvt Ltd,ananya.patel413@gmail.com,6144449878,HMI,Dharwad,580020
+R00617,2026-11-04,Nakshatra Robotcs Private Limited,diya.reddy532@gmail.com,7385223202,controller board,Chennai,600032
+R00630,2026-08-27,Jupiter Automaion LLP,aarav.menon293@gmail.com,9996393323,PLC,Dakshina Kannada,575009
+R00638,2026-01-02,Krypton Robotics Pvt Ltd,sanjay.iyer236@gmail.com,7175566078,frame,Chennai,400001
+R00656,2026-07-17,Tejas Automation Private Lmited,aarav.nair338@gmail.com,6956283422,LiPo battery,Madurai,625001
+R00665,2026-02-12,agar UAV Systems Pvt Ltd,rohan.joshi713@gmail.com,7965183958,wheel encoder,Ahmedabad,380015
+R00675,2026-03-12,SHAKTI UAV SYSTEMS LLP,kavya.menon110@gmail.com,9524236296,LiDAR,Chennai,600038
+R00681,2026-02-19,Shree Manufacturing Private Limited,meera.reddy223@gmail.com,9887520026,LiDAR,Ernakulam,682030
+R00686,2026-04-11,Param Aerospace Limited,aditya.sharma988@gmail.com,6383455041,wheel encoder,Bengaluru Urban,560100
+R00692,2026-02-17,Sri Balaji Automation LLP,aditya.nair779@gmail.com,7231789443,wheel encoder,Nagpur,440001
+R00699,2026-07-16,Arya Engineering Limited,aditya.kumar512@gmail.com,8984422776,frame,Gautam Buddha Nagar,201301
+R00722,2026-03-10,Gagan Mnufacturing Limited,rohan.sharma681@gmail.com,6551336614,motor driver,Coimbatore,641021
+R00728,2026-03-25,Mitra Manufacturing LLP,ananya.rao289@gmail.com,7997647004,servo motor,Jaipur,302001
+R00735,2026-03-31,Vayu Engineering Pvt Ltd,priya.iyer113@gmail.com,6490584479,servo motor,Chennai,600258
+R00748,2026-04-03,Dakshin Engineering Limited,aditya.singh852@gmail.com,7885062138,battery pack,Dakshina Kannada,575001
+R00755,2026-05-02,Arya UAV Systems Priate Limited,ananya.iyer93@gmail.com,8550709087,hotend,Jaipur,302001
+R00774,2026-04-05,Meru Aerospace Limited,rahul.singh675@gmail.com,7279171702,battery pack,Ahmedabad,340001
+R00791,2026-07-15,Satpura Aerospace LLP,arjun.iyer778@gmail.com,7782356404,frame,Kolkata,700091
+R00799,2026-02-21,Chetak Manufacturing Privae Limited,vivaan.rao542@gmail.com,,battery pack,Jaipur,302001
+R00818,2026-04-03,Nova Automation Limited,meera.rao621@gmail.com,9168483391,stepper motor,Mumbai,400001
+R00823,2026-08-09,Ajun Robotics Pvt Ltd,neha.kumar951@gmail.com,9632313508,hotend,Pune,411001
+R00836,2026-08-16,Swastik Aerospace Private Limited,sanjay.singh920@gmail.com,9739100911,wheel encoder,Ernakulam,682001
+R00844,2026-08-15,Quantum UAV Systems LLP,meera.patel873@gmail.com,9583110044,flight controller,Hyderabad,500001
+R00852,2026-02-11,Matrix Automation Pvt Ltd,,6151324727,flight controller,New Delhi,110020
+R00860,2026-08-26,Pragati Robotics Limited,kavya.nair43@gmail.com,7442721617,servo motor,Nagpur,440001
+R00874,2026-02-13,Shakti Electronis LLP,neha.rao172@gmail.com,,frame,Dakshina Kannada,545001
+R00892,2026-02-12,Shree Ganeh Electronics Limited,diya.iyer744@gmail.com,9238577119,controller board,Ernakulam,682001
+R00905,2026-07-25,Kaveri Electronics Limited,ananya.kumar498@gmail.com,8472370174,controller board,Ernakulam,682030
+R00913,2026-05-13,Agni Aerospace Limited,aarav.nair88@gmail.com,9888965964,controller board,New Delhi,110020
+R00936,2026-10-25,Shakti Robotics Pvt Ltd,kavya.iyer289@gmail.com,8341378744,LiDAR,Ernakulam,682030
+R00942,2026-07-08,Saarthi Automation Limited,rohan.gupta253@gmail.com,9033619942,motors,Coimbatore,641001
+R00950,2026-08-14,Deccan Electronics Private Limited,arjun.rao671@gmail.com,7312222041,extruder,Nashik,422008
+R00957,2026-10-24,M/s Indra Robotics LLP,diya.kumar409@gmail.com,6294178235,HMI,Coimbatore,641021
+R00964,2026-09-04,Hiranya Robotics Pvt Ltd,aditya.kulkarni287@gmail.com,6530937735,controller board,Belagavi,590001
+R00970,2026-04-24,Meru Automation LLP,aarav.kulkarni597@gmail.com,7922311807,controller board,Gautam Buddha Nagar,231301
+R01003,2026-11-28,SATPURA AUTOMATION PVT LTD,aarav.reddy704@gmail.com,8875079261,controller board,Coimbatore,641001
+R01012,2026-02-13,Rudra Robotics Pvt Ltd,,6445802627,extruder,Lucknow,226006
+R01028,2026-11-03,Jupter Robotics Pvt Ltd,vivaan.kulkarni358@gmail.com,9540388514,hotend,Pune,411026
+R01041,2026-10-30,Delta Aerospace Limited,ishita.rao512@gmail.com,9896222248,HMI,Lucknow,226001
+R01046,2026-10-31,Cobalt Robotics LLP,,7508505728,hotend,Nashik,322001
