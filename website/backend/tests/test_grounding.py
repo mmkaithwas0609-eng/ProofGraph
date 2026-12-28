@@ -113,13 +113,18 @@ def test_no_kept_sentence_can_lack_a_valid_cited_fact(monkeypatch):
     )
 
 
-def test_question_gold_ids_exist_and_schema_is_exact():
-    current_ids = {fact["id"] for fact in get_facts()}
+def test_question_gold_ids_exist_and_schema_is_exact(demo600_store):
+    facts = get_facts(demo600_store)
+    current_ids = {fact["id"] for fact in facts}
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
     assert len(questions) == 30
     assert all(set(question) == {"id", "question", "type", "gold_fact_ids", "expected_terms"} for question in questions)
     assert all(gold_id in current_ids for question in questions for gold_id in question["gold_fact_ids"])
-    assert len(make_questions()) == 30
+    fact_by_id = {fact["id"]: fact for fact in facts}
+    for question in questions:
+        gold_text = " ".join(fact_by_id[fact_id]["text"].casefold() for fact_id in question["gold_fact_ids"])
+        assert all(term.casefold() in gold_text for term in question["expected_terms"])
+    assert len(make_questions(facts)) == 30
 
 
 def test_answer_accuracy_requires_a_gold_citation_and_every_expected_term():
@@ -182,7 +187,7 @@ def test_ask_route_returns_keyword_only_when_ollama_is_offline(monkeypatch):
     from api import routes_ask
 
     facts = [FACT]
-    monkeypatch.setattr(routes_ask, "get_facts", lambda: facts)
+    monkeypatch.setattr(routes_ask, "get_facts", lambda _store: facts)
     monkeypatch.setattr(
         routes_ask,
         "hybrid",
@@ -199,7 +204,10 @@ def test_ask_route_returns_keyword_only_when_ollama_is_offline(monkeypatch):
         "chat_with_fallback",
         lambda *args, **kwargs: ChatOutcome(None, None, "keyword_only", "offline"),
     )
-    response = routes_ask.ask(routes_ask.AskRequest(question="What was bought?", vector_model="test-model"))
+    response = routes_ask.ask(
+        routes_ask.AskRequest(question="What was bought?", vector_model="test-model"),
+        store=None,
+    )
     assert response["mode"] == "keyword_only"
     assert response["llm_status"] == "offline"
     assert response["fallback_used"] == "keyword_only"
@@ -211,7 +219,7 @@ def test_ask_route_returns_keyword_only_when_ollama_is_offline(monkeypatch):
 def test_ask_route_reports_local_llm_fallback(monkeypatch):
     from api import routes_ask
 
-    monkeypatch.setattr(routes_ask, "get_facts", lambda: [FACT])
+    monkeypatch.setattr(routes_ask, "get_facts", lambda _store: [FACT])
     monkeypatch.setattr(
         routes_ask,
         "hybrid",
@@ -239,7 +247,10 @@ def test_ask_route_reports_local_llm_fallback(monkeypatch):
         },
     )
 
-    response = routes_ask.ask(routes_ask.AskRequest(question="What was bought?", vector_model="test-model"))
+    response = routes_ask.ask(
+        routes_ask.AskRequest(question="What was bought?", vector_model="test-model"),
+        store=None,
+    )
 
     assert response["llm"] == "llama3.2:3b"
     assert response["fallback_used"] == "local_llama3.2:3b"

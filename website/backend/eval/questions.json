@@ -1,375 +1,401 @@
 [
   {
     "id": "Q-001",
-    "question": "Who bought BLDC motors, 900 KV in Pune?",
+    "question": "Who bought ESC in Delhi?",
     "type": "purchase_city",
     "gold_fact_ids": [
-      "F-ee397113"
+      "F-06285b3d"
     ],
     "expected_terms": [
-      "Sahyadri Flight Systems",
-      "BLDC motors, 900 KV"
+      "Kesari Electronics LLP",
+      "ESC"
     ]
   },
   {
     "id": "Q-002",
-    "question": "Who bought BLDC motors, 750 W in Pune?",
+    "question": "Who bought frame in Mysuru?",
     "type": "purchase_city",
     "gold_fact_ids": [
-      "F-a0b7176d"
+      "F-1307829f"
     ],
     "expected_terms": [
-      "Western BLDC Machines",
-      "BLDC motors, 750 W"
+      "Indus Aerospace Private Limited",
+      "frame"
     ]
   },
   {
     "id": "Q-003",
-    "question": "Who bought Flight controllers in Pune?",
+    "question": "Who bought PLC in Ahmedabad?",
     "type": "purchase_city",
     "gold_fact_ids": [
-      "F-1d17ccec"
+      "F-1fa1a2e2"
     ],
     "expected_terms": [
-      "Mula Robotics Components",
-      "Flight controllers"
+      "Falcon Manufacturing LLP",
+      "PLC"
     ]
   },
   {
     "id": "Q-004",
-    "question": "Who bought Industrial BLDC motor, 1 kW in Mumbai?",
+    "question": "Who bought conveyor belt in Nashik?",
     "type": "purchase_city",
     "gold_fact_ids": [
-      "F-e5855b36"
+      "F-32b2caea"
     ],
     "expected_terms": [
-      "Konkan Autonomy Labs",
-      "Industrial BLDC motor, 1 kW"
+      "Orion Aerospace Private Limited",
+      "conveyor belt"
     ]
   },
   {
     "id": "Q-005",
-    "question": "Who bought Flight controller, Pixhawk-compatible in Bengaluru?",
+    "question": "Who bought proximity sensor in Delhi?",
     "type": "purchase_city",
     "gold_fact_ids": [
-      "F-cad5f5e8"
+      "F-400bc3cb"
     ],
     "expected_terms": [
-      "Cauvery UAV Works",
-      "Flight controller, Pixhawk-compatible"
+      "Prithvi Aerospace LLP",
+      "proximity sensor"
     ]
   },
   {
     "id": "Q-006",
-    "question": "Who bought BLDC motor controller, 48 V in Ahmedabad?",
+    "question": "Who bought flight controller in Hyderabad?",
     "type": "purchase_city",
     "gold_fact_ids": [
-      "F-222deeb4"
+      "F-4924e426"
     ],
     "expected_terms": [
-      "Sabarmati Motor Controls",
-      "BLDC motor controller, 48 V"
+      "Param UAV Systems Pvt Ltd",
+      "flight controller"
     ]
   },
   {
     "id": "Q-007",
-    "question": "Who bought Flight controller and telemetry set in Hyderabad?",
+    "question": "Who bought PLC in Hyderabad?",
     "type": "purchase_city",
     "gold_fact_ids": [
-      "F-bf2bc9ac"
+      "F-4b8b421f"
     ],
     "expected_terms": [
-      "Deccan Aero Electronics",
-      "Flight controller and telemetry set"
+      "Tridentra Automation Private Limited",
+      "PLC"
     ]
   },
   {
     "id": "Q-008",
-    "question": "What is the GSTIN of Sahyadri Flight Systems?",
-    "type": "gstin",
+    "question": "Who bought servo motor in Belagavi?",
+    "type": "purchase_city",
     "gold_fact_ids": [
-      "F-cc7e1eb0"
+      "F-50f414ce"
     ],
     "expected_terms": [
-      "27AAACA1234B1Z5"
+      "Pavan Manufacturing LLP",
+      "servo motor"
     ]
   },
   {
     "id": "Q-009",
-    "question": "What is the GSTIN of Western BLDC Machines?",
+    "question": "What is the GSTIN of Zeal Robotics Pvt Ltd?",
     "type": "gstin",
     "gold_fact_ids": [
-      "F-949dc6b5"
+      "F-00662982"
     ],
     "expected_terms": [
-      "27AACCS5678D1Z2"
+      "Zeal Robotics Pvt Ltd",
+      "27MZBCS1039K1ZM"
     ]
   },
   {
     "id": "Q-010",
-    "question": "What is the GSTIN of Mula Robotics Components?",
+    "question": "What is the GSTIN of Vega Engineering Limited?",
     "type": "gstin",
     "gold_fact_ids": [
-      "F-7445f0ef"
+      "F-00bcd4cf"
     ],
     "expected_terms": [
-      "27AAEPM2468K1Z4"
+      "Vega Engineering Limited",
+      "29YJGCN0626I1Z7"
     ]
   },
   {
     "id": "Q-011",
-    "question": "What is the GSTIN of Konkan Autonomy Labs?",
+    "question": "What is the GSTIN of Kesari Electronics LLP?",
     "type": "gstin",
     "gold_fact_ids": [
-      "F-d8911746"
+      "F-0244b666"
     ],
     "expected_terms": [
-      "27AAECK1357L1Z6"
+      "Kesari Electronics LLP",
+      "07YPPCO6034Y1ZP"
     ]
   },
   {
     "id": "Q-012",
-    "question": "What is the GSTIN of Cauvery UAV Works?",
+    "question": "What is the GSTIN of Falcon Manufacturing Private Limited?",
     "type": "gstin",
     "gold_fact_ids": [
-      "F-c01e56f0"
+      "F-03ef3817"
     ],
     "expected_terms": [
-      "29AAEPC7531M1Z8"
+      "Falcon Manufacturing Private Limited",
+      "27DUSCL2406T1ZG"
     ]
   },
   {
     "id": "Q-013",
-    "question": "What is the GSTIN of Sabarmati Motor Controls?",
+    "question": "What is the GSTIN of Orion Manufacturing Pvt Ltd?",
     "type": "gstin",
     "gold_fact_ids": [
-      "F-cf896c66"
+      "F-040546fe"
     ],
     "expected_terms": [
-      "24AAECS8642N1Z3"
+      "Orion Manufacturing Pvt Ltd",
+      "29JCHCW8278B1ZI"
     ]
   },
   {
     "id": "Q-014",
-    "question": "What is the GSTIN of Deccan Aero Electronics?",
+    "question": "What is the GSTIN of Brahma Aerospace LLP?",
     "type": "gstin",
     "gold_fact_ids": [
-      "F-982d8dec"
+      "F-053d939e"
     ],
     "expected_terms": [
-      "36AAECD9753P1Z7"
+      "Brahma Aerospace LLP",
+      "36SPOCT2529A1Z3"
     ]
   },
   {
     "id": "Q-015",
-    "question": "What is the GSTIN of Capital Drone Integrators?",
-    "type": "gstin",
+    "question": "Which account is registered at PIN 110009?",
+    "type": "pin",
     "gold_fact_ids": [
-      "F-ffe08aa1"
+      "F-aea97bd7",
+      "F-2bdc210d",
+      "F-065505e6",
+      "F-9ef4b734"
     ],
     "expected_terms": [
-      "07AAECC4826Q1Z9"
+      "Tarang Robotics Limited",
+      "110009"
     ]
   },
   {
     "id": "Q-016",
-    "question": "Which account is registered at PIN 411045?",
+    "question": "Which account is registered at PIN 110011?",
     "type": "pin",
     "gold_fact_ids": [
-      "F-cc7e1eb0",
-      "F-5d9eb59a",
-      "F-335d7462",
-      "F-8d833f38",
-      "F-ee397113"
+      "F-9592b2a4",
+      "F-4c888356",
+      "F-2d14e1fa",
+      "F-697c8773",
+      "F-cd7c3334"
     ],
     "expected_terms": [
-      "411045"
+      "Tarang Robotics Limited",
+      "110011"
     ]
   },
   {
     "id": "Q-017",
-    "question": "Which account is registered at PIN 411057?",
-    "type": "pin",
-    "gold_fact_ids": [
-      "F-949dc6b5",
-      "F-dab2b147",
-      "F-a0b7176d",
-      "F-abf3d0d3",
-      "F-a5a68c57"
-    ],
-    "expected_terms": [
-      "411057"
-    ]
-  },
-  {
-    "id": "Q-018",
-    "question": "Which account is registered at PIN 411038?",
-    "type": "pin",
-    "gold_fact_ids": [
-      "F-7445f0ef",
-      "F-b7294c09",
-      "F-336709c4",
-      "F-1d17ccec",
-      "F-24a0560e"
-    ],
-    "expected_terms": [
-      "411038"
-    ]
-  },
-  {
-    "id": "Q-019",
-    "question": "Which account is registered at PIN 400076?",
-    "type": "pin",
-    "gold_fact_ids": [
-      "F-d8911746",
-      "F-e5855b36",
-      "F-eb12be6a",
-      "F-43525785",
-      "F-698f7cc6"
-    ],
-    "expected_terms": [
-      "400076"
-    ]
-  },
-  {
-    "id": "Q-020",
-    "question": "Which account is registered at PIN 560103?",
-    "type": "pin",
-    "gold_fact_ids": [
-      "F-c01e56f0",
-      "F-cad5f5e8",
-      "F-54831d25",
-      "F-eba853f7",
-      "F-2aa51636"
-    ],
-    "expected_terms": [
-      "560103"
-    ]
-  },
-  {
-    "id": "Q-021",
-    "question": "Which account is registered at PIN 380015?",
-    "type": "pin",
-    "gold_fact_ids": [
-      "F-cf896c66",
-      "F-222deeb4",
-      "F-b674ad55",
-      "F-9331e9ae",
-      "F-045bd569"
-    ],
-    "expected_terms": [
-      "380015"
-    ]
-  },
-  {
-    "id": "Q-022",
-    "question": "Which account is registered at PIN 500081?",
-    "type": "pin",
-    "gold_fact_ids": [
-      "F-982d8dec",
-      "F-08cd80cb",
-      "F-bf2bc9ac",
-      "F-fffa1bf5",
-      "F-9da528a1"
-    ],
-    "expected_terms": [
-      "500081"
-    ]
-  },
-  {
-    "id": "Q-023",
     "question": "Which account is registered at PIN 110020?",
     "type": "pin",
     "gold_fact_ids": [
-      "F-ffe08aa1",
-      "F-877911dd",
-      "F-a3f69b04",
-      "F-64ed4ec7",
-      "F-587fc1b0"
+      "F-4202c1d0",
+      "F-02aa1e19",
+      "F-07b61560",
+      "F-954be6f0",
+      "F-1b44c5e8",
+      "F-879f1cbe",
+      "F-ec65c957",
+      "F-142e3c0e",
+      "F-c44156fb",
+      "F-e483fa57",
+      "F-15c79c44",
+      "F-bc652404",
+      "F-322475f1",
+      "F-9466080f",
+      "F-0ec6cb83",
+      "F-60449cd8",
+      "F-3796d430",
+      "F-47565e57",
+      "F-63cc68d4",
+      "F-f836d82b",
+      "F-ec07d39f",
+      "F-5d11ecad",
+      "F-b6ae12bd",
+      "F-03551df1",
+      "F-dad882ba",
+      "F-a2e85bc8",
+      "F-12f18d40",
+      "F-fcd6b939",
+      "F-d91afb22"
     ],
     "expected_terms": [
+      "Kesari Electronics LLP",
       "110020"
     ]
   },
   {
-    "id": "Q-024",
-    "question": "What stale information is recorded for Capital Drone Integrators?",
-    "type": "stale",
+    "id": "Q-018",
+    "question": "Which account is registered at PIN 110023?",
+    "type": "pin",
     "gold_fact_ids": [
-      "F-64ed4ec7"
+      "F-2e61e29f",
+      "F-5cdb904d",
+      "F-4ff6769d",
+      "F-581faee4",
+      "F-87de3218"
     ],
     "expected_terms": [
-      "Capital Drone Integrators"
+      "Kesari Electronics LLP",
+      "110023"
+    ]
+  },
+  {
+    "id": "Q-019",
+    "question": "What stale evidence is recorded for Arjun UAV Systems Limited?",
+    "type": "stale",
+    "gold_fact_ids": [
+      "F-001b9b8a"
+    ],
+    "expected_terms": [
+      "Arjun UAV Systems Limited",
+      "frame"
+    ]
+  },
+  {
+    "id": "Q-020",
+    "question": "किसने flight controller खरीदा?",
+    "type": "hindi",
+    "gold_fact_ids": [
+      "F-4924e426"
+    ],
+    "expected_terms": [
+      "Param UAV Systems Pvt Ltd",
+      "flight controller"
+    ]
+  },
+  {
+    "id": "Q-021",
+    "question": "ಯಾರು flight controller ಖರೀದಿಸಿದರು?",
+    "type": "kannada",
+    "gold_fact_ids": [
+      "F-4924e426"
+    ],
+    "expected_terms": [
+      "Param UAV Systems Pvt Ltd",
+      "flight controller"
+    ]
+  },
+  {
+    "id": "Q-022",
+    "question": "Who bought fligt controller in Hyderabad?",
+    "type": "typo",
+    "gold_fact_ids": [
+      "F-4924e426"
+    ],
+    "expected_terms": [
+      "Param UAV Systems Pvt Ltd",
+      "flight controller"
+    ]
+  },
+  {
+    "id": "Q-023",
+    "question": "Which customer bought an FC board in Hyderabad?",
+    "type": "synonym",
+    "gold_fact_ids": [
+      "F-4924e426"
+    ],
+    "expected_terms": [
+      "Param UAV Systems Pvt Ltd",
+      "flight controller"
+    ]
+  },
+  {
+    "id": "Q-024",
+    "question": "What product interest is on record for Delta Electronics Private Limited?",
+    "type": "claim_type",
+    "gold_fact_ids": [
+      "F-02e9a01b"
+    ],
+    "expected_terms": [
+      "Delta Electronics Private Limited",
+      "LiDAR"
     ]
   },
   {
     "id": "Q-025",
-    "question": "पुणे में किसने Flight controllers खरीदे?",
-    "type": "hindi",
+    "question": "What tender is on record for Kesari Electronics LLP?",
+    "type": "claim_type",
     "gold_fact_ids": [
-      "F-1d17ccec"
+      "F-03551df1"
     ],
     "expected_terms": [
-      "Mula Robotics Components",
-      "Flight controllers"
+      "Kesari Electronics LLP",
+      "LiPo battery"
     ]
   },
   {
     "id": "Q-026",
-    "question": "ಪುಣೆಯಲ್ಲಿ ಯಾರು Flight controllers ಖರೀದಿಸಿದರು?",
-    "type": "kannada",
+    "question": "What product interest is on record for Zeal Manufacturing Private Limited?",
+    "type": "claim_type",
     "gold_fact_ids": [
-      "F-1d17ccec"
+      "F-1f35af7f"
     ],
     "expected_terms": [
-      "Mula Robotics Components",
-      "Flight controllers"
+      "Zeal Manufacturing Private Limited",
+      "GPS module"
     ]
   },
   {
     "id": "Q-027",
-    "question": "Who bought fligt controllers in Pune?",
-    "type": "typo",
+    "question": "What product interest is on record for Delta Electronics LLP?",
+    "type": "claim_type",
     "gold_fact_ids": [
-      "F-1d17ccec"
+      "F-201886ce"
     ],
     "expected_terms": [
-      "Mula Robotics Components",
-      "Flight controllers"
+      "Delta Electronics LLP",
+      "GPS module"
     ]
   },
   {
     "id": "Q-028",
-    "question": "Which Pune customer bought an FC board?",
-    "type": "synonym",
+    "question": "What product interest is on record for Orion Aerospace Private Limited?",
+    "type": "claim_type",
     "gold_fact_ids": [
-      "F-1d17ccec"
+      "F-3ca45344"
     ],
     "expected_terms": [
-      "Mula Robotics Components",
-      "Flight controllers"
+      "Orion Aerospace Private Limited",
+      "conveyor belt"
     ]
   },
   {
     "id": "Q-029",
-    "question": "What does Sahyadri Flight Systems have in its product interest evidence?",
+    "question": "What product interest is on record for Jyoti Automation LLP?",
     "type": "claim_type",
     "gold_fact_ids": [
-      "F-5d9eb59a"
+      "F-41496843"
     ],
     "expected_terms": [
-      "Sahyadri Flight Systems"
+      "Jyoti Automation LLP",
+      "frame"
     ]
   },
   {
     "id": "Q-030",
-    "question": "What does Sahyadri Flight Systems have in its tender evidence?",
+    "question": "What tender is on record for Sri Balaji Aerospace Limited?",
     "type": "claim_type",
     "gold_fact_ids": [
-      "F-335d7462"
+      "F-774102aa"
     ],
     "expected_terms": [
-      "Sahyadri Flight Systems"
+      "Sri Balaji Aerospace Limited",
+      "motor driver"
     ]
   }
 ]

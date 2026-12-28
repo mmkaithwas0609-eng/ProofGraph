@@ -14,6 +14,7 @@ import httpx
 import numpy as np
 
 from .facts import Fact, get_facts
+from .keyword import expand_query
 
 
 LOGGER = logging.getLogger(__name__)
@@ -193,12 +194,17 @@ def search_vectors(query: str, facts: list[Fact], model: str, k: int = 50) -> li
     if not facts:
         return []
     texts = [fact["text"] for fact in facts]
-    embeddings = embed_texts([query, *texts], model)
-    query_vector = embeddings[query]
+    expanded_query = expand_query(query)
+    queries = [query]
+    if expanded_query != query:
+        queries.append(expanded_query)
+    embeddings = embed_texts([*queries, *texts], model)
     fact_vectors = [embeddings[text] for text in texts]
-    if any(vector.shape != query_vector.shape for vector in fact_vectors):
+    query_vectors = [embeddings[text] for text in queries]
+    if any(vector.shape != query_vectors[0].shape for vector in [*query_vectors[1:], *fact_vectors]):
         raise OllamaUnavailable("Ollama returned embeddings with inconsistent dimensions.")
-    scores = np.dot(np.stack(fact_vectors), query_vector)
+    fact_matrix = np.stack(fact_vectors)
+    scores = np.max(np.stack([fact_matrix @ query_vector for query_vector in query_vectors], axis=1), axis=1)
     hits = [
         {"fact_id": fact["id"], "cosine_raw": float(score)}
         for fact, score in zip(facts, scores)

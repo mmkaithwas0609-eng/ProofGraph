@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import DEMO_RESPONSE from '../../../backend/eval/demo_response.json';
-import { askWithDemoOnApiFailure } from '../api.js';
+import { askWithDemoOnApiFailureWithTimeout } from '../api.js';
 import { useRequest } from '../useRequest.js';
 import StateBadge from '../components/StateBadge.jsx';
 import { Empty, ErrorState, Loading } from '../components/States.jsx';
@@ -97,7 +97,7 @@ export default function Ask() {
   const requestKey = submitted ? `${requestNumber}|${submitted.question}|${submitted.vectorModel}` : null;
   const { data, source, reason, error, loading } = useRequest(
     ({ signal }) =>
-      askWithDemoOnApiFailure({
+      askWithDemoOnApiFailureWithTimeout({
         question: submitted.question,
         vectorModel: submitted.vectorModel,
         llm: submitted.llm,

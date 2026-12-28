@@ -5,6 +5,7 @@ import argparse
 import json
 import statistics
 import time
+from typing import TYPE_CHECKING
 from ai.facts import get_facts
 from ai.grounding import ground_answer
 from ai.llm import DEFAULT_LLM, SYSTEM_PROMPT, build_user_prompt, chat
@@ -12,6 +13,9 @@ from ai.retrieve import hybrid
 from ai.vectors import DEFAULT_VECTOR_MODEL, OllamaUnavailable
 
 from .make_questions import QUESTIONS_PATH
+
+if TYPE_CHECKING:
+    from db import Store
 
 
 def answer_is_correct(question: dict, answer_sentences: list[dict]) -> bool:
@@ -30,13 +34,14 @@ def evaluate(
     *,
     retrieval_results: list[dict] | None = None,
     hit_at_8: float | None = None,
+    store: Store | None = None,
 ) -> dict:
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
     if len(questions) != 30:
         raise ValueError(f"Expected 30 evaluation questions, found {len(questions)}.")
     if retrieval_results is not None and len(retrieval_results) != len(questions):
         raise ValueError("Prepared retrieval results must match the evaluation question count.")
-    facts = get_facts()
+    facts = get_facts(store) if store is not None else get_facts()
     facts_by_id = {fact["id"]: fact for fact in facts}
     completed = 0
     hit_count = 0

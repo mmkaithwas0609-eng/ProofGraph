@@ -18,7 +18,7 @@ def test_ask_and_benchmark_routes_are_registered(small_client, monkeypatch):
         "bm25_scaled": 1.0,
         "matched_terms": ["flight", "controllers"],
     }
-    monkeypatch.setattr(routes_ask, "get_facts", lambda: [fact])
+    monkeypatch.setattr(routes_ask, "get_facts", lambda _store: [fact])
     monkeypatch.setattr(
         routes_ask,
         "hybrid",

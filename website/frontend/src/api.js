@@ -642,3 +642,21 @@ export const api = {
       if (usingMocks()) throw new ApiError('rejected', 'Turn off useMocks to run a benchmark on this laptop.');
       return http('/api/v1/models/benchmark', { method: 'POST', signal, timeout: TIMEOUTS.write });
     }
+
+    export async function askWithDemoOnApiFailureWithTimeout({ question, vectorModel, llm, demoResponse, signal }) {
+      const demo = () => groundedAskResponseShape(typeof demoResponse === 'function' ? demoResponse() : demoResponse);
+      if (usingMocks()) return { data: demo(), source: 'demo' };
+      try {
+        const data = await http('/api/v1/ask', {
+          method: 'POST',
+          body: { question, vector_model: vectorModel, llm },
+          signal,
+          timeout: TIMEOUTS.regenerate,
+        });
+        return { data: groundedAskResponseShape(data), source: 'live' };
+      } catch (error) {
+        if (signal?.aborted || !(error instanceof ApiError)) throw error;
+        console.warn(`[api] /api/v1/ask: ${error.message} Showing demo data.`);
+        return { data: demo(), source: 'fallback', reason: error.message };
+      }
+    }

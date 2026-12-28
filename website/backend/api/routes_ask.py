@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import os
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 
 from ai.benchmark import RESULTS_DIR, get_run_status, start_background_run
@@ -13,6 +13,8 @@ from ai.grounding import ground_answer
 from ai.llm import DEFAULT_LLM, SYSTEM_PROMPT, build_user_prompt, chat_with_fallback
 from ai.retrieve import hybrid
 from ai.vectors import DEFAULT_VECTOR_MODEL, OllamaUnavailable, start_precompute
+from api.deps import get_store
+from db import Store
 
 
 router = APIRouter()
@@ -70,11 +72,11 @@ router.add_event_handler("startup", start_precompute)
 
 
 @router.post("/api/v1/ask")
-def ask(body: AskRequest) -> dict:
+def ask(body: AskRequest, store: Store = Depends(get_store)) -> dict:
     import time
 
     started = time.perf_counter()
-    facts = get_facts()
+    facts = get_facts(store)
     facts_by_id = {fact["id"]: fact for fact in facts}
     vector_model = body.vector_model or os.environ.get("DEFAULT_VECTOR_MODEL", DEFAULT_VECTOR_MODEL)
     llm_model = body.llm or os.environ.get("DEFAULT_LLM", DEFAULT_LLM)

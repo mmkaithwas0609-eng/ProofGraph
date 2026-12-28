@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ai.claims_stub import REFERENCE_DATE, get_claims
-from ai.facts import get_facts
+from ai.facts import build_facts
 
 
 CLAIM_FIELDS = {
@@ -45,6 +45,6 @@ def test_stub_has_requested_examples_and_consistent_dates():
 
 
 def test_facts_uses_the_configured_claim_provider():
-    facts = get_facts()
+    facts = build_facts(get_claims())
     assert len(facts) == len(get_claims())
     assert all(fact["id"].startswith("F-") and fact["text"] for fact in facts)

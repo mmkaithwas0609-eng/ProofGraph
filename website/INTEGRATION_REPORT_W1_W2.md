@@ -39,11 +39,11 @@ The protected `Downloads/proofgraph_final1` backup was not used or modified. The
 
 ## Claims contract
 
-`claims.build_claims(account)` returns aggregated claims (`fact`, `value`, `state`, `confidence`, `last_seen_days`, `origins`, `pii`, `sources`), rather than one W2 row per claim source. Its nested source entries have `record_id`, `type`, `days_ago`, `reliability`, and `freshness`. The current W1 output still lacks a stable per-row `claim_id`, per-row account identity, preserved `observed_at`, explicit `city`, and source-level `pin`.
+`claims.build_claims(account)` returns aggregated identity claims and their nested source provenance. The W2-owned [backend/ai/claims.py](./backend/ai/claims.py) adapter now flattens those sources from the active `Store`, carries raw `interaction_date` and `pin`, maps city only through the explicit generator district/PIN lookup, and emits product evidence from source rows using W1's confidence/state rules. Ask passes its loaded Store, so uploaded rows are immediately searchable. Scripted evaluation uses the configured persisted dataset. `claims_stub.py` is now imported only by tests.
 
-The exact field-by-field mapping and requested W1 adapter contract are in [docs/claims_contract.md](./docs/claims_contract.md). W2 remains connected to its synthetic `claims_stub.get_claims()` provider; no missing W1 values were fabricated. Consequently, the current Ask page exercises W2 behavior on stub claims, not production W1 claim rows.
+The exact field mapping, generated `claim_id` rule, city limitations, and source-collision handling are documented in [docs/claims_contract.md](./docs/claims_contract.md). No W1 resolver, claims, database, graph, alert, or explanation implementation was edited.
 
-## Verification
+## Verification at integration commit
 
 | Check | Result |
 |---|---|
@@ -56,11 +56,52 @@ The exact field-by-field mapping and requested W1 adapter contract are in [docs/
 | W2 Ask/Model Compare Prettier check | Passed |
 | Frontend production build | Passed after the final frontend changes |
 
-The one skipped backend test is the marked live Ollama vector integration test: the local tags endpoint responds, but `nomic-embed-text` is not installed. No real model accuracy or latency benchmark was run.
+At the integration commit, the marked live Ollama vector test skipped because `nomic-embed-text` was not installed in that environment. No real model accuracy or latency benchmark had been run at that point.
 
-## Remaining work / limitations
+## Integration-time limitations
 
-1. W1 needs to provide the `get_claims()` adapter described in [docs/claims_contract.md](./docs/claims_contract.md). After that, W2 can switch its provider import in `backend/ai/facts.py`.
+1. At the integration commit, the `get_claims()` adapter was still missing. W2 implemented it in this completion pass; see [docs/claims_contract.md](./docs/claims_contract.md) and the final checks below.
 2. No machine benchmark JSON files were present in either the integrated project or the W2 source project. Therefore Model Comparison currently shows its empty-state message until each laptop runs and saves a benchmark. No cross-laptop results were invented.
 3. The full `npm run lint` script still reports Prettier differences across 24 existing/merged frontend files. ESLint passes, and CI runs ESLint rather than applying a broad formatting rewrite to shared and pre-existing files.
 4. CI was added but has not yet run on GitHub; local tests, lint, and build are the verification evidence for this integration.
+
+## Final W2 completion checks (2026-12-28)
+
+### Real data, questions, and models
+
+- The demo600 source rows resolve to 118 accounts and 3,117 W2 facts. Rebuilding a `Store` produced the same fact IDs; contract-key collisions are consolidated without dropping distinct source PINs.
+- `backend/eval/questions.json` now has 30 questions generated from confirmed demo600 facts. The test verifies every gold ID exists and every expected term occurs in its cited source fact. The prior unsupported Pune-flight question and synthetic-stub company/GSTIN answers were removed.
+- The complete keyword-only baseline is **22/30 hit@8 (0.7333)** against those 30 questions.
+- `/api/tags` listed `qwen2.5:3b`, `llama3.2:3b`, `bge-m3:latest`, `mxbai-embed-large:latest`, and `nomic-embed-text:latest`. A direct `qwen2.5:3b` chat smoke test returned `READY`.
+- The marked `FC board` vector integration test first exposed a model-ranking miss: `nomic-embed-text` ranked unrelated controller-board facts above flight-controller facts. W2 retrieval now expands this known synonym to “flight controller”; the rerun passed against the real demo600 facts.
+- The default-pair 30-question evaluation was attempted. It returned `completed=8`, `ollama_offline=true`, `hit@8=0.2667`, `groundedness=0.1278`, `faithfulness=0.1391`, `answer_accuracy=4/30`, and median `9.47s`. The evaluator zero-fills unattempted answer scores, so these are **partial/interrupted outputs**, not valid 30-question quality metrics. Do not compare them with the dossier target. A complete default-pair groundedness, faithfulness, and accuracy score remains unmeasured because Ollama became unavailable mid-run.
+- An additional run using installed `llama3.2:3b` stopped after one counted attempt (`completed=1`, `ollama_offline=true`, median `68.63s`); it also produced no valid full-set score.
+- No benchmark JSON files were present for either laptop. The Model Comparison endpoint returned an empty machine list; no cross-laptop or GPU result is claimed.
+
+### Demo acceptance checklist
+
+| Item | Status | Verified output |
+|---|---|---|
+| Scoring Lab worked pair | PASS | `R00599`/`R00600`: `z=5.0`, `p=0.993307` (0.993 rounded), decision `merge`. |
+| Confidence example | PASS | Demo account `A_002`, GSTIN claim: `0.97`, state `Confirmed`. |
+| Planted alerts and resolution | PASS | Demo600 starts with 3 alerts (`different_names`, `weak_link`, `different_names`); each split removed its alert; open count became 0, and reloading demo600 restored 3. The planted-case test verifies one alert per planted false merge. |
+| Sample upload and Ask | PASS | `live_demo_orders.csv`: 6 rows added, 0 skipped, 4 matched, 1 new account. Ask's keyword-only top 8 included the imported account/product. |
+| “Who bought flight controllers in Pune?” | PASS | No Pune flight-controller purchase exists in demo600. Ask returned “I can't answer this from the records.”; no unsupported Pune buyer appeared in its top 8. |
+| Ollama unreachable | PASS | The live Ask page showed “Showing keyword-only results” and “LLM offline”; it displayed 8 real fused keyword facts. |
+| Nine How-it-works pages | PASS | Ask, Model Comparison, Pipeline, Scoring Lab, Confidence Lab, Knowledge graph, Segments, Alerts, and Live upload all rendered their page headings; browser console errors: 0. |
+
+### Simulator, authentication, and judge access
+
+- `/api/v1/simulate` and `/api/v1/simulate/benchmark` are stateless, in-memory simulation endpoints. Only the separate Simulator page calls them; none of the nine How-it-works pages needs the simulation router.
+- The auth router manages signup, signin, signout, and sessions. Reads are open. `REQUIRE_SIGN_IN` is unset in this checkout and defaults to `0`, so login does not block the judge's demo.
+- If `REQUIRE_SIGN_IN=1` is configured, the page routes still load but POST actions such as Ask, starting a model benchmark, uploading a file, and resolving alerts require a session. The default local demo setting avoids that.
+
+### Final verification
+
+- Backend: `pytest -q` — **180 passed**, with one existing Starlette/httpx deprecation warning.
+- Frontend: `npm test -- --maxWorkers=1 --no-file-parallelism` — **125 passed**. Node 26's localStorage-file workaround is required in this environment; the single worker avoids cross-test storage races.
+- Ruff passed for the touched Python files; ESLint passed for the touched frontend files; `npm run build` passed; `git diff --check` passed.
+
+### Shared-file addition for W1
+
+- Appended `askWithDemoOnApiFailureWithTimeout` to shared `frontend/src/api.js` (lines 646–663); it calls Ask with the long request timeout needed by local vector/chat work. Existing lines were not changed. No line or router registration was added to `backend/app_factory.py`, and `backend/data/*` was not changed.

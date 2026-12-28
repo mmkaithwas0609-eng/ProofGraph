@@ -1,52 +1,49 @@
-# W2 claims contract for W1
+# W2 claims contract and active adapter
 
-W2 needs one row per claim/evidence source with exactly these fields. Dates
-must be ISO-8601 calendar dates (`YYYY-MM-DD`); `age_days` is a non-negative
-number; `confidence` is in `[0, 1]`; `state` is one of `Confirmed`, `Probable`,
-`Unknown`, or `Stale`.
+W2 consumes one row per supported claim source, with exactly these fields.
+Dates use ISO `YYYY-MM-DD`; `age_days` is non-negative; `confidence` is in
+`[0, 1]`; `state` is `Confirmed`, `Probable`, `Unknown`, or `Stale`.
 
-| Required field | Present in current W1 output? | Current source / W1 action |
+| Required field | Existing evidence | Adapter behavior / W1 action |
 |---|---|---|
-| `claim_id` | No | Add a stable unique ID per claim row. |
-| `account_id` | Yes, at account level only | `resolver.resolve()` assigns `account_id`; include it on each claim row. |
-| `account_name` | Yes, under another name and at account level only | The account uses `legal_name`; expose it as `account_name` on each claim row. |
-| `claim_type` | Yes, under another name | `claims.build_claims()` emits `fact`; expose the same value as `claim_type`. |
-| `value` | Yes | `claims.build_claims()` emits the claim value. |
-| `source_type` | Yes, nested and under current internal type names | `sources[].type` has the evidence type. Emit one row per source and map `session` to `web_session`, `job` to `job_post`; keep `gst`, `order`, `udyam`, `tender`, and `enquiry`. |
-| `observed_at` | Partly | Raw CSV has `interaction_date`, but `db.adapt()` currently discards it and claims expose only age. Preserve/export the source date as `observed_at`. |
-| `age_days` | Yes, under another name | Adapted records use `days_ago`; aggregate claims use `last_seen_days`, and claim sources use `days_ago`. Expose the corresponding source age as `age_days`. |
-| `confidence` | Yes | `claims.build_claims()` computes it from independent origins and freshness. Preserve the rules-derived value. |
-| `state` | Yes | `claims.build_claims()` returns `Confirmed`, `Probable`, `Unknown`, or `Stale`. Preserve the rules-derived state. |
-| `city` | No | Current record rows have `district` and `state`, not `city`. Add/populate `city` explicitly; do not silently relabel district as city. |
-| `pin` | Yes, in adapted records only | `db.adapt()` retains `pin`, but claim source rows omit it. Include the relevant source PIN on each claim row. |
+| `claim_id` | No W1 field | W2 creates a stable source-row ID from account, claim type, value, source type, date, and record ID. No W1 change is needed. |
+| `account_id` | Yes, on resolved accounts | Copied onto each row from the resolved account. |
+| `account_name` | Yes, as account `legal_name` | Copied onto each row as `account_name`. |
+| `claim_type` | Yes, as `claims.build_claims()`'s `fact` | Mapped to `claim_type`; product evidence is sourced from `order`, `enquiry`, `tender`, session, and job rows. |
+| `value` | Yes, in scored claims and raw product rows | Preserved from the scored claim or source row. |
+| `source_type` | Yes, nested in `sources[].type` or on raw records | Flattened per source; `session` becomes `web_session` and `job` becomes `job_post`. |
+| `observed_at` | Yes, as raw `interaction_date` | Read from the active Store's raw rows; it is not guessed from age. |
+| `age_days` | Yes, as source `days_ago` | Preserved from the source record. |
+| `confidence` | Yes for W1 claims | Preserved from W1 rule scoring. Product claims are scored with W1's existing confidence rule over their supporting source records. |
+| `state` | Yes for W1 claims | Preserved from W1's rule-derived state and cap. |
+| `city` | Not a raw column; rows have `district` and `pin` | Mapped from the explicit `generator.CITIES` district/PIN lookup. Unknown locations stay empty; district is never relabeled as city. |
+| `pin` | Yes on raw/adapted records | Preserved from the source row. |
 
-## Existing implementation details
+## Current implementation
 
-- `resolver.resolve(records, labels)` returns account dictionaries containing
-  `account_id`, `legal_name`, `record_ids`, `records`, and `signals`.
-- `claims.build_claims(account)` returns aggregated facts with keys
-  `fact`, `value`, `state`, `confidence`, `last_seen_days`, `origins`, `pii`,
-  and `sources`. Each source has `record_id`, `type`, `days_ago`,
-  `reliability`, and `freshness`.
-- Thus the exact W2 row shape is **not** currently returned. In particular,
-  preserve source-level provenance when flattening aggregated claims: a claim
-  supported by multiple sources should produce a row for each support source,
-  rather than dropping or combining source dates and types.
-- The raw source date is `interaction_date` in `backend/data/records.csv`.
-  The adapter maps `job_post` to `job` and leaves `session` as `session`.
+`backend/ai/claims.py` implements `get_claims(store=None)`. The Ask API passes
+its currently loaded `Store`, so uploaded rows are visible immediately. CLI
+evaluation and benchmark calls with no argument open the configured persisted
+dataset. Production facts no longer import or fall back to `claims_stub.py`;
+the stub remains available for isolated tests only.
 
-## Message to W1
+W1's `claims.build_claims(account)` supplies identity evidence and its
+confidence/state decisions. It does not emit product claims, so the adapter
+also converts source-level product fields into claim rows and scores those
+rows through W1's existing confidence/state functions. Each row keeps its
+source date, type, PIN, and mapped city. The adapter rejects invalid dates,
+confidence, state, or dangling source references rather than substituting
+defaults.
 
-Please add a claim-row adapter that returns exactly:
+For the same account/claim/value/source/date appearing on multiple source
+records, W2 fact IDs intentionally follow the specified five-field SHA-1
+formula. The fact builder consolidates that identical ID and keeps every
+distinct source location in its text; it raises if the shared ID has
+conflicting confidence/state data.
 
-```text
-claim_id, account_id, account_name, claim_type, value, source_type,
-observed_at, age_days, confidence, state, city, pin
-```
+## W1 follow-up
 
-Use the mappings and status notes above. Preserve `interaction_date` through
-adaptation so `observed_at` is available. Populate `city` separately from
-`district`, preserve source-level provenance, and add the three per-row
-identity fields (`claim_id`, `account_id`, `account_name`). Please expose the
-adapter as `get_claims()` with no required arguments and this same row shape so
-W2 can switch its provider import in `backend/ai/facts.py` with one line.
+No W1 changes are required for demo600 or for the sample uploads covered by
+the current district/PIN map. If future sources use locations absent from that
+map, W1 should expose an authoritative city or extend the mapping. W2 leaves
+those cities blank until such evidence exists.

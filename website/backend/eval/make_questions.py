@@ -1,4 +1,4 @@
-"""Generate reviewable question candidates from the configured fact provider."""
+"""Generate reviewable evaluation questions from the configured real facts."""
 from __future__ import annotations
 
 import argparse
@@ -12,30 +12,39 @@ from ai.facts import Fact, get_facts
 EVAL_DIR = Path(__file__).resolve().parent
 QUESTIONS_PATH = EVAL_DIR / "questions.json"
 _COMPANY = re.compile(
-    r"^(.+?)\s+(?:bought|asked about|has a tender for|is hiring for|viewed|has Udyam registration|has GSTIN)\b",
+    r"^(.+?)\s+(?:bought|asked about|has a tender for|is hiring for|viewed|has(?: Udyam registration| GSTIN)?)\b",
     re.IGNORECASE,
 )
 _PURCHASE = re.compile(
-    r"\bbought\s+(.+),\s+(?:gst|order|udyam|tender|enquiry|web session|job post)\s+\d+\s+days ago\b",
+    r"\bbought\s+(.+?),\s+order\s+\d+\s+days ago\b",
+    re.IGNORECASE,
+)
+_VALUE = re.compile(
+    r"\b(?:bought|asked about|has a tender for|is hiring for|viewed|has Udyam registration|has GSTIN|has)\s+"
+    r"(.+?),\s+(?:gst|order|udyam|tender|enquiry|web session|job post)\s+\d+\s+days ago\b",
     re.IGNORECASE,
 )
 _GSTIN = re.compile(r"\b\d{2}[A-Z0-9]{13}\b", re.IGNORECASE)
 _PIN = re.compile(r"\bPIN\s+(\d{6})\b", re.IGNORECASE)
-_CITY = re.compile(r";\s*([^;,]+),\s*PIN\s+\d{6}", re.IGNORECASE)
+_CITY_PIN = re.compile(r";\s*(?:locations\s+)?([^;,]+),\s*PIN\s+(\d{6})", re.IGNORECASE)
+
+Candidate = tuple[str, str, list[str], list[str]]
 
 
 def _company(fact: Fact) -> str:
     match = _COMPANY.search(fact["text"])
-    return match.group(1).strip() if match else fact["account_id"]
+    return match.group(1).strip() if match else ""
 
 
-def _add(
-    out: list[dict],
-    question: str,
-    question_type: str,
-    fact_ids: list[str],
-    expected_terms: list[str],
-) -> None:
+def _value(fact: Fact) -> str:
+    match = _VALUE.search(fact["text"])
+    return match.group(1).strip() if match else ""
+
+
+def _add(out: list[dict], candidate: Candidate) -> None:
+    question, question_type, fact_ids, expected_terms = candidate
+    expected_terms = list(dict.fromkeys(term for term in expected_terms if term))
+    fact_ids = list(dict.fromkeys(fact_ids))
     if not question or not fact_ids or not expected_terms:
         return
     if any(item["question"] == question for item in out):
@@ -45,139 +54,164 @@ def _add(
             "id": f"Q-{len(out) + 1:03d}",
             "question": question,
             "type": question_type,
-            "gold_fact_ids": list(dict.fromkeys(fact_ids)),
-            "expected_terms": list(dict.fromkeys(expected_terms)),
+            "gold_fact_ids": fact_ids,
+            "expected_terms": expected_terms,
         }
     )
+
+
+def _extend(out: list[dict], candidates: list[Candidate], count: int, limit: int) -> None:
+    added = 0
+    for candidate in candidates:
+        if len(out) >= limit or added >= count:
+            break
+        previous_count = len(out)
+        _add(out, candidate)
+        added += len(out) - previous_count
+
+
+def _typo(product: str) -> str:
+    if re.search(r"flight", product, re.IGNORECASE):
+        return re.sub(r"flight", "fligt", product, count=1, flags=re.IGNORECASE)
+    return re.sub(r"(?<=\w)\w(?=\w)", "", product, count=1)
 
 
 def make_questions(facts: list[Fact] | None = None, limit: int = 30) -> list[dict]:
     facts = facts if facts is not None else get_facts()
     if limit <= 0:
         return []
-    candidates: list[dict] = []
-    products = [fact for fact in facts if fact["claim_type"].lower() in {"product purchased", "bought"}]
-    gstins = [fact for fact in facts if fact["claim_type"].lower() == "gstin"]
-    pins: dict[tuple[str, str], list[Fact]] = {}
-    for fact in facts:
-        pin = _PIN.search(fact["text"])
-        if pin:
-            pins.setdefault((fact["account_id"], pin.group(1)), []).append(fact)
 
-    for fact in products:
-        product = _PURCHASE.search(fact["text"])
-        city = _CITY.search(fact["text"])
-        if product and city:
-            company = _company(fact)
-            _add(
-                candidates,
-                f"Who bought {product.group(1)} in {city.group(1)}?",
-                "purchase_city",
-                [fact["id"]],
-                [company, product.group(1)],
-            )
-    for fact in gstins:
-        gstin = _GSTIN.search(fact["text"])
-        if gstin:
-            _add(
-                candidates,
-                f"What is the GSTIN of {_company(fact)}?",
-                "gstin",
-                [fact["id"]],
-                [gstin.group(0)],
-            )
-    for (account_id, pin), account_facts in sorted(pins.items()):
-        fact = account_facts[0]
-        _add(
-            candidates,
-            f"Which account is registered at PIN {pin}?",
-            "pin",
-            [item["id"] for item in account_facts],
-            [pin],
-        )
-
-    stale = next((fact for fact in facts if fact["state"] == "Stale"), None)
-    if stale:
-        _add(
-            candidates,
-            f"What stale information is recorded for {_company(stale)}?",
-            "stale",
-            [stale["id"]],
-            [_company(stale)],
-        )
-
-    pune_purchase = next(
+    confirmed_purchases = sorted(
         (
-            fact for fact in products
-            if "Pune" in fact["text"]
-            and (purchase := _PURCHASE.search(fact["text"]))
-            and "flight controller" in purchase.group(1).lower()
+            fact for fact in facts
+            if fact["claim_type"].lower() in {"product purchased", "bought"}
+            and fact["state"] == "Confirmed"
         ),
-        products[0] if products else None,
+        key=lambda fact: fact["id"],
     )
-    if pune_purchase:
-        company = _company(pune_purchase)
-        product = _PURCHASE.search(pune_purchase["text"])
-        product_name = product.group(1) if product else "flight controllers"
-        _add(
-            candidates,
-            f"पुणे में किसने {product_name} खरीदे?",
-            "hindi",
-            [pune_purchase["id"]],
-            [company, product_name],
-        )
-        _add(
-            candidates,
-            f"ಪುಣೆಯಲ್ಲಿ ಯಾರು {product_name} ಖರೀದಿಸಿದರು?",
-            "kannada",
-            [pune_purchase["id"]],
-            [company, product_name],
-        )
-        typo_product = re.sub(r"flight", "fligt", product_name, flags=re.IGNORECASE)
-        _add(
-            candidates,
-            f"Who bought {typo_product} in Pune?",
-            "typo",
-            [pune_purchase["id"]],
-            [company, product_name],
-        )
-        _add(
-            candidates,
-            "Which Pune customer bought an FC board?",
-            "synonym",
-            [pune_purchase["id"]],
-            [company, product_name],
+    purchase_candidates: list[Candidate] = []
+    flight_controller_fact: tuple[Fact, str, str] | None = None
+    for fact in confirmed_purchases:
+        product_match = _PURCHASE.search(fact["text"])
+        company = _company(fact)
+        if not product_match or not company:
+            continue
+        product = product_match.group(1).strip()
+        for city_match in _CITY_PIN.finditer(fact["text"]):
+            city = city_match.group(1).strip()
+            purchase_candidates.append(
+                (f"Who bought {product} in {city}?", "purchase_city", [fact["id"]], [company, product])
+            )
+            if flight_controller_fact is None and "flight controller" in product.casefold():
+                flight_controller_fact = (fact, product, city)
+
+    gstin_candidates: list[Candidate] = []
+    for fact in sorted(facts, key=lambda item: item["id"]):
+        if fact["claim_type"].lower() != "gstin" or fact["state"] != "Confirmed":
+            continue
+        company = _company(fact)
+        gstin = _GSTIN.search(fact["text"])
+        if company and gstin:
+            gstin_candidates.append(
+                (f"What is the GSTIN of {company}?", "gstin", [fact["id"]], [company, gstin.group(0)])
+            )
+
+    pin_accounts: dict[str, set[str]] = {}
+    for fact in facts:
+        company = _company(fact)
+        if fact["state"] != "Confirmed" or not company:
+            continue
+        for pin in set(_PIN.findall(fact["text"])):
+            if pin[0] not in "12345678":
+                continue
+            pin_accounts.setdefault(pin, set()).add(fact["account_id"])
+    pin_candidates: list[Candidate] = []
+    for pin, account_ids in sorted(pin_accounts.items()):
+        if len(account_ids) != 1:
+            continue
+        account_id = next(iter(account_ids))
+        account_facts = [
+            fact for fact in facts
+            if fact["account_id"] == account_id and pin in _PIN.findall(fact["text"])
+        ]
+        if not account_facts:
+            continue
+        company = _company(account_facts[0])
+        pin_candidates.append(
+            (
+                f"Which account is registered at PIN {pin}?",
+                "pin",
+                [fact["id"] for fact in account_facts],
+                [company, pin],
+            )
         )
 
-    source_facts = [fact for fact in facts if fact["claim_type"].lower() not in {"gstin", "product purchased", "bought"}]
-    for fact in source_facts:
-        _add(
-            candidates,
-            f"What does {_company(fact)} have in its {fact['claim_type'].lower()} evidence?",
-            "claim_type",
-            [fact["id"]],
-            [_company(fact)],
+    stale_candidates: list[Candidate] = []
+    for fact in sorted(facts, key=lambda item: item["id"]):
+        if fact["state"] != "Stale":
+            continue
+        company = _company(fact)
+        value = _value(fact)
+        if company and value:
+            stale_candidates.append(
+                (f"What stale evidence is recorded for {company}?", "stale", [fact["id"]], [company, value])
+            )
+
+    language_candidates: list[Candidate] = []
+    typo_candidates: list[Candidate] = []
+    synonym_candidates: list[Candidate] = []
+    if flight_controller_fact:
+        fact, product, city = flight_controller_fact
+        company = _company(fact)
+        language_candidates.extend(
+            [
+                (f"किसने {product} खरीदा?", "hindi", [fact["id"]], [company, product]),
+                (f"ಯಾರು {product} ಖರೀದಿಸಿದರು?", "kannada", [fact["id"]], [company, product]),
+            ]
+        )
+        typo_candidates.append(
+            (f"Who bought {_typo(product)} in {city}?", "typo", [fact["id"]], [company, product])
+        )
+        synonym_candidates.append(
+            (f"Which customer bought an FC board in {city}?", "synonym", [fact["id"]], [company, product])
         )
 
-    templates = (
-        "What evidence is recorded for {company}?",
-        "Which record mentions {company}?",
-        "Summarize the available evidence for {company}.",
-    )
-    index = 0
-    while len(candidates) < limit and facts:
-        fact = facts[index % len(facts)]
-        template = templates[(index // len(facts)) % len(templates)]
-        _add(
-            candidates,
-            template.format(company=_company(fact)),
-            "general",
-            [fact["id"]],
-            [_company(fact)],
-        )
-        index += 1
-        if index > len(facts) * len(templates) * 2:
-            raise ValueError(f"Only {len(candidates)} distinct questions can be made from {len(facts)} facts.")
+    source_candidates: list[Candidate] = []
+    for fact in sorted(facts, key=lambda item: item["id"]):
+        if fact["claim_type"].lower() not in {"product interest", "tender", "hiring", "website activity"}:
+            continue
+        if fact["state"] not in {"Confirmed", "Probable"}:
+            continue
+        company = _company(fact)
+        value = _value(fact)
+        if company and value:
+            source_candidates.append(
+                (
+                    f"What {fact['claim_type'].lower()} is on record for {company}?",
+                    "claim_type",
+                    [fact["id"]],
+                    [company, value],
+                )
+            )
+
+    candidates: list[dict] = []
+    for group, count in (
+        (purchase_candidates, 8),
+        (gstin_candidates, 6),
+        (pin_candidates, 4),
+        (stale_candidates, 1),
+        (language_candidates[:1], 1),
+        (language_candidates[1:], 1),
+        (typo_candidates, 1),
+        (synonym_candidates, 1),
+        (source_candidates, 7),
+    ):
+        _extend(candidates, group, count, limit)
+
+    for group in (purchase_candidates, gstin_candidates, pin_candidates, source_candidates):
+        _extend(candidates, group, limit, limit)
+    if len(candidates) < limit:
+        raise ValueError(f"Only {len(candidates)} evidence-based questions can be made from {len(facts)} facts.")
     return candidates[:limit]
 
 
@@ -187,8 +221,6 @@ def main() -> None:
     parser.add_argument("--count", type=int, default=30)
     args = parser.parse_args()
     questions = make_questions(limit=args.count)
-    if len(questions) < args.count:
-        raise SystemExit(f"Only generated {len(questions)} questions; requested {args.count}.")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(questions, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {len(questions)} candidate questions to {args.output}")

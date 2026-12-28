@@ -12,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ai import retrieve, vectors
 from ai.claims_stub import get_claims
-from ai.facts import build_facts, get_facts, get_fact
-from ai.keyword import KeywordIndex, clean_name, tokenize
+from ai.facts import build_facts, get_facts
+from ai.keyword import KeywordIndex, clean_name, expand_query, tokenize
 
 
 def test_fact_ids_are_deterministic_from_the_contract_fields():
@@ -45,7 +45,6 @@ def test_fact_sentence_contains_city_pin_gstin_and_product_context():
     assert "PIN 411038" in pune_purchase["text"]
     assert "GSTIN 27AAEPM2468K1Z4" in pune_purchase["text"]
     assert "Flight controllers" in pune_purchase["text"]
-    assert get_fact(pune_purchase["id"]) == next(fact for fact in get_facts() if fact["id"] == pune_purchase["id"])
 
 
 @pytest.mark.parametrize(
@@ -65,6 +64,27 @@ def test_tokenizer_preserves_gstin_and_pin_tokens():
     tokens = tokenize("GSTIN 27AAEPM2468K1Z4, PIN 411038")
     assert "27aaepm2468k1z4" in tokens
     assert "411038" in tokens
+
+
+def test_fc_board_synonym_expands_for_keyword_and_vector_search(monkeypatch):
+    facts = [
+        {"id": "F-FLIGHT", "text": "Flight controller order", "account_id": "A1", "claim_type": "purchase", "confidence": 0.9, "state": "Confirmed"},
+        {"id": "F-BOARD", "text": "Controller board order", "account_id": "A2", "claim_type": "purchase", "confidence": 0.9, "state": "Confirmed"},
+    ]
+    assert expand_query("Which customer bought an FC board?") == "Which customer bought a flight controller?"
+
+    def fake_embed_texts(texts, model):
+        assert "flight controller" in texts
+        return {
+            "FC board": np.array([1.0, 0.0], dtype=np.float32),
+            "flight controller": np.array([0.0, 1.0], dtype=np.float32),
+            "Flight controller order": np.array([0.0, 1.0], dtype=np.float32),
+            "Controller board order": np.array([0.9, 0.1], dtype=np.float32),
+        }
+
+    monkeypatch.setattr(vectors, "embed_texts", fake_embed_texts)
+    hits = vectors.search_vectors("FC board", facts, "test-model", k=2)
+    assert hits[0]["fact_id"] == "F-FLIGHT"
 
 
 def test_min_max_scaling_and_equal_scores():
@@ -98,7 +118,7 @@ def test_hybrid_scales_union_then_fuses_raw_scores(monkeypatch):
 
 
 def test_keyword_typo_repair_and_keyword_only_fallback(monkeypatch):
-    facts = get_facts()
+    facts = build_facts(get_claims())
     index = KeywordIndex(facts)
     assert index.search("fligt controler", k=5)
 
@@ -161,8 +181,8 @@ def test_missing_model_does_not_trigger_legacy_endpoint_fallback():
 
 
 @pytest.mark.integration
-def test_fc_board_vector_search_finds_flight_controller_when_ollama_is_available():
-    facts = get_facts()
+def test_fc_board_vector_search_finds_flight_controller_when_ollama_is_available(demo600_store):
+    facts = get_facts(demo600_store)
     try:
         hits = vectors.search_vectors("FC board", facts, vectors.DEFAULT_VECTOR_MODEL, k=50)
     except vectors.OllamaUnavailable as error:

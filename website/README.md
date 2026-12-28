@@ -123,13 +123,18 @@ every 3 seconds instead.
 
 Do not commit the database connection string or `.env.local`. Local development continues to use `backend/data/proofgraph.db`.
 
-## How Ask and Model Comparison work
+## How the Ask page and Model Comparison work
 
-Ask searches rule-scored facts with keywords and locally cached vector embeddings.
-A local Ollama model may phrase an answer, while citations and grounding checks decide which sentences remain.
-If Ollama is unavailable, Ask uses keyword retrieval; if the API request fails, it displays the saved demo response.
-Model Comparison shows saved benchmark results from each laptop for retrieval, answer quality, speed, and GPU memory.
-Run a benchmark on each laptop and keep both generated JSON reports in `backend/eval/benchmark_results` to compare them.
+Ask reads scored claims from the active dataset, including rows uploaded during the session; the synthetic claims stub is test-only.
+W1's rules set confidence and state. Local keyword/vector search finds those facts, and the grounded answer keeps only cited, checked sentences.
+When Ollama is unavailable, Ask labels its real keyword-only results; a genuine backend failure is separately labeled saved demo data.
+Model Comparison shows saved benchmark reports from each laptop; no laptop reports are committed, so the table is empty until runs are saved.
+Run a benchmark on each laptop and keep both JSON reports in `backend/eval/benchmark_results`.
+**Local check (2026-12-28):** five Ollama models were listed and a chat smoke test replied `READY`. The default-pair eval became unavailable after 8 attempts; its partial metrics are not a full 30-question score.
+The corrected 30-question set scored 22/30 (0.7333) for keyword-only hit@8; this is not a vector/LLM benchmark.
+The Simulator uses `/api/v1/simulate` in memory and does not change the loaded dataset; the nine How-it-works pages do not need that router.
+Sign-in is off by default (`REQUIRE_SIGN_IN=0` when unset). If enabled, Ask, benchmark runs, uploads, and alert decisions require login.
+The auth router manages signup, signin, signout, and sessions; judges can use the demo without an account under the default setting.
 
 ## Demo controls
 
@@ -168,4 +173,5 @@ proofgraph/
 `-- frontend/              M3  React + Vite dashboard (8 screens)
 ```
 
-See `INTEGRATION_REPORT.md` for what was checked and what each member still needs to fix.
+See [INTEGRATION_REPORT_W1_W2.md](INTEGRATION_REPORT_W1_W2.md) for final integration checks; the original
+[INTEGRATION_REPORT.md](INTEGRATION_REPORT.md) is retained.

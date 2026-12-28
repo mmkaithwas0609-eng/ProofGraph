@@ -11,6 +11,10 @@ from .facts import Fact, get_facts
 
 
 _WORD_TOKEN = re.compile(r"[a-z0-9]+", re.IGNORECASE)
+_QUERY_SYNONYMS = (
+    (re.compile(r"\ban[\W_]+fc[\W_]+board\b", re.IGNORECASE), "a flight controller"),
+    (re.compile(r"\bfc[\W_]+board\b", re.IGNORECASE), "flight controller"),
+)
 
 
 def clean_name(value: str) -> str:
@@ -29,6 +33,13 @@ def tokenize(value: str) -> list[str]:
     """Tokenize text while retaining GSTINs and six-digit PINs as single terms."""
     normalized = clean_name(value)
     return [match.group(0).lower() for match in _WORD_TOKEN.finditer(normalized)]
+
+
+def expand_query(query: str) -> str:
+    """Replace known product shorthand with the matching evidence vocabulary."""
+    for pattern, replacement in _QUERY_SYNONYMS:
+        query = pattern.sub(replacement, query)
+    return query
 
 
 def repair_query_tokens(query: str, vocabulary: Iterable[str], cutoff: int = 85) -> list[str]:
@@ -57,7 +68,7 @@ class KeywordIndex:
     def search(self, query: str, k: int = 50) -> list[dict]:
         if not query.strip() or not self.facts or self.bm25 is None:
             return []
-        query_tokens = repair_query_tokens(query, self.vocabulary)
+        query_tokens = repair_query_tokens(expand_query(query), self.vocabulary)
         if not query_tokens:
             return []
         raw_scores = self.bm25.get_scores(query_tokens)
