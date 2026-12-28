@@ -96,19 +96,21 @@ def _label_between(labels, a_id, b_id):
 
 # ---------------------------------------------------------------- evidence
 
-def _evidence_info(a, b, use_pan_linking=True, use_normalisation=True):
+def _evidence_info(a, b, use_pan_linking=True, use_normalisation=True, guard=True):
     score = 0.0
     points = 0.0
     reasons, strong, weak, against = [], [], [], []
     flags = set()
+    parts = []  # one entry per clue that fired; ai/explain.py shows exactly these numbers
     blocked = False
 
-    def add(bucket, text, d_score, d_points):
+    def add(bucket, clue, text, d_score, d_points):
         nonlocal score, points
         score += d_score
         points += d_points
         reasons.append(text)
         bucket.append(text)
+        parts.append({"clue": clue, "text": text, "weight": d_score, "points": d_points})
 
     gstin_a = _s(a.get("gstin")).upper()
     gstin_b = _s(b.get("gstin")).upper()
@@ -116,29 +118,29 @@ def _evidence_info(a, b, use_pan_linking=True, use_normalisation=True):
 
     # --- GSTIN / PAN identity rules (each fires once) ---
     if gstin_a and gstin_a == gstin_b:
-        add(strong, f"same GSTIN ({gstin_a})", 9.0, 1.0)
+        add(strong, "gstin", f"same GSTIN ({gstin_a})", 9.0, 1.0)
         flags.add("gstin")
     elif pan_a and pan_a == pan_b and use_pan_linking:
         type_a = _s(a.get("type")).lower()
         type_b = _s(b.get("type")).lower()
         if gstin_a and gstin_b:
-            add(strong, f"different GSTINs but same PAN ({pan_a})", 7.0, 1.0)
+            add(strong, "pan", f"different GSTINs but same PAN ({pan_a})", 7.0, 1.0)
         elif (type_a == "udyam" and gstin_b) or (type_b == "udyam" and gstin_a):
-            add(strong, f"same PAN ({pan_a}) — Udyam record vs GSTIN record", 7.0, 1.0)
+            add(strong, "pan", f"same PAN ({pan_a}) — Udyam record vs GSTIN record", 7.0, 1.0)
         else:
-            add(strong, f"same PAN ({pan_a})", 7.0, 1.0)
+            add(strong, "pan", f"same PAN ({pan_a})", 7.0, 1.0)
         flags.add("pan")
 
     # PAN clash: hard cannot-link
-    if use_pan_linking and pan_a and pan_b and pan_a != pan_b:
-        add(against, f"different PANs ({pan_a} vs {pan_b}) — cannot-link", -12.0, 0.0)
+    if guard and use_pan_linking and pan_a and pan_b and pan_a != pan_b:
+        add(against, "pan_conflict", f"different PANs ({pan_a} vs {pan_b}) — cannot-link", -12.0, 0.0)
         blocked = True
         flags.add("pan_clash")
 
     # --- phone ---
     phone_a, phone_b = _phone(a), _phone(b)
     if phone_a and phone_a == phone_b:
-        add(strong, f"same phone ({phone_a})", 6.0, 1.0)
+        add(strong, "phone", f"same phone ({phone_a})", 6.0, 1.0)
         flags.add("phone")
 
     # --- email: logged-in session > shared company domain ---
@@ -155,7 +157,7 @@ def _evidence_info(a, b, use_pan_linking=True, use_normalisation=True):
         and email_a == email_b
         and _is_company_domain(_domain(a))
     ):
-        add(strong, f"logged-in session with same company email ({email_a})", 9.0, 2.0)
+        add(strong, "login", f"logged-in session with same company email ({email_a})", 9.0, 2.0)
         flags.add("login")
     elif (
         email_a
@@ -163,7 +165,7 @@ def _evidence_info(a, b, use_pan_linking=True, use_normalisation=True):
         or (_domain(a) and _domain(a) == _domain(b))
     ):
         if _is_company_domain(_domain(a)):
-            add(weak, f"same company email domain ({_domain(a)})", 5.0, 1.0)
+            add(weak, "domain", f"same company email domain ({_domain(a)})", 5.0, 1.0)
             flags.add("domain")
 
     # --- name ---
@@ -171,37 +173,37 @@ def _evidence_info(a, b, use_pan_linking=True, use_normalisation=True):
     name_b = _cmp_name(b, use_normalisation)
     if name_a and name_b:
         if name_a == name_b:
-            add(strong, f"exact name match ({name_a!r})", 8.0, 1.5)
+            add(strong, "exact_name", f"exact name match ({name_a!r})", 8.0, 1.5)
             flags.add("exact_name")
         else:
             sim = JaroWinkler.similarity(name_a, name_b)
             if sim >= 0.96:
-                add(strong, f"very similar names ({name_a!r} ~ {name_b!r}, {sim:.2f})", 5.0, 1.0)
+                add(strong, "name_96", f"very similar names ({name_a!r} ~ {name_b!r}, {sim:.2f})", 5.0, 1.0)
             elif sim >= 0.90:
-                add(weak, f"similar names ({name_a!r} ~ {name_b!r}, {sim:.2f})", 3.0, 0.5)
+                add(weak, "name_90", f"similar names ({name_a!r} ~ {name_b!r}, {sim:.2f})", 3.0, 0.5)
             elif sim < 0.70:
-                add(against, f"names dissimilar ({name_a!r} vs {name_b!r}, {sim:.2f})", -4.0, 0.0)
+                add(against, "name_low", f"names dissimilar ({name_a!r} vs {name_b!r}, {sim:.2f})", -4.0, 0.0)
 
     # --- PIN / district ---
     pin_a = re.sub(r"\D", "", _s(a.get("pin")))
     pin_b = re.sub(r"\D", "", _s(b.get("pin")))
     if pin_a and pin_a == pin_b:
-        add(weak, f"same PIN ({pin_a})", 1.5, 0.5)
+        add(weak, "pin", f"same PIN ({pin_a})", 1.5, 0.5)
     elif pin_a and pin_b:
         dist_a, dist_b = _district_of(pin_a), _district_of(pin_b)
         if dist_a and dist_a == dist_b:
-            add(weak, f"same district ({dist_a[0]}, {dist_a[1]})", 1.0, 0.5)
+            add(weak, "district", f"same district ({dist_a[0]}, {dist_a[1]})", 1.0, 0.5)
 
     # --- contact person ---
     contact_a = _cmp_name({"name": a.get("contact")}, use_normalisation)
     contact_b = _cmp_name({"name": b.get("contact")}, use_normalisation)
     if contact_a and contact_a == contact_b:
-        add(weak, f"same contact person ({contact_a!r})", 2.0, 0.5)
+        add(weak, "contact", f"same contact person ({contact_a!r})", 2.0, 0.5)
 
     # --- shared IP (weak signal, no points) ---
     ip_a, ip_b = _s(a.get("ip")), _s(b.get("ip"))
     if ip_a and ip_a == ip_b:
-        add(weak, f"shared IP ({ip_a})", 2.0, 0.0)
+        add(weak, "ip", f"shared IP ({ip_a})", 2.0, 0.0)
 
     return {
         "score": score,
@@ -213,6 +215,7 @@ def _evidence_info(a, b, use_pan_linking=True, use_normalisation=True):
         "against": against,
         "blocked": blocked,
         "flags": flags,
+        "parts": parts,
     }
 
 
@@ -310,8 +313,12 @@ def _legal_name(records):
     return ""
 
 
-def resolve(records, labels, use_pan_linking=True, use_normalisation=True):
-    """Cluster records into accounts. Deterministic; never crashes."""
+def resolve(records, labels, use_pan_linking=True, use_normalisation=True,
+            merge_probability=0.90, signal_probability=0.50, guard=True):
+    """Cluster records into accounts. Deterministic; never crashes.
+
+    The last three arguments exist for the Simulator page. guard=False switches off the
+    2-point rule and the PAN block, to show what the false-merge guard is worth."""
     if not records:
         return []
     records = list(records)
@@ -341,7 +348,7 @@ def resolve(records, labels, use_pan_linking=True, use_normalisation=True):
         if signal[i] and signal[j]:
             continue
         info = _evidence_info(
-            records[i], records[j], use_pan_linking, use_normalisation
+            records[i], records[j], use_pan_linking, use_normalisation, guard
         )
         infos[(i, j)] = info
         if signal[i] or signal[j]:
@@ -363,13 +370,14 @@ def resolve(records, labels, use_pan_linking=True, use_normalisation=True):
         if label == "different":
             return False
         if label != "same":
-            if info["blocked"] or info["probability"] < 0.90 or info["points"] < 2:
+            if (info["blocked"] or info["probability"] < merge_probability
+                    or (guard and info["points"] < 2)):
                 return False
         ri, rj = uf.find(i), uf.find(j)
         if ri == rj:
             return True
         pans_i, pans_j = uf.pans[ri], uf.pans[rj]
-        if pans_i and pans_j and pans_i.isdisjoint(pans_j):
+        if guard and pans_i and pans_j and pans_i.isdisjoint(pans_j):
             return False  # cluster cannot-link: PAN sets never overlap
         uf.union(i, j)
         return True
@@ -457,7 +465,7 @@ def resolve(records, labels, use_pan_linking=True, use_normalisation=True):
             if label == "different":
                 continue
             if label != "same":
-                if info["probability"] < 0.50:
+                if info["probability"] < signal_probability:
                     continue
                 if sig_pan and acc_pans and sig_pan not in acc_pans:
                     continue

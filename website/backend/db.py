@@ -39,12 +39,21 @@ def data_dir() -> Path:
     return Path(os.environ.get("PROOFGRAPH_DATA", BASE / "data"))
 
 
+def dataset_name() -> str:
+    return os.environ.get("DATASET", "full").strip().lower()
+
+
+def sqlite_file() -> Path:
+    """demo600 keeps its own database file, so switching to it never erases other local data."""
+    return data_dir() / ("proofgraph_demo600.db" if dataset_name() == "demo600" else "proofgraph.db")
+
+
 def dataset_files() -> tuple[Path, Path]:
     """records + truth CSVs. DATASET=demo picks the small demo set (used on Vercel),
     falling back to the full set when the demo files are missing."""
     folder = data_dir()
-    if os.environ.get("DATASET", "full").lower() == "demo":
-        demo = (folder / "records_demo.csv", folder / "truth_demo.csv")
+    if dataset_name() in ("demo", "demo600"):
+        demo = (folder / f"records_{dataset_name()}.csv", folder / f"truth_{dataset_name()}.csv")
         if demo[0].exists() and demo[1].exists():
             return demo
     return folder / "records.csv", folder / "truth.csv"
@@ -142,7 +151,7 @@ def connect() -> sqlite3.Connection | PostgresConnection:
 
     folder = data_dir()
     folder.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(folder / "proofgraph.db", check_same_thread=False)
+    con = sqlite3.connect(sqlite_file(), check_same_thread=False)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
     migrate.run(con, "sqlite")
@@ -157,7 +166,7 @@ def _read_csv(path: Path) -> list[dict]:
 def load_dataset(con: sqlite3.Connection | PostgresConnection, records: list[dict], truth: list[dict], info: dict) -> None:
     """Replace the dataset. Labels and receipts belong to the old data, so they go too."""
     with con:
-        for table in ("records", "truth", "labels", "receipts", "accounts"):
+        for table in ("records", "truth", "labels", "receipts", "accounts", "alerts"):
             con.execute(f"DELETE FROM {table}")
         insert_records(con, records)
         con.executemany("INSERT INTO truth (record_id, company_id) VALUES (?, ?)",
@@ -392,6 +401,7 @@ class Store:
     def __init__(self) -> None:
         self.lock = threading.RLock()
         self.con = connect()
+        self.revision = 0   # goes up on every rebuild; ai/ modules cache their results against it
         load_csv_if_empty(self.con)
         self.rebuild()
 
@@ -429,6 +439,7 @@ class Store:
             self.review = review_queue(self.recs, self.labels, self.account_of)
             self.metrics = self._metrics()
             self._save_accounts()
+            self.revision += 1
 
     def _metrics(self) -> dict:
         prediction = {rid: aid for rid, aid in self.account_of.items()}
@@ -487,13 +498,18 @@ class Store:
 
     # -- writes ------------------------------------------------------------
     def add_label(self, a_id: str, b_id: str, label: str) -> None:
+        self.add_labels([((a_id, b_id), label)])
+
+    def add_labels(self, pairs: list[tuple[tuple[str, str], str]]) -> None:
+        """Save several rep labels, then rebuild once."""
         with self.lock:
-            self.labels = resolver.review_label(self.labels, a_id, b_id, label)
-            key = tuple(sorted((a_id, b_id)))
             with self.con:
-                self.con.execute("DELETE FROM labels WHERE (a_id=? AND b_id=?) OR (a_id=? AND b_id=?)", (a_id, b_id, b_id, a_id))
-                self.con.execute("INSERT INTO labels (a_id, b_id, label, created_at) VALUES (?, ?, ?, ?)",
-                                 (*key, label, dt.datetime.now(IST).isoformat()))
+                for (a_id, b_id), label in pairs:
+                    self.labels = resolver.review_label(self.labels, a_id, b_id, label)
+                    key = tuple(sorted((a_id, b_id)))
+                    self.con.execute("DELETE FROM labels WHERE (a_id=? AND b_id=?) OR (a_id=? AND b_id=?)", (a_id, b_id, b_id, a_id))
+                    self.con.execute("INSERT INTO labels (a_id, b_id, label, created_at) VALUES (?, ?, ?, ?)",
+                                     (*key, label, dt.datetime.now(IST).isoformat()))
             self.rebuild()
 
     def regenerate(self, seed: int, companies: int, noise: float, records_wanted: int | None = None) -> dict:

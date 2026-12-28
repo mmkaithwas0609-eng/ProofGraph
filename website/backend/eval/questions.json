@@ -1,0 +1,375 @@
+[
+  {
+    "id": "Q-001",
+    "question": "Who bought BLDC motors, 900 KV in Pune?",
+    "type": "purchase_city",
+    "gold_fact_ids": [
+      "F-ee397113"
+    ],
+    "expected_terms": [
+      "Sahyadri Flight Systems",
+      "BLDC motors, 900 KV"
+    ]
+  },
+  {
+    "id": "Q-002",
+    "question": "Who bought BLDC motors, 750 W in Pune?",
+    "type": "purchase_city",
+    "gold_fact_ids": [
+      "F-a0b7176d"
+    ],
+    "expected_terms": [
+      "Western BLDC Machines",
+      "BLDC motors, 750 W"
+    ]
+  },
+  {
+    "id": "Q-003",
+    "question": "Who bought Flight controllers in Pune?",
+    "type": "purchase_city",
+    "gold_fact_ids": [
+      "F-1d17ccec"
+    ],
+    "expected_terms": [
+      "Mula Robotics Components",
+      "Flight controllers"
+    ]
+  },
+  {
+    "id": "Q-004",
+    "question": "Who bought Industrial BLDC motor, 1 kW in Mumbai?",
+    "type": "purchase_city",
+    "gold_fact_ids": [
+      "F-e5855b36"
+    ],
+    "expected_terms": [
+      "Konkan Autonomy Labs",
+      "Industrial BLDC motor, 1 kW"
+    ]
+  },
+  {
+    "id": "Q-005",
+    "question": "Who bought Flight controller, Pixhawk-compatible in Bengaluru?",
+    "type": "purchase_city",
+    "gold_fact_ids": [
+      "F-cad5f5e8"
+    ],
+    "expected_terms": [
+      "Cauvery UAV Works",
+      "Flight controller, Pixhawk-compatible"
+    ]
+  },
+  {
+    "id": "Q-006",
+    "question": "Who bought BLDC motor controller, 48 V in Ahmedabad?",
+    "type": "purchase_city",
+    "gold_fact_ids": [
+      "F-222deeb4"
+    ],
+    "expected_terms": [
+      "Sabarmati Motor Controls",
+      "BLDC motor controller, 48 V"
+    ]
+  },
+  {
+    "id": "Q-007",
+    "question": "Who bought Flight controller and telemetry set in Hyderabad?",
+    "type": "purchase_city",
+    "gold_fact_ids": [
+      "F-bf2bc9ac"
+    ],
+    "expected_terms": [
+      "Deccan Aero Electronics",
+      "Flight controller and telemetry set"
+    ]
+  },
+  {
+    "id": "Q-008",
+    "question": "What is the GSTIN of Sahyadri Flight Systems?",
+    "type": "gstin",
+    "gold_fact_ids": [
+      "F-cc7e1eb0"
+    ],
+    "expected_terms": [
+      "27AAACA1234B1Z5"
+    ]
+  },
+  {
+    "id": "Q-009",
+    "question": "What is the GSTIN of Western BLDC Machines?",
+    "type": "gstin",
+    "gold_fact_ids": [
+      "F-949dc6b5"
+    ],
+    "expected_terms": [
+      "27AACCS5678D1Z2"
+    ]
+  },
+  {
+    "id": "Q-010",
+    "question": "What is the GSTIN of Mula Robotics Components?",
+    "type": "gstin",
+    "gold_fact_ids": [
+      "F-7445f0ef"
+    ],
+    "expected_terms": [
+      "27AAEPM2468K1Z4"
+    ]
+  },
+  {
+    "id": "Q-011",
+    "question": "What is the GSTIN of Konkan Autonomy Labs?",
+    "type": "gstin",
+    "gold_fact_ids": [
+      "F-d8911746"
+    ],
+    "expected_terms": [
+      "27AAECK1357L1Z6"
+    ]
+  },
+  {
+    "id": "Q-012",
+    "question": "What is the GSTIN of Cauvery UAV Works?",
+    "type": "gstin",
+    "gold_fact_ids": [
+      "F-c01e56f0"
+    ],
+    "expected_terms": [
+      "29AAEPC7531M1Z8"
+    ]
+  },
+  {
+    "id": "Q-013",
+    "question": "What is the GSTIN of Sabarmati Motor Controls?",
+    "type": "gstin",
+    "gold_fact_ids": [
+      "F-cf896c66"
+    ],
+    "expected_terms": [
+      "24AAECS8642N1Z3"
+    ]
+  },
+  {
+    "id": "Q-014",
+    "question": "What is the GSTIN of Deccan Aero Electronics?",
+    "type": "gstin",
+    "gold_fact_ids": [
+      "F-982d8dec"
+    ],
+    "expected_terms": [
+      "36AAECD9753P1Z7"
+    ]
+  },
+  {
+    "id": "Q-015",
+    "question": "What is the GSTIN of Capital Drone Integrators?",
+    "type": "gstin",
+    "gold_fact_ids": [
+      "F-ffe08aa1"
+    ],
+    "expected_terms": [
+      "07AAECC4826Q1Z9"
+    ]
+  },
+  {
+    "id": "Q-016",
+    "question": "Which account is registered at PIN 411045?",
+    "type": "pin",
+    "gold_fact_ids": [
+      "F-cc7e1eb0",
+      "F-5d9eb59a",
+      "F-335d7462",
+      "F-8d833f38",
+      "F-ee397113"
+    ],
+    "expected_terms": [
+      "411045"
+    ]
+  },
+  {
+    "id": "Q-017",
+    "question": "Which account is registered at PIN 411057?",
+    "type": "pin",
+    "gold_fact_ids": [
+      "F-949dc6b5",
+      "F-dab2b147",
+      "F-a0b7176d",
+      "F-abf3d0d3",
+      "F-a5a68c57"
+    ],
+    "expected_terms": [
+      "411057"
+    ]
+  },
+  {
+    "id": "Q-018",
+    "question": "Which account is registered at PIN 411038?",
+    "type": "pin",
+    "gold_fact_ids": [
+      "F-7445f0ef",
+      "F-b7294c09",
+      "F-336709c4",
+      "F-1d17ccec",
+      "F-24a0560e"
+    ],
+    "expected_terms": [
+      "411038"
+    ]
+  },
+  {
+    "id": "Q-019",
+    "question": "Which account is registered at PIN 400076?",
+    "type": "pin",
+    "gold_fact_ids": [
+      "F-d8911746",
+      "F-e5855b36",
+      "F-eb12be6a",
+      "F-43525785",
+      "F-698f7cc6"
+    ],
+    "expected_terms": [
+      "400076"
+    ]
+  },
+  {
+    "id": "Q-020",
+    "question": "Which account is registered at PIN 560103?",
+    "type": "pin",
+    "gold_fact_ids": [
+      "F-c01e56f0",
+      "F-cad5f5e8",
+      "F-54831d25",
+      "F-eba853f7",
+      "F-2aa51636"
+    ],
+    "expected_terms": [
+      "560103"
+    ]
+  },
+  {
+    "id": "Q-021",
+    "question": "Which account is registered at PIN 380015?",
+    "type": "pin",
+    "gold_fact_ids": [
+      "F-cf896c66",
+      "F-222deeb4",
+      "F-b674ad55",
+      "F-9331e9ae",
+      "F-045bd569"
+    ],
+    "expected_terms": [
+      "380015"
+    ]
+  },
+  {
+    "id": "Q-022",
+    "question": "Which account is registered at PIN 500081?",
+    "type": "pin",
+    "gold_fact_ids": [
+      "F-982d8dec",
+      "F-08cd80cb",
+      "F-bf2bc9ac",
+      "F-fffa1bf5",
+      "F-9da528a1"
+    ],
+    "expected_terms": [
+      "500081"
+    ]
+  },
+  {
+    "id": "Q-023",
+    "question": "Which account is registered at PIN 110020?",
+    "type": "pin",
+    "gold_fact_ids": [
+      "F-ffe08aa1",
+      "F-877911dd",
+      "F-a3f69b04",
+      "F-64ed4ec7",
+      "F-587fc1b0"
+    ],
+    "expected_terms": [
+      "110020"
+    ]
+  },
+  {
+    "id": "Q-024",
+    "question": "What stale information is recorded for Capital Drone Integrators?",
+    "type": "stale",
+    "gold_fact_ids": [
+      "F-64ed4ec7"
+    ],
+    "expected_terms": [
+      "Capital Drone Integrators"
+    ]
+  },
+  {
+    "id": "Q-025",
+    "question": "पुणे में किसने Flight controllers खरीदे?",
+    "type": "hindi",
+    "gold_fact_ids": [
+      "F-1d17ccec"
+    ],
+    "expected_terms": [
+      "Mula Robotics Components",
+      "Flight controllers"
+    ]
+  },
+  {
+    "id": "Q-026",
+    "question": "ಪುಣೆಯಲ್ಲಿ ಯಾರು Flight controllers ಖರೀದಿಸಿದರು?",
+    "type": "kannada",
+    "gold_fact_ids": [
+      "F-1d17ccec"
+    ],
+    "expected_terms": [
+      "Mula Robotics Components",
+      "Flight controllers"
+    ]
+  },
+  {
+    "id": "Q-027",
+    "question": "Who bought fligt controllers in Pune?",
+    "type": "typo",
+    "gold_fact_ids": [
+      "F-1d17ccec"
+    ],
+    "expected_terms": [
+      "Mula Robotics Components",
+      "Flight controllers"
+    ]
+  },
+  {
+    "id": "Q-028",
+    "question": "Which Pune customer bought an FC board?",
+    "type": "synonym",
+    "gold_fact_ids": [
+      "F-1d17ccec"
+    ],
+    "expected_terms": [
+      "Mula Robotics Components",
+      "Flight controllers"
+    ]
+  },
+  {
+    "id": "Q-029",
+    "question": "What does Sahyadri Flight Systems have in its product interest evidence?",
+    "type": "claim_type",
+    "gold_fact_ids": [
+      "F-5d9eb59a"
+    ],
+    "expected_terms": [
+      "Sahyadri Flight Systems"
+    ]
+  },
+  {
+    "id": "Q-030",
+    "question": "What does Sahyadri Flight Systems have in its tender evidence?",
+    "type": "claim_type",
+    "gold_fact_ids": [
+      "F-335d7462"
+    ],
+    "expected_terms": [
+      "Sahyadri Flight Systems"
+    ]
+  }
+]

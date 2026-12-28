@@ -17,7 +17,7 @@ sys.path.insert(0, str(BACKEND))
 
 def _small_data(tmp: Path) -> Path:
     data = tmp / "data"
-    shutil.copytree(BACKEND / "data", data, ignore=shutil.ignore_patterns("proofgraph.db*", "models"))
+    shutil.copytree(BACKEND / "data", data, ignore=shutil.ignore_patterns("*.db*", "models"))
     if not (data / "records_demo.csv").exists():
         import generator
         out = tmp / "gen"
@@ -42,4 +42,25 @@ def small_client(small_store):
 
     from app_factory import create_app
     with TestClient(create_app(small_store)) as client:
+        yield client
+
+
+@pytest.fixture
+def demo600_store(tmp_path, monkeypatch):
+    """The 600-row finale set with its planted cases."""
+    monkeypatch.setenv("PROOFGRAPH_DATA", str(_small_data(tmp_path)))
+    monkeypatch.setenv("DATASET", "demo600")
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("REQUIRE_SIGN_IN", raising=False)
+    monkeypatch.delenv("SIGNUP_CODE", raising=False)
+    from db import Store
+    return Store()
+
+
+@pytest.fixture
+def demo600_client(demo600_store):
+    from fastapi.testclient import TestClient
+
+    from app_factory import create_app
+    with TestClient(create_app(demo600_store)) as client:
         yield client

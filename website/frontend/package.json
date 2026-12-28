@@ -16,6 +16,9 @@
     "format": "prettier --write src tests"
   },
   "dependencies": {
+    "@fontsource-variable/anek-devanagari": "^6.0.0",
+    "@fontsource-variable/anek-kannada": "^6.0.0",
+    "@fontsource-variable/anek-latin": "^6.0.1",
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/public-sans": "^5.3.1",
     "@supabase/supabase-js": "^2.120.0",

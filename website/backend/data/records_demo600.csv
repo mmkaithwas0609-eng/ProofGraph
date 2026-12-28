@@ -1,0 +1,601 @@
+record_id,record_type,company_name,gstin,pan,phone,email,email_domain,pin,district,state,ip_address,product,interaction_date,source_id
+R00001,order,Delta Electronics Private Limited,32SAGCO7420Q1ZM,,9513506295,accounts@delta300.in,delta300.in,682030,Ernakulam,Kerala,10.20.1.1,LiDAR,2026-06-08,SRC-R00001
+R00002,order,Delta Electronics Private Limited,32SAGCO7420Q1ZM,,9513506295,accounts@delta300.in,delta300.in,682001,Ernakulam,Kerala,10.20.1.1,wheel encoder,2026-07-27,SRC-R00002
+R00003,order,Delta Electronics Private Limited,32SAGCO7420Q1ZM,,,accounts@delta300.in,delta300.in,682030,Ernakulam,Kerala,10.20.1.1,LiDAR,2026-06-03,SRC-R00003
+R00004,enquiry,Delta Electronics P Ltd,,,9513506295,rohan.sharma885@gmail.com,gmail.com,682001,Ernakulam,Kerala,10.20.1.1,LiDAR,2026-10-13,SRC-R00004
+R00005,session,Delta Electronics Private Limited,32SAGCO7420Q1ZM,,9513506295,user3@delta300.in,delta300.in,682001,Ernakulam,Kerala,10.20.1.1,battery pack,2026-08-12,SRC-R00005
+R00006,session,Delta Electronics Private Limited,32SAGCO7420Q1ZM,,9513506295,user7@delta300.in,delta300.in,682001,Ernakulam,Kerala,10.20.1.1,LiDAR,2026-07-31,SRC-R00006
+R00007,gst,Delta Electronics Private Limited,32SAGCO7420Q1ZM,SAGCO7420Q,9513506295,accounts@delta300.in,delta300.in,682901,Ernakulam,Kerala,10.20.1.1,battery pack,2026-05-04,GST-32SAGCO7420Q1ZM
+R00008,udyam,Delta Electronics Private Limited,32SAGCO7420Q1ZM,SAGCO7420Q,9513506295,accounts@delta300.in,delta300.in,882030,Ernakulam,Kerala,10.20.1.1,battery pack,2026-05-09,SRC-R00008
+R00009,order,Delta Electronics LLP,27BSACH2348L1ZF,,9513506295,accounts@tejas432.in,tejas432.in,440401,Nagpur,Maharashtra,103.20.30.11,GPS module,2026-08-02,SRC-R00009
+R00010,order,Delta Electronics LLP,27BSACH2348L1ZF,,9513506295,accounts@tejas432.in,tejas432.in,440001,Nagpur,Maharashtra,103.20.30.11,GPS module,2026-07-16,SRC-R00010
+R00011,enquiry,M/s Delta Electronics LLP,27BSACH2348L1ZF,,9513506295,rohan.gupta5@gmail.com,gmail.com,440001,Nagpur,Maharashtra,103.20.30.11,GPS module,2026-11-24,SRC-R00011
+R00012,session,Delta Electronics LLP,27BSACH2348L1ZF,,9513506295,user4@tejas432.in,tejas432.in,040001,Nagpur,Maharashtra,103.20.30.11,GPS module,2026-10-10,SRC-R00012
+R00013,gst,Delta Electronics LLP,27BSACH2348L1ZF,,9513506295,accounts@tejas432.in,tejas432.in,490001,Nagpur,Maharashtra,103.20.30.11,frame,2026-04-08,GST-27BSACH2348L1ZF
+R00014,job_post,Delta Electronics LLP,27BSACH2348L1ZF,,9513506295,accounts@tejas432.in,tejas432.in,440001,Nagpur,Maharashtra,103.20.30.11,frame,2026-08-18,SRC-R00014
+R00015,order,Agni Electronics Private Limited,29TEDCY1723L1Z9,,9673429821,accounts@agni319.in,agni319.in,575001,Dakshina Kannada,Karnataka,10.20.1.3,motor driver,2026-07-10,SRC-R00015
+R00016,session,Agni Electronics Private Limited,29TEDCY1723L1Z9,,,user7@agni319.in,agni319.in,575901,Dakshina Kannada,Karnataka,10.20.1.3,LiDAR,2026-07-06,SRC-R00016
+R00017,session,M/s Agni Electronics Private Limited,29TEDCY1723L1Z9,,9673429821,user1@agni319.in,agni319.in,575001,Dakshina Kannada,Karnataka,10.20.1.3,LiDAR,2026-03-04,SRC-R00017
+R00018,gst,Agni Electronics Private Limited,29TEDCY1723L1Z9,TEDCY1723L,9673429821,accounts@agni319.in,agni319.in,575001,Dakshina Kannada,Karnataka,10.20.1.3,controller,2026-02-01,GST-29TEDCY1723L1Z9
+R00019,gst,Agni Electronics Private Limited,24TEDCY1723L2ZI,,9673429821,accounts@agni319.in,agni319.in,380015,Ahmedabad,Gujarat,10.20.1.3,motor driver,2026-02-11,GST-24TEDCY1723L2ZI
+R00020,order,M/s Agni Electronics LLP,33OMSCF6738I1Z1,,9673429821,accounts@ira367.in,ira367.in,600001,Chennai,Tamil Nadu,10.20.1.4,HMI,2026-07-25,SRC-R00020
+R00021,enquiry,Agni Electronis LLP,33OMSCF6738I1Z1,,9673429821,kavya.gupta503@gmail.com,gmail.com,600001,Chennai,Tamil Nadu,10.20.1.4,HMI,2026-09-07,SRC-R00021
+R00022,session,Agni Electronic LLP,33OMSCF6738I1Z1,,9673429821,user4@ira367.in,ira367.in,600001,Chennai,Tamil Nadu,10.20.1.4,HMI,2026-03-22,SRC-R00022
+R00023,session,Agni Electronics LLP,33OMSCF6738I1Z1,,9673429821,user4@ira367.in,ira367.in,600032,Chennai,Tamil Nadu,10.20.1.4,HMI,2026-05-04,SRC-R00023
+R00024,gst,Agni Electronics LLP,33OMSCF6738I1Z1,OMSCF6738I,9673429821,accounts@ira367.in,ira367.in,600058,Chennai,Tamil Nadu,10.20.1.4,HMI,2025-12-17,GST-33OMSCF6738I1Z1
+R00025,tender,Agni Electronics LLP,33OMSCF6738I1Z1,,9673429821,accounts@ira367.in,ira367.in,600032,Chennai,Tamil Nadu,10.20.1.4,HMI,2026-04-03,TENDER-C004
+R00026,order,Helios Robotics P Ltd,,,9547658823,accounts@helios43.in,helios43.in,560059,Bengaluru Urban,Karnataka,10.20.1.5,motors,2026-03-10,SRC-R00026
+R00027,enquiry,Helios Robotics Private Limited,29CEDCT7727N1ZB,,9547658823,rahul.iyer611@gmail.com,gmail.com,568073,Bengaluru Urban,Karnataka,10.20.1.5,LiPo battery,2026-01-02,SRC-R00027
+R00028,session,Helios Robotics Private Limited,29CEDCT7727N1ZB,,9547658823,user7@helios43.in,helios43.in,560100,Bengaluru Urban,Karnataka,10.20.1.5,LiPo battery,2026-01-09,SRC-R00028
+R00029,gst,Helios Robotics Private Limited,,CEDCT7727N,9547658823,accounts@helios43.in,helios43.in,563058,Bengaluru Urban,Karnataka,10.20.1.5,frame,2026-03-03,GST-29CEDCT7727N1ZB
+R00030,order,M/s Helios Robotics LLP,29JFVCP2596Z1ZZ,,9547658823,accounts@madhav484.in,madhav484.in,570016,Mysuru,Karnataka,10.20.1.6,LiDAR,2026-09-03,SRC-R00030
+R00031,enquiry,HELIOS ROBOTICS LLP,29JFVCP2596Z1ZZ,,9547658823,aditya.reddy431@gmail.com,gmail.com,570001,Mysuru,Karnataka,10.20.1.6,motor driver,2026-05-10,SRC-R00031
+R00032,session,Helios Robotics LLP,29JFVCP2596Z1ZZ,,9547658823,user6@madhav484.in,madhav484.in,570001,Mysuru,Karnataka,10.20.1.6,controller,2026-12-07,SRC-R00032
+R00033,gst,Helios Robotics LLP,29JFVCP2596Z1ZZ,JFVCP2596Z,9547658823,accounts@madhav484.in,madhav484.in,570001,Mysuru,Karnataka,10.20.1.6,LiDAR,2026-10-24,GST-29JFVCP2596Z1ZZ
+R00034,udyam,Helios Robotics LLP,29JFVCP2596Z1ZZ,JFVCP2596Z,9547658823,accounts@madhav484.in,madhav484.in,570001,Mysuru,Karnataka,10.20.1.6,LiDAR,2026-03-16,SRC-R00034
+R00035,job_post,Helios Robotcs LLP,29JFVCP2596Z1ZZ,,9547658823,accounts@madhav484.in,madhav484.in,570001,Mysuru,Karnataka,10.20.1.6,motor driver,2025-12-20,SRC-R00035
+R00036,order,Dhruva Electronics Private Limited,29MZUCG1610L1ZG,,,accounts@dhruva279.in,dhruva279.in,260073,Bengaluru Urban,Karnataka,10.20.1.7,controller board,2026-07-30,SRC-R00036
+R00037,order,Dhruva Electronics Private Limited,29MZUCG1610L1ZG,,8576347487,accounts@dhruva279.in,dhruva279.in,560100,Bengaluru Urban,Karnataka,10.20.1.7,hotend,2026-03-23,SRC-R00037
+R00038,order,Dhruva Electronics Private Limited,,,8576347487,accounts@dhruva279.in,dhruva279.in,560100,Bengaluru Urban,Karnataka,10.20.1.7,hotend,2026-04-17,SRC-R00038
+R00039,session,Dhruva Electronis Private Limited,29MZUCG1610L1ZG,,8576347487,user9@dhruva279.in,dhruva279.in,560083,Bengaluru Urban,Karnataka,10.20.1.7,controller board,2026-12-07,SRC-R00039
+R00040,gst,Dhruva Electronics Private Limited,29MZUCG1610L1ZG,MZUCG1610L,8576347487,accounts@dhruva279.in,dhruva279.in,560120,Bengaluru Urban,Karnataka,10.20.1.7,controller board,2026-10-28,GST-29MZUCG1610L1ZG
+R00041,order,M/s Dhruva Electronics LLP,29ZXMCZ2969C1ZR,,8576347487,accounts@yamuna256.in,yamuna256.in,575001,Dakshina Kannada,Karnataka,10.20.1.8,LiPo battery,2026-08-09,SRC-R00041
+R00042,enquiry,Dhruva lectronics LLP,29ZXMCZ2969C1ZR,,,aditya.singh384@gmail.com,gmail.com,575001,Dakshina Kannada,Karnataka,10.20.1.8,LiPo battery,2026-03-24,SRC-R00042
+R00043,session,M/s Dhruva Electronics LLP,29ZXMCZ2969C1ZR,,8576347487,user4@yamuna256.in,yamuna256.in,575041,Dakshina Kannada,Karnataka,10.20.1.8,LiPo battery,2026-06-26,SRC-R00043
+R00044,gst,Dhruva Electronics LLP,,,8576347487,accounts@yamuna256.in,yamuna256.in,575001,Dakshina Kannada,Karnataka,10.20.1.8,LiPo battery,2026-05-28,GST-29ZXMCZ2969C1ZR
+R00045,tender,DHRUVA ELECTRONICS LLP,29ZXMCZ2969C1ZR,,8576347487,accounts@yamuna256.in,yamuna256.in,575001,Dakshina Kannada,Karnataka,10.20.1.8,LiPo battery,2026-05-20,TENDER-C008
+R00046,tender,Druva Electronics LLP,29ZXMCZ2969C1ZR,,8576347487,accounts@yamuna256.in,yamuna256.in,575003,Dakshina Kannada,Karnataka,10.20.1.8,LiPo battery,2026-10-05,TENDER-C008
+R00047,order,Surya Automation Private Limited,,,8090095659,accounts@surya801.in,surya801.in,575001,Dakshina Kannada,Karnataka,10.20.1.9,stepper motor,2026-04-25,SRC-R00047
+R00048,order,Surya Automation Private Limited,29ZSACM3593Q1ZZ,,8090095659,accounts@surya801.in,surya801.in,575001,Dakshina Kannada,Karnataka,10.20.1.9,stepper motor,2026-10-09,SRC-R00048
+R00049,order,Suya Automation Private Limited,29ZSACM3593Q1ZZ,,8090095659,accounts@surya801.in,surya801.in,575901,Dakshina Kannada,Karnataka,10.20.1.9,extruder,2026-06-02,SRC-R00049
+R00050,session,SURYA AUTOMATION PRIVATE LIMITED,29ZSACM3593Q1ZZ,,,user9@surya801.in,surya801.in,575051,Dakshina Kannada,Karnataka,10.20.1.9,extruder,2026-01-24,SRC-R00050
+R00051,gst,Surya Automation Private Limited,29ZSACM3593Q1ZZ,,8090095659,accounts@surya801.in,surya801.in,575001,Dakshina Kannada,Karnataka,10.20.1.9,extruder,2026-06-21,GST-29ZSACM3593Q1ZZ
+R00052,gst,Surya Automation Private Limited,33ZSACM3593Q2Z9,ZSACM3593Q,8090095659,accounts@surya801.in,surya801.in,620001,Madurai,Tamil Nadu,10.20.1.9,extruder,2026-07-19,GST-33ZSACM3593Q2Z9
+R00053,udyam,Surya Automation Private Limited,29ZSACM3593Q1ZZ,,8090095659,accounts@surya801.in,surya801.in,575001,Dakshina Kannada,Karnataka,10.20.1.9,stepper motor,2026-08-09,SRC-R00053
+R00054,job_post,Surya Automation Private Limited,29ZSACM3593Q1ZZ,,8090095659,accounts@surya801.in,surya801.in,275001,Dakshina Kannada,Karnataka,10.20.1.9,stepper motor,2026-04-13,SRC-R00054
+R00055,order,Surya Automation LLP,29WPTCO7925N1ZT,,8090095659,accounts@aadhya201.in,aadhya201.in,570001,Mysuru,Karnataka,10.20.1.10,stepper motor,2026-06-11,SRC-R00055
+R00056,enquiry,Surya Automation LLP,29WPTCO7925N1ZT,,8090095659,aarav.sharma205@gmail.com,gmail.com,570001,Mysuru,Karnataka,10.20.1.10,print bed,2026-05-20,SRC-R00056
+R00057,session,SURYA AUTOMATION LLP,29WPTCO7925N1ZT,,8090095659,,,570096,Mysuru,Karnataka,10.20.1.10,print bed,2026-07-14,SRC-R00057
+R00058,gst,Surya Automation LLP,29WPTCO7925N1ZT,WPTCO7925N,8090095659,accounts@aadhya201.in,aadhya201.in,570016,Mysuru,Karnataka,10.20.1.10,hotend,2026-05-01,GST-29WPTCO7925N1ZT
+R00059,tender,Surya Autoation LLP,29WPTCO7925N1ZT,,,accounts@aadhya201.in,aadhya201.in,573016,Mysuru,Karnataka,10.20.1.10,print bed,2026-04-12,TENDER-C010
+R00060,order,Falcon Manufacturing Private Limited,27DUSCL2406T1ZG,,9153722675,accounts@falcon187.in,falcon187.in,440001,Nagpur,Maharashtra,10.20.1.11,battery pack,2026-05-09,SRC-R00060
+R00061,enquiry,Falcon Manufacturing Private Limited,27DUSCL2406T1ZG,,9153722675,kavya.kulkarni904@gmail.com,gmail.com,440001,Nagpur,Maharashtra,10.20.1.11,LiDAR,2026-04-24,SRC-R00061
+R00062,session,Falcon Manufacturing Private Limited,27DUSCL2406T1ZG,,,user4@falcon187.in,falcon187.in,440005,Nagpur,Maharashtra,10.20.1.11,LiDAR,2026-07-23,SRC-R00062
+R00063,session,Falcon Manufacturing Private Limited,27DUSCL2406T1ZG,,9153722675,user5@falcon187.in,falcon187.in,440001,Nagpur,Maharashtra,10.20.1.11,battery pack,2025-12-11,SRC-R00063
+R00064,gst,Falcon Manufacturing Private Limited,27DUSCL2406T1ZG,DUSCL2406T,9153722675,accounts@falcon187.in,falcon187.in,440001,Nagpur,Maharashtra,10.20.1.11,LiDAR,2026-08-17,GST-27DUSCL2406T1ZG
+R00065,gst,Falcon Manufacturing Private Limited,36DUSCL2406T2ZG,DUSCL2406T,9153722675,accounts@falcon187.in,falcon187.in,500032,Hyderabad,Telangana,10.20.1.11,controller,2026-05-17,GST-36DUSCL2406T2ZG
+R00066,udyam,Falcon Manufacturing Pvt Ltd,27DUSCL2406T1ZG,DUSCL2406T,9153722675,accounts@falcon187.in,falcon187.in,440001,Nagpur,Maharashtra,10.20.1.11,motor driver,2026-08-13,SRC-R00066
+R00067,order,M/s Falcon Manufacturing LLP,24RJACV2631Q1Z5,,9153722675,accounts@pavan581.in,pavan581.in,380015,Ahmedabad,Gujarat,10.20.1.12,PLC,2026-12-08,SRC-R00067
+R00068,order,Falcon Manufacturing LLP,24RJACV2631Q1Z5,,9153722675,accounts@pavan581.in,pavan581.in,380015,Ahmedabad,Gujarat,10.20.1.12,PLC,2026-10-18,SRC-R00068
+R00069,order,M/s Falcon Manufacturing LLP,24RJACV2631Q1Z5,,9153722675,accounts@pavan581.in,pavan581.in,380001,Ahmedabad,Gujarat,10.20.1.12,PLC,2026-04-23,SRC-R00069
+R00070,enquiry,Falcon Manufacuring LLP,24RJACV2631Q1Z5,,9153722675,meera.rao321@gmail.com,gmail.com,380015,Ahmedabad,Gujarat,10.20.1.12,PLC,2026-06-20,SRC-R00070
+R00071,session,Falcon Manufactring LLP,24RJACV2631Q1Z5,,9153722675,user5@pavan581.in,pavan581.in,380001,Ahmedabad,Gujarat,10.20.1.12,PLC,2026-06-02,SRC-R00071
+R00072,session,Falcon Manufacturing LLP,24RJACV2631Q1Z5,,9153722675,user9@pavan581.in,pavan581.in,380015,Ahmedabad,Gujarat,10.20.1.12,PLC,2026-11-23,SRC-R00072
+R00073,gst,Falcon Manufacturing LLP,,RJACV2631Q,9153722675,accounts@pavan581.in,pavan581.in,380015,Ahmedabad,Gujarat,10.20.1.12,PLC,2026-01-29,GST-24RJACV2631Q1Z5
+R00074,order,Param UAV Systems Pvt Ltd,36XBLCK7203E1ZY,,8333698996,accounts@param789.in,param789.in,500007,Hyderabad,Telangana,10.20.1.13,flight controller,2026-09-22,SRC-R00074
+R00075,order,Param UAV Systems Pvt Ltd,36XBLCK7203E1ZY,,,accounts@param789.in,param789.in,500071,Hyderabad,Telangana,10.20.1.13,flight controller,2026-03-26,SRC-R00075
+R00076,order,Paam UAV Systems Pvt Ltd,36XBLCK7203E1ZY,,8333698996,accounts@param789.in,param789.in,500091,Hyderabad,Telangana,10.20.1.13,flight controller,2026-10-02,SRC-R00076
+R00077,enquiry,M/s Param UAV Systems Pvt Ltd,36XBLCK7203E1ZY,,8333698996,aditya.kumar123@gmail.com,gmail.com,500001,Hyderabad,Telangana,10.20.1.13,flight controller,2026-05-15,SRC-R00077
+R00078,session,Param UAV Systems Pvt Ltd,36XBLCK7203E1ZY,,8333698996,user4@param789.in,param789.in,500001,Hyderabad,Telangana,10.20.1.13,flight controller,2026-02-04,SRC-R00078
+R00079,session,Param UAV Systems Pvt Ltd,36XBLCK7203E1ZY,,,user4@param789.in,param789.in,500001,Hyderabad,Telangana,10.20.1.13,flight controller,2026-07-08,SRC-R00079
+R00080,gst,Param UAV Systems Pvt Ltd,36XBLCK7203E1ZY,XBLCK7203E,8333698996,accounts@param789.in,param789.in,500001,Hyderabad,Telangana,10.20.1.13,flight controller,2026-11-17,GST-36XBLCK7203E1ZY
+R00081,order,Shri Engineering LLP,27CAVCN2960R1ZA,,7069775206,accounts@shree510.in,shree510.in,411001,Pune,Maharashtra,10.20.1.14,wheel encoder,2026-06-26,SRC-R00081
+R00082,order,Shree Engineering LLP,27CAVCN2960R1ZA,,7069775206,accounts@shree510.in,shree510.in,011057,Pune,Maharashtra,10.20.1.14,wheel encoder,2026-05-10,SRC-R00082
+R00083,order,Shree Engineering LLP,,,7069775206,accounts@shree510.in,shree510.in,441001,Pune,Maharashtra,10.20.1.14,LiDAR,2026-01-07,SRC-R00083
+R00084,session,Shree Engineering LLP,27CAVCN2960R1ZA,,7069775206,user8@shree510.in,shree510.in,411027,Pune,Maharashtra,10.20.1.14,motor driver,2026-09-14,SRC-R00084
+R00085,session,Shree Engineering LLP,27CAVCN2960R1ZA,,7069775206,user7@shree510.in,shree510.in,411036,Pune,Maharashtra,10.20.1.14,motor driver,2026-07-30,SRC-R00085
+R00086,gst,Shree Engineering LLP,27CAVCN2960R1ZA,CAVCN2960R,7069775206,accounts@shree510.in,shree510.in,411726,Pune,Maharashtra,10.20.1.14,LiDAR,2026-04-07,GST-27CAVCN2960R1ZA
+R00087,job_post,SHREE ENGINEERING LLP,27CAVCN2960R1ZA,,7069775206,,,411001,Pune,Maharashtra,10.20.1.14,LiDAR,2026-05-05,SRC-R00087
+R00088,order,Kinetic Robotics Limited,29EYDCR1495Z1ZL,,6948682009,accounts@kinetic558.in,kinetic558.in,580020,Dharwad,Karnataka,103.20.30.11,motor driver,2026-04-04,SRC-R00088
+R00089,order,Kinetic Robotics Limited,29EYDCR1495Z1ZL,,6948682009,accounts@kinetic558.in,kinetic558.in,580020,Dharwad,Karnataka,103.20.30.11,battery pack,2026-10-11,SRC-R00089
+R00090,order,Kinetic Robotics Limited,29EYDCR1495Z1ZL,,,accounts@kinetic558.in,kinetic558.in,580020,Dharwad,Karnataka,103.20.30.11,motor driver,2026-02-26,SRC-R00090
+R00091,enquiry,Kinetic Robotics Limited,29EYDCR1495Z1ZL,,6948682009,vivaan.nair283@gmail.com,gmail.com,587020,Dharwad,Karnataka,103.20.30.11,motor driver,2026-02-03,SRC-R00091
+R00092,session,Kinetic Robotics Limited,29EYDCR1495Z1ZL,,6948682009,user2@kinetic558.in,kinetic558.in,584020,Dharwad,Karnataka,103.20.30.11,battery pack,2026-01-08,SRC-R00092
+R00093,gst,Kinetic Robotics Limited,29EYDCR1495Z1ZL,EYDCR1495Z,6948682009,accounts@kinetic558.in,kinetic558.in,580020,Dharwad,Karnataka,103.20.30.11,wheel encoder,2026-06-06,GST-29EYDCR1495Z1ZL
+R00094,udyam,Kinetic Robotics Limite,29EYDCR1495Z1ZL,,6948682009,accounts@kinetic558.in,kinetic558.in,584020,Dharwad,Karnataka,103.20.30.11,battery pack,2026-07-13,SRC-R00094
+R00095,job_post,Kinetic Robotics Limited,29EYDCR1495Z1ZL,,6948682009,accounts@kinetic558.in,kinetic558.in,585020,Dharwad,Karnataka,103.20.30.11,wheel encoder,2026-02-09,SRC-R00095
+R00096,order,Vega Aeospace LLP,29OFUCE0692O1ZZ,,7587207962,accounts@vega290.in,vega290.in,590001,Belagavi,Karnataka,10.20.1.16,print bed,2026-03-13,SRC-R00096
+R00097,session,Vega Aerospace LLP,29OFUCE0692O1ZZ,,7587207962,user6@vega290.in,vega290.in,590001,Belagavi,Karnataka,10.20.1.16,controller board,2026-05-26,SRC-R00097
+R00098,session,Vega Aerospace LLP,29OFUCE0692O1ZZ,,7587207962,user1@vega290.in,vega290.in,590901,Belagavi,Karnataka,10.20.1.16,hotend,2026-07-18,SRC-R00098
+R00099,gst,Vega Aerospace LLP,29OFUCE0692O1ZZ,OFUCE0692O,7587207962,accounts@vega290.in,vega290.in,590601,Belagavi,Karnataka,10.20.1.16,extruder,2026-09-22,GST-29OFUCE0692O1ZZ
+R00100,gst,Vega Aerospace LLP,33OFUCE0692O2Z9,,7587207962,accounts@vega290.in,vega290.in,625001,Madurai,Tamil Nadu,10.20.1.16,controller board,2026-01-05,GST-33OFUCE0692O2Z9
+R00101,job_post,Vega Aerospace LLP,29OFUCE0692O1ZZ,,7587207962,accounts@vega290.in,vega290.in,590001,Belagavi,Karnataka,10.20.1.16,extruder,2026-05-22,SRC-R00101
+R00102,order,Shree Ganesh Robotics LLP,24TYZCC0200L1ZS,,9379111576,accounts@shreeganesh777.in,shreeganesh777.in,380015,Ahmedabad,Gujarat,10.20.1.17,battery pack,2026-08-23,SRC-R00102
+R00103,session,Shree Ganesh Robotics LLP,24TYZCC0200L1ZS,,9379111576,user4@shreeganesh777.in,shreeganesh777.in,380015,Ahmedabad,Gujarat,10.20.1.17,battery pack,2026-01-25,SRC-R00103
+R00104,session,Shree Ganesh Robotics LLP,24TYZCC0200L1ZS,,9379111576,user1@shreeganesh777.in,shreeganesh777.in,380015,Ahmedabad,Gujarat,10.20.1.17,wheel encoder,2026-03-14,SRC-R00104
+R00105,gst,Shree Ganesh Robotics LLP,24TYZCC0200L1ZS,TYZCC0200L,9379111576,accounts@shreeganesh777.in,shreeganesh777.in,880015,Ahmedabad,Gujarat,10.20.1.17,battery pack,2026-02-13,GST-24TYZCC0200L1ZS
+R00106,gst,Shree Ganesh Robotics LLP,19TYZCC0200L2ZI,TYZCC0200L,9379111576,accounts@shreeganesh777.in,shreeganesh777.in,700001,Kolkata,West Bengal,10.20.1.17,wheel encoder,2026-07-11,GST-19TYZCC0200L2ZI
+R00107,udyam,Shree Ganesh Robotics LLP,24TYZCC0200L1ZS,TYZCC0200L,9379111576,accounts@shreeganesh777.in,shreeganesh777.in,381015,Ahmedabad,Gujarat,10.20.1.17,wheel encoder,2026-08-25,SRC-R00107
+R00108,order,Helios Manufacturing Pvt Ltd,27TSRCE1671G1ZU,,6722563354,,,400093,Mumbai,Maharashtra,10.20.1.18,PLC,2026-03-11,SRC-R00108
+R00109,order,M/s Helios Manufacturing Pvt Ltd,,,6722563354,accounts@helios168.in,helios168.in,400033,Mumbai,Maharashtra,10.20.1.18,PLC,2026-03-26,SRC-R00109
+R00110,order,Helios Manufacturing Pvt Ltd,27TSRCE1671G1ZU,,,accounts@helios168.in,helios168.in,400093,Mumbai,Maharashtra,10.20.1.18,servo motor,2026-09-12,SRC-R00110
+R00111,enquiry,Helios Manufacturing Pvt Ltd,27TSRCE1671G1ZU,,6722563354,arjun.reddy776@gmail.com,gmail.com,400093,Mumbai,Maharashtra,10.20.1.18,servo motor,2026-05-24,SRC-R00111
+R00112,session,Helio Manufacturing Pvt Ltd,27TSRCE1671G1ZU,,6722563354,user1@helios168.in,helios168.in,400093,Mumbai,Maharashtra,10.20.1.18,PLC,2026-02-14,SRC-R00112
+R00113,gst,Helios Manufacturing Pvt Ltd,27TSRCE1671G1ZU,TSRCE1671G,6722563354,accounts@helios168.in,helios168.in,400193,Mumbai,Maharashtra,10.20.1.18,proximity sensor,2026-04-28,GST-27TSRCE1671G1ZU
+R00114,udyam,Helios Manufacturing Pvt Ltd,27TSRCE1671G1ZU,,6722563354,accounts@helios168.in,helios168.in,400093,Mumbai,Maharashtra,10.20.1.18,servo motor,2026-06-21,SRC-R00114
+R00115,job_post,Helios Manufacturing Pvt Ltd,27TSRCE1671G1ZU,,6722563354,accounts@helios168.in,helios168.in,400096,Mumbai,Maharashtra,10.20.1.18,proximity sensor,2026-02-05,SRC-R00115
+R00116,order,Zeal Manufacturing Private Limited,24NWJCO2166C1Z4,,6721681088,accounts@zeal504.in,zeal504.in,680015,Ahmedabad,Gujarat,10.20.1.19,GPS module,2026-11-09,SRC-R00116
+R00117,enquiry,Zeal Manufacturing Private Limitd,24NWJCO2166C1Z4,,6721681088,aarav.joshi42@gmail.com,gmail.com,380015,Ahmedabad,Gujarat,10.20.1.19,GPS module,2026-10-28,SRC-R00117
+R00118,session,Zeal Manufacturing Private Limited,,,6721681088,user7@zeal504.in,zeal504.in,380015,Ahmedabad,Gujarat,10.20.1.19,GPS module,2026-05-08,SRC-R00118
+R00119,gst,Zeal Manufacturing Private Limited,24NWJCO2166C1Z4,,6721681088,accounts@zeal504.in,zeal504.in,380045,Ahmedabad,Gujarat,10.20.1.19,motors,2026-05-25,GST-24NWJCO2166C1Z4
+R00120,tender,Zeal anufacturing Private Limited,,,6721681088,accounts@zeal504.in,zeal504.in,380015,Ahmedabad,Gujarat,10.20.1.19,GPS module,2026-11-01,TENDER-C019
+R00121,job_post,Zeal Manufacturing Private Limited,24NWJCO2166C1Z4,,6721681088,accounts@zeal504.in,zeal504.in,340015,Ahmedabad,Gujarat,10.20.1.19,flight controller,2026-06-09,SRC-R00121
+R00122,order,Sagar Manufacturing LLP,09WNJCR2723P1ZG,,9976487908,,,001301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.20,hotend,2026-11-01,SRC-R00122
+R00123,enquiry,Saar Manufacturing LLP,,,,aditya.rao540@gmail.com,gmail.com,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.20,controller board,2026-08-13,SRC-R00123
+R00124,session,Sagar Manufacturing LLP,09WNJCR2723P1ZG,,9976487908,user2@sagar656.in,sagar656.in,201300,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.20,controller board,2026-01-21,SRC-R00124
+R00125,gst,Sagar Manufacturing LLP,09WNJCR2723P1ZG,WNJCR2723P,9976487908,accounts@sagar656.in,sagar656.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.20,hotend,2026-01-21,GST-09WNJCR2723P1ZG
+R00126,order,Sri Balaji UAV Systems Privae Limited,27RSZCB0264F1ZY,,7027508300,accounts@sribalaji474.in,sribalaji474.in,411001,Pune,Maharashtra,103.20.30.13,stepper motor,2026-04-30,SRC-R00126
+R00127,order,SRI BALAJI UAV SYSTEMS PRIVATE LIMITED,27RSZCB0264F1ZY,,7027508300,accounts@sribalaji474.in,sribalaji474.in,410001,Pune,Maharashtra,103.20.30.13,print bed,2026-11-13,SRC-R00127
+R00128,session,Sri Balaji UAV Systems Private Limited,27RSZCB0264F1ZY,,7027508300,user4@sribalaji474.in,sribalaji474.in,411626,Pune,Maharashtra,103.20.30.13,print bed,2026-11-03,SRC-R00128
+R00129,gst,Sri Balaji UAV Systems Private Limited,,,7027508300,accounts@sribalaji474.in,sribalaji474.in,311001,Pune,Maharashtra,103.20.30.13,print bed,2026-08-21,GST-27RSZCB0264F1ZY
+R00130,gst,Sri Balaji UAV Systems Private Limited,33RSZCB0264F2Z4,RSZCB0264F,7027508300,accounts@sribalaji474.in,sribalaji474.in,641021,Coimbatore,Tamil Nadu,103.20.30.13,hotend,2026-04-07,GST-33RSZCB0264F2Z4
+R00131,udyam,M/s Sri Balaji UAV Systems Private Limited,,RSZCB0264F,7027508300,accounts@sribalaji474.in,sribalaji474.in,411026,Pune,Maharashtra,103.20.30.13,print bed,2026-03-25,SRC-R00131
+R00132,order,Prithvi Aerspace LLP,07YWKCT4601P1Z0,,8767512938,accounts@prithvi305.in,prithvi305.in,110001,New Delhi,Delhi,10.20.1.22,proximity sensor,2026-11-23,SRC-R00132
+R00133,enquiry,Prithvi Aerospace LLP,07YWKCT4601P1Z0,,8767512938,ishita.nair690@gmail.com,gmail.com,710001,New Delhi,Delhi,10.20.1.22,proximity sensor,2025-12-31,SRC-R00133
+R00134,session,Prithvi Aerospace LLP,07YWKCT4601P1Z0,,8767512938,user6@prithvi305.in,prithvi305.in,410001,New Delhi,Delhi,10.20.1.22,proximity sensor,2026-04-16,SRC-R00134
+R00135,gst,Prithvi Aerospace LLP,07YWKCT4601P1Z0,YWKCT4601P,8767512938,accounts@prithvi305.in,prithvi305.in,110001,New Delhi,Delhi,10.20.1.22,proximity sensor,2026-03-06,GST-07YWKCT4601P1Z0
+R00136,gst,Prithvi Aerospace LLP,24YWKCT4601P2Z3,,8767512938,accounts@prithvi305.in,prithvi305.in,380001,Ahmedabad,Gujarat,10.20.1.22,proximity sensor,2026-04-06,GST-24YWKCT4601P2Z3
+R00137,order,Ira UAV Sstems Pvt Ltd,33SCPCB8471Y1ZR,,6322768363,accounts@ira204.in,ira204.in,425001,Madurai,Tamil Nadu,10.20.1.23,PLC,2026-02-26,SRC-R00137
+R00138,order,Ira UAV Systems Pvt Ltd,33SCPCB8471Y1ZR,,6322768363,accounts@ira204.in,ira204.in,625001,Madurai,Tamil Nadu,10.20.1.23,PLC,2026-03-31,SRC-R00138
+R00139,enquiry,Ira UAV Systems Pvt Ltd,,,6322768363,rahul.reddy530@gmail.com,gmail.com,629001,Madurai,Tamil Nadu,10.20.1.23,proximity sensor,2025-12-14,SRC-R00139
+R00140,session,Ira UAV Systems Pvt Ltd,33SCPCB8471Y1ZR,,6322768363,user5@ira204.in,ira204.in,625001,Madurai,Tamil Nadu,10.20.1.23,PLC,2026-09-29,SRC-R00140
+R00141,session,Ira UAV Sytems Pvt Ltd,33SCPCB8471Y1ZR,,6322768363,user6@ira204.in,ira204.in,625001,Madurai,Tamil Nadu,10.20.1.23,PLC,2025-12-11,SRC-R00141
+R00142,gst,Ira UAV Systems Pvt Ltd,33SCPCB8471Y1ZR,,6322768363,accounts@ira204.in,ira204.in,625001,Madurai,Tamil Nadu,10.20.1.23,PLC,2026-04-17,GST-33SCPCB8471Y1ZR
+R00143,udyam,Ira UAV Systems Pvt Ltd,,,6322768363,,,625001,Madurai,Tamil Nadu,10.20.1.23,PLC,2026-04-21,SRC-R00143
+R00144,tender,Ira UAV Systems Pvt Ltd,33SCPCB8471Y1ZR,,6322768363,accounts@ira204.in,ira204.in,625001,Madurai,Tamil Nadu,10.20.1.23,PLC,2026-08-04,TENDER-C023
+R00145,job_post,M/s Ira UAV Systems Pvt Ltd,33SCPCB8471Y1ZR,,6322768363,accounts@ira204.in,ira204.in,625401,Madurai,Tamil Nadu,10.20.1.23,proximity sensor,2026-01-12,SRC-R00145
+R00146,order,Zeal UAV Systems Pvt Ltd,24GCXCM8098H1ZB,,,accounts@zeal441.in,zeal441.in,680015,Ahmedabad,Gujarat,10.20.1.24,GPS module,2026-10-21,SRC-R00146
+R00147,order,Zeal UAV Sstems Pvt Ltd,24GCXCM8098H1ZB,,,accounts@zeal441.in,zeal441.in,380115,Ahmedabad,Gujarat,10.20.1.24,GPS module,2025-12-22,SRC-R00147
+R00148,enquiry,Zeal UAV Systems Pvt Ltd,24GCXCM8098H1ZB,,8579273667,aarav.patel379@gmail.com,gmail.com,370001,Ahmedabad,Gujarat,10.20.1.24,GPS module,2026-07-12,SRC-R00148
+R00149,session,ZEAL UAV SYSTEMS PVT LTD,24GCXCM8098H1ZB,,8579273667,user1@zeal441.in,zeal441.in,387015,Ahmedabad,Gujarat,10.20.1.24,GPS module,2026-08-20,SRC-R00149
+R00150,session,Zeal UAV Systems Pvt Ltd,24GCXCM8098H1ZB,,8579273667,user5@zeal441.in,zeal441.in,380015,Ahmedabad,Gujarat,10.20.1.24,GPS module,2026-02-03,SRC-R00150
+R00151,gst,Zeal UAV Systems Pvt Ltd,,,8579273667,accounts@zeal441.in,zeal441.in,380001,Ahmedabad,Gujarat,10.20.1.24,GPS module,2026-05-27,GST-24GCXCM8098H1ZB
+R00152,gst,Zeal UAV Systems Pvt Ltd,27GCXCM8098H2Z4,GCXCM8098H,8579273667,accounts@zeal441.in,zeal441.in,440001,Nagpur,Maharashtra,10.20.1.24,GPS module,2026-09-06,GST-27GCXCM8098H2Z4
+R00153,udyam,Zeal UAV Sstems Pvt Ltd,,,8579273667,accounts@zeal441.in,zeal441.in,380001,Ahmedabad,Gujarat,10.20.1.24,GPS module,2026-11-08,SRC-R00153
+R00154,job_post,Zeal UAV Systes Pvt Ltd,24GCXCM8098H1ZB,,8579273667,accounts@zeal441.in,zeal441.in,380015,Ahmedabad,Gujarat,10.20.1.24,GPS module,2025-12-27,SRC-R00154
+R00155,order,M/s Amrit Aerospace Pvt Ltd,,,6699029263,accounts@amrit77.in,amrit77.in,110001,New Delhi,Delhi,10.20.1.25,controller board,2026-02-05,SRC-R00155
+R00156,order,Amrit Aerospace Pvt Ltd,07LYSCU2107U1ZT,,6699029263,accounts@amrit77.in,amrit77.in,110001,New Delhi,Delhi,10.20.1.25,controller board,2026-03-23,SRC-R00156
+R00157,order,Amrit Aerospace Pvt Ltd,07LYSCU2107U1ZT,,6699029263,accounts@amrit77.in,amrit77.in,150001,New Delhi,Delhi,10.20.1.25,hotend,2026-08-09,SRC-R00157
+R00158,session,Amrit Aerospace Pvt Ltd,07LYSCU2107U1ZT,,6699029263,,,110041,New Delhi,Delhi,10.20.1.25,stepper motor,2026-06-06,SRC-R00158
+R00159,gst,Amrit Aerospace Pvt Ltd,07LYSCU2107U1ZT,LYSCU2107U,6699029263,accounts@amrit77.in,amrit77.in,190001,New Delhi,Delhi,10.20.1.25,controller board,2026-07-12,GST-07LYSCU2107U1ZT
+R00160,udyam,Amrit Aerospace Pvt Ltd,07LYSCU2107U1ZT,LYSCU2107U,6699029263,accounts@amrit77.in,amrit77.in,110021,New Delhi,Delhi,10.20.1.25,hotend,2026-12-04,SRC-R00160
+R00161,order,Eagle Engineering Private Limited,,,8492755144,,,180001,Ahmedabad,Gujarat,10.20.1.26,proximity sensor,2026-07-14,SRC-R00161
+R00162,order,Eagle Engineering Private Limited,24BOQCN8849S1ZB,,8492755144,accounts@eagle729.in,eagle729.in,380065,Ahmedabad,Gujarat,10.20.1.26,proximity sensor,2026-06-04,SRC-R00162
+R00163,order,Eagle Engineering Privat Limited,24BOQCN8849S1ZB,,8492755144,accounts@eagle729.in,eagle729.in,380011,Ahmedabad,Gujarat,10.20.1.26,proximity sensor,2026-02-19,SRC-R00163
+R00164,enquiry,Eagle Engineering Private Limited,24BOQCN8849S1ZB,,8492755144,rahul.singh775@gmail.com,gmail.com,380081,Ahmedabad,Gujarat,10.20.1.26,proximity sensor,2026-11-11,SRC-R00164
+R00165,session,Eagle Engineering Private Limited,,,8492755144,user5@eagle729.in,eagle729.in,380001,Ahmedabad,Gujarat,10.20.1.26,conveyor belt,2026-11-25,SRC-R00165
+R00166,session,Eagle Engineering Private Limited,24BOQCN8849S1ZB,,8492755144,user9@eagle729.in,eagle729.in,380015,Ahmedabad,Gujarat,10.20.1.26,HMI,2026-02-19,SRC-R00166
+R00167,gst,Eagle Engineering Private Limited,24BOQCN8849S1ZB,BOQCN8849S,8492755144,accounts@eagle729.in,eagle729.in,380085,Ahmedabad,Gujarat,10.20.1.26,conveyor belt,2026-08-18,GST-24BOQCN8849S1ZB
+R00168,gst,Eagle Engineering Private Limited,29BOQCN8849S2Z0,BOQCN8849S,8492755144,accounts@eagle729.in,eagle729.in,590001,Belagavi,Karnataka,10.20.1.26,HMI,2026-05-14,GST-29BOQCN8849S2Z0
+R00169,tender,Eagle Engineering Private Limied,24BOQCN8849S1ZB,,,accounts@eagle729.in,eagle729.in,380001,Ahmedabad,Gujarat,10.20.1.26,proximity sensor,2026-01-22,TENDER-C026
+R00170,tender,Eagle Engineering Private Limited,24BOQCN8849S1ZB,,8492755144,accounts@eagle729.in,eagle729.in,380001,Ahmedabad,Gujarat,10.20.1.26,conveyor belt,2026-07-22,TENDER-C026
+R00171,order,Tejas UAV Systems Limited,29NIFCK3200Y1Z0,,7988209457,accounts@tejas325.in,tejas325.in,860100,Bengaluru Urban,Karnataka,10.20.1.27,stepper motor,2026-08-18,SRC-R00171
+R00172,order,Tejas UAV Systems Limited,29NIFCK3200Y1Z0,,7988209457,accounts@tejas325.in,tejas325.in,560058,Bengaluru Urban,Karnataka,10.20.1.27,stepper motor,2026-04-13,SRC-R00172
+R00173,enquiry,Tejas UAV Systems Limited,29NIFCK3200Y1Z0,,7988209457,,,560058,Bengaluru Urban,Karnataka,10.20.1.27,stepper motor,2026-03-28,SRC-R00173
+R00174,session,Tejas UAV Systems Limited,,,,user4@tejas325.in,tejas325.in,560058,Bengaluru Urban,Karnataka,10.20.1.27,stepper motor,2026-03-04,SRC-R00174
+R00175,session,Tejas UAV Systems Limited,29NIFCK3200Y1Z0,,7988209457,user4@tejas325.in,tejas325.in,560100,Bengaluru Urban,Karnataka,10.20.1.27,stepper motor,2026-06-27,SRC-R00175
+R00176,gst,Tejas UAV Systems Limited,29NIFCK3200Y1Z0,,7988209457,accounts@tejas325.in,tejas325.in,560600,Bengaluru Urban,Karnataka,10.20.1.27,stepper motor,2026-10-21,GST-29NIFCK3200Y1Z0
+R00177,udyam,Tejas UAV Systems Limited,29NIFCK3200Y1Z0,,,accounts@tejas325.in,tejas325.in,567058,Bengaluru Urban,Karnataka,10.20.1.27,stepper motor,2026-10-28,SRC-R00177
+R00178,order,Bhavya Engineering Pvt Ltd,27STICR4086V1ZN,,8790557748,accounts@bhavya11.in,bhavya11.in,440301,Nagpur,Maharashtra,10.20.1.28,HMI,2025-12-16,SRC-R00178
+R00179,session,havya Engineering Pvt Ltd,27STICR4086V1ZN,,8790557748,user1@bhavya11.in,bhavya11.in,440001,Nagpur,Maharashtra,10.20.1.28,proximity sensor,2026-07-28,SRC-R00179
+R00180,gst,Bhavya Engineering Pvt Ltd,,,8790557748,accounts@bhavya11.in,bhavya11.in,440001,Nagpur,Maharashtra,10.20.1.28,HMI,2026-08-04,GST-27STICR4086V1ZN
+R00181,order,Orion Aerospace Private Limited,27CDICN3282Y1Z2,,6884259391,accounts@orion359.in,orion359.in,422001,Nashik,Maharashtra,103.20.30.10,conveyor belt,2026-11-08,SRC-R00181
+R00182,order,Orion Aerospace Private Limited,27CDICN3282Y1Z2,,6884259391,accounts@orion359.in,orion359.in,422001,Nashik,Maharashtra,103.20.30.10,conveyor belt,2026-09-12,SRC-R00182
+R00183,order,Orion Aerospace Private Limited,27CDICN3282Y1Z2,,6884259391,accounts@orion359.in,orion359.in,422001,Nashik,Maharashtra,103.20.30.10,conveyor belt,2026-09-18,SRC-R00183
+R00184,enquiry,Orion Aerospace Private Limited,27CDICN3282Y1Z2,,6884259391,priya.nair91@gmail.com,gmail.com,422001,Nashik,Maharashtra,103.20.30.10,conveyor belt,2026-11-22,SRC-R00184
+R00185,session,M/s Orion Aerospace Private Limited,,,6884259391,user7@orion359.in,orion359.in,462001,Nashik,Maharashtra,103.20.30.10,conveyor belt,2026-02-17,SRC-R00185
+R00186,session,Orion Aerospace Private Limited,,,6884259391,,,422001,Nashik,Maharashtra,103.20.30.10,conveyor belt,2026-05-31,SRC-R00186
+R00187,gst,Orion Aerospace Private Limited,,CDICN3282Y,6884259391,accounts@orion359.in,orion359.in,422001,Nashik,Maharashtra,103.20.30.10,conveyor belt,2026-03-10,GST-27CDICN3282Y1Z2
+R00188,order,Zenith obotics Limited,32QFQCS1274S1ZW,,8062260766,accounts@zenith657.in,zenith657.in,682001,Ernakulam,Kerala,10.20.1.30,wheel encoder,2026-07-11,SRC-R00188
+R00189,order,Zenith Robotics Limited,32QFQCS1274S1ZW,,8062260766,accounts@zenith657.in,zenith657.in,682001,Ernakulam,Kerala,10.20.1.30,battery pack,2026-05-23,SRC-R00189
+R00190,order,Zenith Robotics Limited,32QFQCS1274S1ZW,,8062260766,accounts@zenith657.in,zenith657.in,682001,Ernakulam,Kerala,10.20.1.30,wheel encoder,2026-11-07,SRC-R00190
+R00191,session,Zenith Robotics Limited,,,8062260766,user8@zenith657.in,zenith657.in,582030,Ernakulam,Kerala,10.20.1.30,battery pack,2026-01-26,SRC-R00191
+R00192,session,Zeith Robotics Limited,32QFQCS1274S1ZW,,8062260766,user3@zenith657.in,zenith657.in,682530,Ernakulam,Kerala,10.20.1.30,LiDAR,2026-06-15,SRC-R00192
+R00193,gst,Zenith Robotics Limited,32QFQCS1274S1ZW,QFQCS1274S,8062260766,,,682001,Ernakulam,Kerala,10.20.1.30,wheel encoder,2026-05-16,GST-32QFQCS1274S1ZW
+R00194,udyam,Zenith Robotics Limited,32QFQCS1274S1ZW,QFQCS1274S,8062260766,accounts@zenith657.in,zenith657.in,642030,Ernakulam,Kerala,10.20.1.30,wheel encoder,2026-01-25,SRC-R00194
+R00195,tender,ZENITH ROBOTICS LIMITED,32QFQCS1274S1ZW,,8062260766,accounts@zenith657.in,zenith657.in,682001,Ernakulam,Kerala,10.20.1.30,wheel encoder,2026-07-06,TENDER-C030
+R00196,job_post,Zenith Robotcs Limited,32QFQCS1274S1ZW,,8062260766,accounts@zenith657.in,zenith657.in,682030,Ernakulam,Kerala,10.20.1.30,wheel encoder,2026-08-15,SRC-R00196
+R00197,order,M/s Sahyadri Automation Limited,09RHLCS9090Z1ZT,,7023431760,accounts@sahyadri388.in,sahyadri388.in,226001,Lucknow,Uttar Pradesh,10.20.1.31,controller,2026-10-08,SRC-R00197
+R00198,order,Sahyadri Automation Limited,09RHLCS9090Z1ZT,,7023431760,accounts@sahyadri388.in,sahyadri388.in,226051,Lucknow,Uttar Pradesh,10.20.1.31,wheel encoder,2026-08-08,SRC-R00198
+R00199,enquiry,Sahyadri Automation Limited,,,7023431760,,,226001,Lucknow,Uttar Pradesh,10.20.1.31,wheel encoder,2026-01-01,SRC-R00199
+R00200,session,Sahyadri Automation Liited,09RHLCS9090Z1ZT,,7023431760,user6@sahyadri388.in,sahyadri388.in,226001,Lucknow,Uttar Pradesh,10.20.1.31,wheel encoder,2026-03-23,SRC-R00200
+R00201,session,Sahyadri Automation Limited,09RHLCS9090Z1ZT,,7023431760,user2@sahyadri388.in,sahyadri388.in,226901,Lucknow,Uttar Pradesh,10.20.1.31,wheel encoder,2026-08-16,SRC-R00201
+R00202,gst,Sahyadri Automation Limited,09RHLCS9090Z1ZT,RHLCS9090Z,7023431760,accounts@sahyadri388.in,sahyadri388.in,226501,Lucknow,Uttar Pradesh,10.20.1.31,wheel encoder,2026-04-22,GST-09RHLCS9090Z1ZT
+R00203,job_post,Sahyadri Automation Limited,09RHLCS9090Z1ZT,,7023431760,accounts@sahyadri388.in,sahyadri388.in,226001,Lucknow,Uttar Pradesh,10.20.1.31,controller,2026-05-13,SRC-R00203
+R00204,order,Cobalt Aerospace Pvt Ltd,,,8277407405,accounts@cobalt549.in,cobalt549.in,641001,Coimbatore,Tamil Nadu,103.20.30.12,wheel encoder,2026-07-02,SRC-R00204
+R00205,order,Cobalt Aerospace Pvt Ltd,,,8277407405,accounts@cobalt549.in,cobalt549.in,641001,Coimbatore,Tamil Nadu,103.20.30.12,motor driver,2026-01-03,SRC-R00205
+R00206,order,Cobalt Aerospace Pvt Ltd,33QZTCP6127C1ZK,,8277407405,accounts@cobalt549.in,cobalt549.in,642001,Coimbatore,Tamil Nadu,103.20.30.12,wheel encoder,2026-04-29,SRC-R00206
+R00207,session,Cobalt Aerospace Pvt Ltd,33QZTCP6127C1ZK,,8277407405,user4@cobalt549.in,cobalt549.in,643021,Coimbatore,Tamil Nadu,103.20.30.12,wheel encoder,2026-11-10,SRC-R00207
+R00208,gst,Cobalt Aerospace Pvt Ltd,,QZTCP6127C,8277407405,accounts@cobalt549.in,cobalt549.in,341001,Coimbatore,Tamil Nadu,103.20.30.12,motor driver,2026-01-11,GST-33QZTCP6127C1ZK
+R00209,job_post,Cobalt Aerospace Pvt Ltd,33QZTCP6127C1ZK,,8277407405,accounts@cobalt549.in,cobalt549.in,648021,Coimbatore,Tamil Nadu,103.20.30.12,wheel encoder,2026-09-02,SRC-R00209
+R00210,order,Idus Aerospace Private Limited,29NLKCQ9994M1Z2,,8608807381,accounts@indus563.in,indus563.in,570016,Mysuru,Karnataka,10.20.1.33,frame,2026-05-25,SRC-R00210
+R00211,order,Indus Aerospace P Ltd,29NLKCQ9994M1Z2,,8608807381,accounts@indus563.in,indus563.in,570046,Mysuru,Karnataka,10.20.1.33,frame,2026-06-20,SRC-R00211
+R00212,order,Indus Aerospace Private Limited,29NLKCQ9994M1Z2,,8608807381,accounts@indus563.in,indus563.in,570016,Mysuru,Karnataka,10.20.1.33,frame,2026-09-20,SRC-R00212
+R00213,enquiry,Indus Aerospace Private Limited,29NLKCQ9994M1Z2,,8608807381,aarav.singh445@gmail.com,gmail.com,570016,Mysuru,Karnataka,10.20.1.33,frame,2026-03-03,SRC-R00213
+R00214,session,Indus Aerospace Private Limited,29NLKCQ9994M1Z2,,8608807381,,,470001,Mysuru,Karnataka,10.20.1.33,frame,2026-07-12,SRC-R00214
+R00215,session,Indus Aerospace Private Limited,29NLKCQ9994M1Z2,,8608807381,user5@indus563.in,indus563.in,570016,Mysuru,Karnataka,10.20.1.33,frame,2026-06-24,SRC-R00215
+R00216,gst,Indus Aerospace Private Limited,29NLKCQ9994M1Z2,,8608807381,accounts@indus563.in,indus563.in,570001,Mysuru,Karnataka,10.20.1.33,frame,2026-10-07,GST-29NLKCQ9994M1Z2
+R00217,udyam,Indus Aerospace Private Limited,29NLKCQ9994M1Z2,,8608807381,accounts@indus563.in,indus563.in,575001,Mysuru,Karnataka,10.20.1.33,frame,2026-08-10,SRC-R00217
+R00218,order,MITRA AEROSPACE PVT LTD,09FLPCD5350U1ZU,,,accounts@mitra372.in,mitra372.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.34,controller board,2026-05-08,SRC-R00218
+R00219,order,Mitra Aerospace Pvt Ltd,09FLPCD5350U1ZU,,8084150290,accounts@mitra372.in,mitra372.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.34,controller board,2026-02-26,SRC-R00219
+R00220,order,Mitra Aerospace Pvt Ltd,09FLPCD5350U1ZU,,8084150290,accounts@mitra372.in,mitra372.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.34,print bed,2026-02-03,SRC-R00220
+R00221,enquiry,Mitra Aerospace Pvt Ltd,,,8084150290,meera.singh854@gmail.com,gmail.com,201001,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.34,controller board,2026-04-19,SRC-R00221
+R00222,session,Mitra Aerospace Pvt Ltd,,,8084150290,user4@mitra372.in,mitra372.in,201331,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.34,controller board,2026-07-30,SRC-R00222
+R00223,gst,Mitra Aerospace Pvt Ltd,09FLPCD5350U1ZU,FLPCD5350U,8084150290,accounts@mitra372.in,mitra372.in,701301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.34,controller board,2026-01-15,GST-09FLPCD5350U1ZU
+R00224,order,Sindhu Automation Limited,29GLLCU8461O1ZG,,7368543960,accounts@sindhu245.in,sindhu245.in,860058,Bengaluru Urban,Karnataka,10.20.1.35,motor driver,2025-12-16,SRC-R00224
+R00225,order,Sindhu Automation Limited,29GLLCU8461O1ZG,,7368543960,accounts@sindhu245.in,sindhu245.in,560100,Bengaluru Urban,Karnataka,10.20.1.35,motor driver,2026-04-19,SRC-R00225
+R00226,session,Sindhu Automation Limited,29GLLCU8461O1ZG,,7368543960,user7@sindhu245.in,sindhu245.in,560100,Bengaluru Urban,Karnataka,10.20.1.35,motor driver,2026-02-11,SRC-R00226
+R00227,gst,Sindhu Automation Limited,29GLLCU8461O1ZG,,7368543960,accounts@sindhu245.in,sindhu245.in,560100,Bengaluru Urban,Karnataka,10.20.1.35,motor driver,2026-06-13,GST-29GLLCU8461O1ZG
+R00228,order,UDAAN AUTOMATION PRIVATE LIMITED,29UCACN3186P1Z5,,8108139916,accounts@udaan992.in,udaan992.in,590001,Belagavi,Karnataka,10.20.1.36,GPS module,2026-08-20,SRC-R00228
+R00229,order,Udaan Automation Private Limited,29UCACN3186P1Z5,,8108139916,accounts@udaan992.in,udaan992.in,596001,Belagavi,Karnataka,10.20.1.36,ESC,2026-02-05,SRC-R00229
+R00230,order,Udaan Automation Private Limited,29UCACN3186P1Z5,,8108139916,accounts@udaan992.in,udaan992.in,590011,Belagavi,Karnataka,10.20.1.36,GPS module,2025-12-24,SRC-R00230
+R00231,enquiry,Udaan Automation Private Limited,29UCACN3186P1Z5,,8108139916,rohan.joshi903@gmail.com,gmail.com,590001,Belagavi,Karnataka,10.20.1.36,ESC,2026-07-29,SRC-R00231
+R00232,session,Udaan Automation Private Limited,29UCACN3186P1Z5,,8108139916,user4@udaan992.in,udaan992.in,590801,Belagavi,Karnataka,10.20.1.36,ESC,2026-03-10,SRC-R00232
+R00233,session,Udaan Automation Private Liited,29UCACN3186P1Z5,,8108139916,user5@udaan992.in,udaan992.in,590001,Belagavi,Karnataka,10.20.1.36,GPS module,2026-03-24,SRC-R00233
+R00234,gst,Udaan Automation Private Limited,29UCACN3186P1Z5,,8108139916,accounts@udaan992.in,udaan992.in,590001,Belagavi,Karnataka,10.20.1.36,LiPo battery,2026-02-03,GST-29UCACN3186P1Z5
+R00235,udyam,Udaan Automation Private Limited,29UCACN3186P1Z5,,8108139916,accounts@udaan992.in,udaan992.in,590001,Belagavi,Karnataka,10.20.1.36,GPS module,2026-10-24,SRC-R00235
+R00236,order,Vega Enginering Limited,29YJGCN0626I1Z7,,7529498863,accounts@vega736.in,vega736.in,580020,Dharwad,Karnataka,10.20.1.37,ESC,2026-08-07,SRC-R00236
+R00237,order,Vega Engineering Limited,29YJGCN0626I1Z7,,7529498863,accounts@vega736.in,vega736.in,580020,Dharwad,Karnataka,10.20.1.37,ESC,2026-03-03,SRC-R00237
+R00238,order,Vega Engineering Limited,29YJGCN0626I1Z7,,7529498863,accounts@vega736.in,vega736.in,580020,Dharwad,Karnataka,10.20.1.37,ESC,2026-06-28,SRC-R00238
+R00239,enquiry,Vega Engineering Limited,29YJGCN0626I1Z7,,7529498863,sanjay.nair739@gmail.com,gmail.com,580020,Dharwad,Karnataka,10.20.1.37,motors,2026-11-03,SRC-R00239
+R00240,session,Vega Engineering Limited,29YJGCN0626I1Z7,,7529498863,user6@vega736.in,vega736.in,580020,Dharwad,Karnataka,10.20.1.37,ESC,2026-01-26,SRC-R00240
+R00241,session,M/s Vega Engineering Limited,29YJGCN0626I1Z7,,7529498863,user9@vega736.in,vega736.in,580020,Dharwad,Karnataka,10.20.1.37,ESC,2026-05-09,SRC-R00241
+R00242,gst,Vega Engineering Limited,29YJGCN0626I1Z7,,7529498863,accounts@vega736.in,vega736.in,580920,Dharwad,Karnataka,10.20.1.37,ESC,2026-08-11,GST-29YJGCN0626I1Z7
+R00243,udyam,Vega Engineering Limited,,,7529498863,accounts@vega736.in,vega736.in,580026,Dharwad,Karnataka,10.20.1.37,motors,2026-05-24,SRC-R00243
+R00244,tender,Vega Engineering Limited,29YJGCN0626I1Z7,,7529498863,,,585020,Dharwad,Karnataka,10.20.1.37,motors,2026-10-10,TENDER-C037
+R00245,tender,M/s Vega Engineering Limited,29YJGCN0626I1Z7,,7529498863,accounts@vega736.in,vega736.in,586020,Dharwad,Karnataka,10.20.1.37,ESC,2026-05-27,TENDER-C037
+R00246,order,Aadhya Manufacturing Pvt Ltd,,,6126403654,accounts@aadhya562.in,aadhya562.in,590001,Belagavi,Karnataka,10.20.1.38,wheel encoder,2026-01-18,SRC-R00246
+R00247,session,Aahya Manufacturing Pvt Ltd,29IHDCB0668W1Z5,,6126403654,user9@aadhya562.in,aadhya562.in,590001,Belagavi,Karnataka,10.20.1.38,wheel encoder,2026-03-11,SRC-R00247
+R00248,session,AADHYA MANUFACTURING PVT LTD,29IHDCB0668W1Z5,,6126403654,user9@aadhya562.in,aadhya562.in,590001,Belagavi,Karnataka,10.20.1.38,motor driver,2025-12-26,SRC-R00248
+R00249,gst,Aadhya Manufacturing Pvt Ltd,29IHDCB0668W1Z5,IHDCB0668W,,accounts@aadhya562.in,aadhya562.in,590001,Belagavi,Karnataka,10.20.1.38,motor driver,2026-05-30,GST-29IHDCB0668W1Z5
+R00250,gst,Aadhya Manufacturing Pvt Ltd,27IHDCB0668W2Z8,IHDCB0668W,6126403654,accounts@aadhya562.in,aadhya562.in,440001,Nagpur,Maharashtra,10.20.1.38,wheel encoder,2026-05-23,GST-27IHDCB0668W2Z8
+R00251,tender,Aadhya Manufacturing Pvt Ltd,29IHDCB0668W1Z5,,6126403654,accounts@aadhya562.in,aadhya562.in,590001,Belagavi,Karnataka,10.20.1.38,motor driver,2026-02-11,TENDER-C038
+R00252,order,M/s Jyoti Manufacturing Limited,33UBVCY8293M1ZI,,8769675658,accounts@jyoti334.in,jyoti334.in,600032,Chennai,Tamil Nadu,10.20.1.39,HMI,2026-03-21,SRC-R00252
+R00253,order,Jyoti Manufacturing Limited,33UBVCY8293M1ZI,,8769675658,accounts@jyoti334.in,jyoti334.in,600032,Chennai,Tamil Nadu,10.20.1.39,PLC,2026-07-29,SRC-R00253
+R00254,order,Jyoti Manufacturing Limited,33UBVCY8293M1ZI,,8769675658,accounts@jyoti334.in,jyoti334.in,600000,Chennai,Tamil Nadu,10.20.1.39,conveyor belt,2026-05-26,SRC-R00254
+R00255,enquiry,Jyoti Manufacturing Limied,,,,aarav.kulkarni182@gmail.com,gmail.com,600032,Chennai,Tamil Nadu,10.20.1.39,HMI,2026-04-11,SRC-R00255
+R00256,session,Jyoti anufacturing Limited,33UBVCY8293M1ZI,,,user5@jyoti334.in,jyoti334.in,600035,Chennai,Tamil Nadu,10.20.1.39,HMI,2026-05-20,SRC-R00256
+R00257,session,Jyoti Manufacturing Limited,33UBVCY8293M1ZI,,8769675658,user6@jyoti334.in,jyoti334.in,609058,Chennai,Tamil Nadu,10.20.1.39,PLC,2026-09-29,SRC-R00257
+R00258,gst,Jyoti Manufacturing Limited,33UBVCY8293M1ZI,,8769675658,accounts@jyoti334.in,jyoti334.in,602032,Chennai,Tamil Nadu,10.20.1.39,PLC,2026-10-22,GST-33UBVCY8293M1ZI
+R00259,gst,Jyoti Manufacturing Limited,27UBVCY8293M2ZA,UBVCY8293M,8769675658,accounts@jyoti334.in,jyoti334.in,411001,Pune,Maharashtra,10.20.1.39,HMI,2026-08-16,GST-27UBVCY8293M2ZA
+R00260,udyam,Jyoti Manufacturing Limited,33UBVCY8293M1ZI,,8769675658,accounts@jyoti334.in,jyoti334.in,600032,Chennai,Tamil Nadu,10.20.1.39,conveyor belt,2026-10-06,SRC-R00260
+R00261,tender,JYOTI MANUFACTURING LIMITED,33UBVCY8293M1ZI,,,accounts@jyoti334.in,jyoti334.in,601032,Chennai,Tamil Nadu,10.20.1.39,conveyor belt,2026-07-25,TENDER-C039
+R00262,order,Satpura UAV Systems Pvt Ltd,29RGTCL9208O1ZM,,7271371022,accounts@satpura89.in,satpura89.in,590001,Belagavi,Karnataka,103.20.30.11,flight controller,2026-06-06,SRC-R00262
+R00263,session,Satpura UAV Systems Pvt Ltd,29RGTCL9208O1ZM,,7271371022,,,590001,Belagavi,Karnataka,103.20.30.11,flight controller,2026-03-20,SRC-R00263
+R00264,gst,Satpura UAV Systems Pvt Ltd,29RGTCL9208O1ZM,,7271371022,accounts@satpura89.in,satpura89.in,590001,Belagavi,Karnataka,103.20.30.11,flight controller,2026-08-14,GST-29RGTCL9208O1ZM
+R00265,order,Nova Electronics LLP,29CTTCS3131U1Z5,,8284538836,accounts@nova850.in,nova850.in,570001,Mysuru,Karnataka,103.20.30.13,frame,2026-06-17,SRC-R00265
+R00266,order,Nova Electronics LLP,29CTTCS3131U1Z5,,8284538836,accounts@nova850.in,nova850.in,550001,Mysuru,Karnataka,103.20.30.13,frame,2026-08-07,SRC-R00266
+R00267,session,Nova Eectronics LLP,29CTTCS3131U1Z5,,8284538836,,,570001,Mysuru,Karnataka,103.20.30.13,frame,2026-01-17,SRC-R00267
+R00268,gst,Nova Electronics LLP,29CTTCS3131U1Z5,CTTCS3131U,8284538836,accounts@nova850.in,nova850.in,570001,Mysuru,Karnataka,103.20.30.13,frame,2026-07-26,GST-29CTTCS3131U1Z5
+R00269,gst,Nova Electronics LLP,,CTTCS3131U,8284538836,accounts@nova850.in,nova850.in,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.13,frame,2025-12-24,GST-09CTTCS3131U2Z6
+R00270,order,M/s Tarang Robotics Limited,,,7054668145,accounts@tarang417.in,tarang417.in,113001,New Delhi,Delhi,10.20.1.42,hotend,2026-07-25,SRC-R00270
+R00271,order,Tarang Robotics imited,07FYLCE1164F1ZA,,7054668145,,,110011,New Delhi,Delhi,10.20.1.42,extruder,2026-05-15,SRC-R00271
+R00272,order,Tarang Robotics Limited,07FYLCE1164F1ZA,,7054668145,accounts@tarang417.in,tarang417.in,110091,New Delhi,Delhi,10.20.1.42,extruder,2026-10-05,SRC-R00272
+R00273,enquiry,Tarag Robotics Limited,07FYLCE1164F1ZA,,7054668145,ishita.kumar51@gmail.com,gmail.com,110001,New Delhi,Delhi,10.20.1.42,extruder,2026-09-17,SRC-R00273
+R00274,session,Tarang Robotics Limited,07FYLCE1164F1ZA,,,user4@tarang417.in,tarang417.in,110001,New Delhi,Delhi,10.20.1.42,hotend,2026-06-23,SRC-R00274
+R00275,gst,Tarang Robotics Limited,07FYLCE1164F1ZA,FYLCE1164F,7054668145,,,110009,New Delhi,Delhi,10.20.1.42,hotend,2026-09-22,GST-07FYLCE1164F1ZA
+R00276,gst,Tarang Robotics Limited,27FYLCE1164F2Z7,,7054668145,accounts@tarang417.in,tarang417.in,711001,Pune,Maharashtra,10.20.1.42,extruder,2026-03-17,GST-27FYLCE1164F2Z7
+R00277,job_post,arang Robotics Limited,07FYLCE1164F1ZA,,7054668145,accounts@tarang417.in,tarang417.in,160001,New Delhi,Delhi,10.20.1.42,hotend,2026-08-17,SRC-R00277
+R00278,order,Kaveri Aerospace LLP,29DLZCC9865D1Z0,,9666905508,accounts@kaveri117.in,kaveri117.in,190001,Belagavi,Karnataka,10.20.1.43,HMI,2026-04-20,SRC-R00278
+R00279,order,Kaveri Aerospace LLP,29DLZCC9865D1Z0,,9666905508,accounts@kaveri117.in,kaveri117.in,599001,Belagavi,Karnataka,10.20.1.43,HMI,2026-11-02,SRC-R00279
+R00280,order,Kaveri Aerospace LLP,29DLZCC9865D1Z0,,,accounts@kaveri117.in,kaveri117.in,595001,Belagavi,Karnataka,10.20.1.43,HMI,2026-10-09,SRC-R00280
+R00281,enquiry,Kaveri Aerospace LLP,29DLZCC9865D1Z0,,9666905508,,,590901,Belagavi,Karnataka,10.20.1.43,HMI,2026-07-14,SRC-R00281
+R00282,session,Kaveri Aerospace LLP,29DLZCC9865D1Z0,,9666905508,user7@kaveri117.in,kaveri117.in,590001,Belagavi,Karnataka,10.20.1.43,HMI,2026-02-05,SRC-R00282
+R00283,session,Kaveri Aerospace LLP,,,9666905508,user5@kaveri117.in,kaveri117.in,590001,Belagavi,Karnataka,10.20.1.43,HMI,2026-02-08,SRC-R00283
+R00284,gst,Kaveri Aerospace LLP,29DLZCC9865D1Z0,DLZCC9865D,9666905508,accounts@kaveri117.in,kaveri117.in,590001,Belagavi,Karnataka,10.20.1.43,HMI,2026-01-29,GST-29DLZCC9865D1Z0
+R00285,order,Quantum Automation Limited,,,7619611775,accounts@quantum156.in,quantum156.in,625001,Madurai,Tamil Nadu,10.20.1.44,frame,2026-02-09,SRC-R00285
+R00286,enquiry,Quantum Autmation Limited,33LJTCR3166K1Z1,,7619611775,priya.kulkarni506@gmail.com,gmail.com,425001,Madurai,Tamil Nadu,10.20.1.44,motors,2026-08-04,SRC-R00286
+R00287,session,M/s Quantum Automation Limited,33LJTCR3166K1Z1,,7619611775,user3@quantum156.in,quantum156.in,625001,Madurai,Tamil Nadu,10.20.1.44,GPS module,2026-03-28,SRC-R00287
+R00288,gst,Quantum Automation Limited,,LJTCR3166K,7619611775,accounts@quantum156.in,quantum156.in,625001,Madurai,Tamil Nadu,10.20.1.44,motors,2026-06-23,GST-33LJTCR3166K1Z1
+R00289,tender,Quantum Automation Limited,33LJTCR3166K1Z1,,7619611775,accounts@quantum156.in,quantum156.in,625001,Madurai,Tamil Nadu,10.20.1.44,ESC,2026-04-28,TENDER-C044
+R00290,job_post,Quantum Automation Limited,33LJTCR3166K1Z1,,7619611775,accounts@quantum156.in,quantum156.in,625001,Madurai,Tamil Nadu,10.20.1.44,GPS module,2026-05-23,SRC-R00290
+R00291,order,Saarthi Aerospace Private Limited,29SLSCO8570S1ZT,,8284293892,accounts@saarthi490.in,saarthi490.in,580320,Dharwad,Karnataka,103.20.30.10,servo motor,2026-08-18,SRC-R00291
+R00292,enquiry,Saarthi Aerospace Private Limited,,,8284293892,meera.kulkarni259@gmail.com,gmail.com,580030,Dharwad,Karnataka,103.20.30.10,servo motor,2026-03-04,SRC-R00292
+R00293,session,SAARTHI AEROSPACE PRIVATE LIMITED,29SLSCO8570S1ZT,,8284293892,user2@saarthi490.in,saarthi490.in,580020,Dharwad,Karnataka,103.20.30.10,PLC,2026-04-11,SRC-R00293
+R00294,session,Saarthi Aerospace Private Limited,29SLSCO8570S1ZT,,8284293892,user1@saarthi490.in,saarthi490.in,584020,Dharwad,Karnataka,103.20.30.10,servo motor,2026-01-13,SRC-R00294
+R00295,gst,Saarthi Aerospace Private Limited,29SLSCO8570S1ZT,SLSCO8570S,8284293892,accounts@saarthi490.in,saarthi490.in,580020,Dharwad,Karnataka,103.20.30.10,HMI,2026-04-15,GST-29SLSCO8570S1ZT
+R00296,udyam,Saarthi Aerospace P Ltd,29SLSCO8570S1ZT,SLSCO8570S,8284293892,accounts@saarthi490.in,saarthi490.in,580320,Dharwad,Karnataka,103.20.30.10,HMI,2026-12-02,SRC-R00296
+R00297,order,Vindhya Manufacturing Private Limited,29QVXCS4159T1Z7,,8952714476,accounts@vindhya77.in,vindhya77.in,590001,Belagavi,Karnataka,10.20.1.46,servo motor,2026-03-21,SRC-R00297
+R00298,session,Vindhya Manufacturing Private Limited,29QVXCS4159T1Z7,,8952714476,user9@vindhya77.in,vindhya77.in,590001,Belagavi,Karnataka,10.20.1.46,conveyor belt,2026-07-20,SRC-R00298
+R00299,session,Vindhya Manufacturing Pvt Ltd,29QVXCS4159T1Z7,,8952714476,user2@vindhya77.in,vindhya77.in,590001,Belagavi,Karnataka,10.20.1.46,servo motor,2026-02-14,SRC-R00299
+R00300,gst,Vindhya Manufacturing Private Limited,29QVXCS4159T1Z7,,8952714476,accounts@vindhya77.in,vindhya77.in,590001,Belagavi,Karnataka,10.20.1.46,servo motor,2026-01-19,GST-29QVXCS4159T1Z7
+R00301,udyam,M/s Vindhya Manufacturing Private Limited,29QVXCS4159T1Z7,QVXCS4159T,8952714476,accounts@vindhya77.in,vindhya77.in,590001,Belagavi,Karnataka,10.20.1.46,servo motor,2026-06-05,SRC-R00301
+R00302,order,Zeal Robotics Pvt Ltd,27MZBCS1039K1ZM,,9607601460,accounts@zeal783.in,zeal783.in,440081,Nagpur,Maharashtra,10.20.1.47,PLC,2026-07-22,SRC-R00302
+R00303,order,Zeal Robotics Pvt Ltd,,,9607601460,accounts@zeal783.in,zeal783.in,440001,Nagpur,Maharashtra,10.20.1.47,PLC,2026-08-05,SRC-R00303
+R00304,order,Zeal Robotics Pvt Ltd,27MZBCS1039K1ZM,,9607601460,accounts@zeal783.in,zeal783.in,440001,Nagpur,Maharashtra,10.20.1.47,PLC,2026-11-16,SRC-R00304
+R00305,enquiry,Zeal Robtics Pvt Ltd,27MZBCS1039K1ZM,,9607601460,ananya.menon273@gmail.com,gmail.com,440001,Nagpur,Maharashtra,10.20.1.47,conveyor belt,2026-11-03,SRC-R00305
+R00306,session,Zeal Robotic Pvt Ltd,,,9607601460,,,440001,Nagpur,Maharashtra,10.20.1.47,conveyor belt,2026-10-17,SRC-R00306
+R00307,session,Zeal Robotics Pvt Ltd,27MZBCS1039K1ZM,,9607601460,user4@zeal783.in,zeal783.in,440001,Nagpur,Maharashtra,10.20.1.47,conveyor belt,2026-05-09,SRC-R00307
+R00308,gst,Zeal Robotics Pvt Ltd,27MZBCS1039K1ZM,,9607601460,accounts@zeal783.in,zeal783.in,440201,Nagpur,Maharashtra,10.20.1.47,PLC,2026-06-28,GST-27MZBCS1039K1ZM
+R00309,job_post,Zeal Robotics Pvt Ltd,27MZBCS1039K1ZM,,9607601460,accounts@zeal783.in,zeal783.in,440001,Nagpur,Maharashtra,10.20.1.47,PLC,2025-12-27,SRC-R00309
+R00310,order,M/s Sudarshan Engineering LLP,27URPCF8111B1Z9,,7900659479,accounts@sudarshan535.in,sudarshan535.in,400093,Mumbai,Maharashtra,10.20.1.48,controller board,2025-12-23,SRC-R00310
+R00311,order,Sudarshan Engineering LLP,27URPCF8111B1Z9,,7900659479,accounts@sudarshan535.in,sudarshan535.in,400701,Mumbai,Maharashtra,10.20.1.48,extruder,2026-04-30,SRC-R00311
+R00312,enquiry,Sudarhan Engineering LLP,27URPCF8111B1Z9,,7900659479,priya.iyer156@gmail.com,gmail.com,400001,Mumbai,Maharashtra,10.20.1.48,print bed,2026-05-11,SRC-R00312
+R00313,session,Sudarshan Engineering LLP,27URPCF8111B1Z9,,7900659479,user1@sudarshan535.in,sudarshan535.in,400093,Mumbai,Maharashtra,10.20.1.48,controller board,2026-02-27,SRC-R00313
+R00314,gst,Sudarshan Engineering LLP,,URPCF8111B,7900659479,accounts@sudarshan535.in,sudarshan535.in,400093,Mumbai,Maharashtra,10.20.1.48,extruder,2026-01-22,GST-27URPCF8111B1Z9
+R00315,tender,Sudashan Engineering LLP,27URPCF8111B1Z9,,7900659479,accounts@sudarshan535.in,sudarshan535.in,400301,Mumbai,Maharashtra,10.20.1.48,controller board,2026-07-28,TENDER-C048
+R00316,tender,Sudarshan Engineering LLP,27URPCF8111B1Z9,,7900659479,accounts@sudarshan535.in,sudarshan535.in,400001,Mumbai,Maharashtra,10.20.1.48,extruder,2026-08-25,TENDER-C048
+R00317,order,Varu Engineering Limited,27REECE0530A1ZQ,,7916172909,accounts@varun861.in,varun861.in,470001,Nagpur,Maharashtra,10.20.1.49,LiPo battery,2026-06-12,SRC-R00317
+R00318,session,Varun Engineering Limited,27REECE0530A1ZQ,,,user1@varun861.in,varun861.in,440001,Nagpur,Maharashtra,10.20.1.49,motors,2026-06-12,SRC-R00318
+R00319,session,Varun Engineering Limited,27REECE0530A1ZQ,,7916172909,user4@varun861.in,varun861.in,440001,Nagpur,Maharashtra,10.20.1.49,LiPo battery,2026-07-03,SRC-R00319
+R00320,gst,Varun Engineering Limited,27REECE0530A1ZQ,REECE0530A,7916172909,accounts@varun861.in,varun861.in,440601,Nagpur,Maharashtra,10.20.1.49,LiPo battery,2026-07-13,GST-27REECE0530A1ZQ
+R00321,order,Sura Robotics Pvt Ltd,,,9995795585,,,770091,Kolkata,West Bengal,10.20.1.50,motor driver,2026-10-07,SRC-R00321
+R00322,enquiry,Surya Robotics Pvt Ltd,,,9995795585,arjun.patel96@gmail.com,gmail.com,700001,Kolkata,West Bengal,10.20.1.50,controller,2026-06-11,SRC-R00322
+R00323,session,SURYA ROBOTICS PVT LTD,19YWPCM9985O1Z2,,9995795585,user1@surya568.in,surya568.in,200001,Kolkata,West Bengal,10.20.1.50,wheel encoder,2026-03-11,SRC-R00323
+R00324,session,Surya Robotics Pvt Ltd,19YWPCM9985O1Z2,,9995795585,,,770091,Kolkata,West Bengal,10.20.1.50,controller,2026-10-09,SRC-R00324
+R00325,gst,Surya Robotics Pvt Ltd,19YWPCM9985O1Z2,YWPCM9985O,9995795585,accounts@surya568.in,surya568.in,700091,Kolkata,West Bengal,10.20.1.50,wheel encoder,2026-08-21,GST-19YWPCM9985O1Z2
+R00326,udyam,Surya Robotics Pvt Ltd,19YWPCM9985O1Z2,,9995795585,accounts@surya568.in,surya568.in,707091,Kolkata,West Bengal,10.20.1.50,motor driver,2026-07-30,SRC-R00326
+R00327,order,Zenith UAV Systems LLP,36MQQCR1673Y1ZR,,7802366642,accounts@zenith467.in,zenith467.in,500081,Hyderabad,Telangana,10.20.1.51,HMI,2026-10-20,SRC-R00327
+R00328,session,Zenith UAV Systems LLP,36MQQCR1673Y1ZR,,,user4@zenith467.in,zenith467.in,500081,Hyderabad,Telangana,10.20.1.51,HMI,2026-08-12,SRC-R00328
+R00329,session,Zenith UAV Systems LLP,36MQQCR1673Y1ZR,,7802366642,user6@zenith467.in,zenith467.in,500080,Hyderabad,Telangana,10.20.1.51,HMI,2026-05-10,SRC-R00329
+R00330,gst,Zenith UAV Systems LLP,36MQQCR1673Y1ZR,MQQCR1673Y,7802366642,accounts@zenith467.in,zenith467.in,500001,Hyderabad,Telangana,10.20.1.51,HMI,2026-08-10,GST-36MQQCR1673Y1ZR
+R00331,gst,Zenith UAV Systems LLP,29MQQCR1673Y2ZL,,7802366642,accounts@zenith467.in,zenith467.in,577001,Dakshina Kannada,Karnataka,10.20.1.51,HMI,2026-08-12,GST-29MQQCR1673Y2ZL
+R00332,order,Charak Robotics Pvt Ltd,36MAVCM8272W1ZJ,,8791706578,accounts@charak476.in,charak476.in,590001,Hyderabad,Telangana,10.20.1.52,proximity sensor,2026-06-21,SRC-R00332
+R00333,enquiry,Charak Robotics Pvt Ltd,36MAVCM8272W1ZJ,,8791706578,neha.sharma267@gmail.com,gmail.com,500001,Hyderabad,Telangana,10.20.1.52,proximity sensor,2026-02-07,SRC-R00333
+R00334,session,Charak Robotcs Pvt Ltd,36MAVCM8272W1ZJ,,8791706578,user5@charak476.in,charak476.in,500032,Hyderabad,Telangana,10.20.1.52,proximity sensor,2026-04-18,SRC-R00334
+R00335,gst,Charak Robotics Pvt Ltd,36MAVCM8272W1ZJ,,,accounts@charak476.in,charak476.in,500081,Hyderabad,Telangana,10.20.1.52,proximity sensor,2026-04-13,GST-36MAVCM8272W1ZJ
+R00336,job_post,M/s Charak Robotics Pvt Ltd,36MAVCM8272W1ZJ,,8791706578,accounts@charak476.in,charak476.in,400081,Hyderabad,Telangana,10.20.1.52,conveyor belt,2026-10-13,SRC-R00336
+R00337,order,Arjn UAV Systems Limited,09JPICU7424B1Z8,,9514617135,accounts@arjun584.in,arjun584.in,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.10,ESC,2026-07-26,SRC-R00337
+R00338,order,Arjun UAV Systems Limitd,09JPICU7424B1Z8,,,accounts@arjun584.in,arjun584.in,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.10,frame,2026-02-10,SRC-R00338
+R00339,enquiry,Arjun UAV Systems Limited,,,9514617135,ishita.gupta41@gmail.com,gmail.com,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.10,frame,2026-05-20,SRC-R00339
+R00340,session,M/s Arjun UAV Systems Limited,09JPICU7424B1Z8,,9514617135,user8@arjun584.in,arjun584.in,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.10,ESC,2026-07-09,SRC-R00340
+R00341,session,Arjun UAV Systems Limited,09JPICU7424B1Z8,,9514617135,user4@arjun584.in,arjun584.in,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.10,frame,2026-07-25,SRC-R00341
+R00342,gst,Arjun UAV Systems Limited,09JPICU7424B1Z8,JPICU7424B,9514617135,accounts@arjun584.in,arjun584.in,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.10,LiPo battery,2026-08-18,GST-09JPICU7424B1Z8
+R00343,gst,Arjun UAV Systems Limited,27JPICU7424B2Z9,JPICU7424B,,,,422001,Nashik,Maharashtra,103.20.30.10,ESC,2026-03-24,GST-27JPICU7424B2Z9
+R00344,job_post,ARJUN UAV SYSTEMS LIMITED,09JPICU7424B1Z8,,,accounts@arjun584.in,arjun584.in,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.10,ESC,2026-05-06,SRC-R00344
+R00345,order,Meru Manufacturig LLP,,,6902548018,accounts@meru841.in,meru841.in,641001,Coimbatore,Tamil Nadu,103.20.30.13,flight controller,2026-06-16,SRC-R00345
+R00346,enquiry,Meru Manufacturing LLP,33GJBCN9893M1Z2,,6902548018,ananya.nair300@gmail.com,gmail.com,641005,Coimbatore,Tamil Nadu,103.20.30.13,flight controller,2026-01-11,SRC-R00346
+R00347,session,Meru Manufacturing LLP,33GJBCN9893M1Z2,,6902548018,user8@meru841.in,meru841.in,631001,Coimbatore,Tamil Nadu,103.20.30.13,flight controller,2026-01-17,SRC-R00347
+R00348,session,Meru Manufacturing LLP,33GJBCN9893M1Z2,,6902548018,user2@meru841.in,meru841.in,641001,Coimbatore,Tamil Nadu,103.20.30.13,flight controller,2026-01-17,SRC-R00348
+R00349,gst,Meru Manufacturing LLP,33GJBCN9893M1Z2,GJBCN9893M,6902548018,accounts@meru841.in,meru841.in,641001,Coimbatore,Tamil Nadu,103.20.30.13,flight controller,2026-05-23,GST-33GJBCN9893M1Z2
+R00350,tender,Meru Manufcturing LLP,33GJBCN9893M1Z2,,6902548018,accounts@meru841.in,meru841.in,641001,Coimbatore,Tamil Nadu,103.20.30.13,flight controller,2026-04-15,TENDER-C054
+R00351,tender,Meru Manufacturig LLP,33GJBCN9893M1Z2,,6902548018,accounts@meru841.in,meru841.in,611001,Coimbatore,Tamil Nadu,103.20.30.13,flight controller,2026-09-21,TENDER-C054
+R00352,order,Vayu Manufacturing Private Limited,,,7292961754,accounts@vayu399.in,vayu399.in,422001,Nashik,Maharashtra,103.20.30.14,print bed,2026-09-28,SRC-R00352
+R00353,order,Vayu Manufacturing Private Limited,27INMCD9882E1Z4,,7292961754,accounts@vayu399.in,vayu399.in,422001,Nashik,Maharashtra,103.20.30.14,controller board,2026-08-13,SRC-R00353
+R00354,order,Vayu Manufacturing Pvt Ltd,27INMCD9882E1Z4,,7292961754,accounts@vayu399.in,vayu399.in,422801,Nashik,Maharashtra,103.20.30.14,stepper motor,2026-10-08,SRC-R00354
+R00355,enquiry,Vayu Manufacturing Private Limited,,,7292961754,,,422011,Nashik,Maharashtra,103.20.30.14,controller board,2026-03-19,SRC-R00355
+R00356,session,Vayu Manufacturing Private Limited,27INMCD9882E1Z4,,7292961754,user6@vayu399.in,vayu399.in,422001,Nashik,Maharashtra,103.20.30.14,print bed,2026-07-05,SRC-R00356
+R00357,gst,Vayu Manufacturing Private Limited,27INMCD9882E1Z4,INMCD9882E,7292961754,accounts@vayu399.in,vayu399.in,462001,Nashik,Maharashtra,103.20.30.14,stepper motor,2026-03-05,GST-27INMCD9882E1Z4
+R00358,gst,Vayu Manufacturing Private Limited,09INMCD9882E2Z1,,7292961754,accounts@vayu399.in,vayu399.in,226001,Lucknow,Uttar Pradesh,103.20.30.14,print bed,2026-02-02,GST-09INMCD9882E2Z1
+R00359,udyam,Vayu Manufacturing Private Limited,27INMCD9882E1Z4,,7292961754,accounts@vayu399.in,vayu399.in,426001,Nashik,Maharashtra,103.20.30.14,print bed,2026-11-12,SRC-R00359
+R00360,order,SHIVALIK ENGINEERING LLP,29WHVCT3695H1ZD,,9983867087,accounts@shivalik716.in,shivalik716.in,560100,Bengaluru Urban,Karnataka,10.20.1.56,controller board,2026-07-07,SRC-R00360
+R00361,enquiry,Shivalik Engieering LLP,29WHVCT3695H1ZD,,9983867087,sanjay.menon430@gmail.com,gmail.com,560100,Bengaluru Urban,Karnataka,10.20.1.56,controller board,2026-11-10,SRC-R00361
+R00362,session,Shivalik Engineering LLP,,,9983867087,user9@shivalik716.in,shivalik716.in,560073,Bengaluru Urban,Karnataka,10.20.1.56,controller board,2026-08-07,SRC-R00362
+R00363,gst,Shivalik Engineering LLP,29WHVCT3695H1ZD,,9983867087,accounts@shivalik716.in,shivalik716.in,560073,Bengaluru Urban,Karnataka,10.20.1.56,controller board,2026-03-22,GST-29WHVCT3695H1ZD
+R00364,job_post,Shivalik Engineering LLP,29WHVCT3695H1ZD,,9983867087,accounts@shivalik716.in,shivalik716.in,560073,Bengaluru Urban,Karnataka,10.20.1.56,controller board,2026-09-28,SRC-R00364
+R00365,order,Kesari Electronics LLP,07YPPCO6034Y1ZP,,7361698755,accounts@kesari326.in,kesari326.in,110020,New Delhi,Delhi,10.20.1.57,motors,2025-12-26,SRC-R00365
+R00366,order,Kesari Electronics LLP,,,7361698755,accounts@kesari326.in,kesari326.in,110020,New Delhi,Delhi,10.20.1.57,ESC,2026-05-13,SRC-R00366
+R00367,order,Kesari Elctronics LLP,07YPPCO6034Y1ZP,,7361698755,accounts@kesari326.in,kesari326.in,110320,New Delhi,Delhi,10.20.1.57,ESC,2026-10-13,SRC-R00367
+R00368,enquiry,Kesri Electronics LLP,07YPPCO6034Y1ZP,,7361698755,aditya.menon701@gmail.com,gmail.com,117020,New Delhi,Delhi,10.20.1.57,ESC,2026-03-14,SRC-R00368
+R00369,session,M/s Kesari Electronics LLP,07YPPCO6034Y1ZP,,7361698755,user1@kesari326.in,kesari326.in,110021,New Delhi,Delhi,10.20.1.57,ESC,2026-01-12,SRC-R00369
+R00370,gst,Kesari Electronics LLP,07YPPCO6034Y1ZP,,7361698755,accounts@kesari326.in,kesari326.in,110020,New Delhi,Delhi,10.20.1.57,motors,2026-10-20,GST-07YPPCO6034Y1ZP
+R00371,gst,Kesari Electronics LLP,33YPPCO6034Y2ZT,YPPCO6034Y,,accounts@kesari326.in,kesari326.in,325001,Madurai,Tamil Nadu,10.20.1.57,motors,2026-07-24,GST-33YPPCO6034Y2ZT
+R00372,udyam,Kesari Electronics LLP,07YPPCO6034Y1ZP,,7361698755,,,110020,New Delhi,Delhi,10.20.1.57,LiPo battery,2026-02-03,SRC-R00372
+R00373,tender,KESARI ELECTRONICS LLP,07YPPCO6034Y1ZP,,7361698755,accounts@kesari326.in,kesari326.in,110020,New Delhi,Delhi,10.20.1.57,LiPo battery,2026-01-11,TENDER-C057
+R00374,tender,Kesari Electronics LLP,,,7361698755,accounts@kesari326.in,kesari326.in,110020,New Delhi,Delhi,10.20.1.57,LiPo battery,2026-12-09,TENDER-C057
+R00375,job_post,Kesari Electronics LLP,07YPPCO6034Y1ZP,,,accounts@kesari326.in,kesari326.in,110023,New Delhi,Delhi,10.20.1.57,motors,2026-08-23,SRC-R00375
+R00376,order,Kalpa Manufacturing Private Limited,29GZOCK5461A1ZU,,8474546065,accounts@kalpa641.in,kalpa641.in,560058,Bengaluru Urban,Karnataka,10.20.1.58,controller board,2026-01-15,SRC-R00376
+R00377,order,Kapa Manufacturing Private Limited,29GZOCK5461A1ZU,,8474546065,accounts@kalpa641.in,kalpa641.in,060100,Bengaluru Urban,Karnataka,10.20.1.58,extruder,2026-03-28,SRC-R00377
+R00378,order,Kalpa Manufacturing Private Limited,29GZOCK5461A1ZU,,8474546065,,,560058,Bengaluru Urban,Karnataka,10.20.1.58,controller board,2026-04-12,SRC-R00378
+R00379,enquiry,Kalpa Manufacturing Private Limited,29GZOCK5461A1ZU,,,sanjay.kulkarni985@gmail.com,gmail.com,560058,Bengaluru Urban,Karnataka,10.20.1.58,extruder,2026-10-28,SRC-R00379
+R00380,session,Kalpa Manufacturing Private Limited,29GZOCK5461A1ZU,,8474546065,user9@kalpa641.in,kalpa641.in,560058,Bengaluru Urban,Karnataka,10.20.1.58,extruder,2026-04-30,SRC-R00380
+R00381,gst,Kalpa Manufacturing Private Limited,29GZOCK5461A1ZU,GZOCK5461A,8474546065,accounts@kalpa641.in,kalpa641.in,560558,Bengaluru Urban,Karnataka,10.20.1.58,extruder,2026-02-03,GST-29GZOCK5461A1ZU
+R00382,udyam,KALPA MANUFACTURING PRIVATE LIMITED,29GZOCK5461A1ZU,,8474546065,accounts@kalpa641.in,kalpa641.in,560058,Bengaluru Urban,Karnataka,10.20.1.58,stepper motor,2026-05-18,SRC-R00382
+R00383,order,Madhav Electronics Prvate Limited,19MKYCT6451B1ZY,,9787322272,accounts@madhav344.in,madhav344.in,700001,Kolkata,West Bengal,10.20.1.59,ESC,2026-06-04,SRC-R00383
+R00384,order,Madhav Electronics Private Limited,19MKYCT6451B1ZY,,9787322272,accounts@madhav344.in,madhav344.in,700001,Kolkata,West Bengal,10.20.1.59,ESC,2026-06-29,SRC-R00384
+R00385,order,Madhav Electronics Private Limited,,,9787322272,accounts@madhav344.in,madhav344.in,740091,Kolkata,West Bengal,10.20.1.59,ESC,2026-07-11,SRC-R00385
+R00386,session,Madhav Electronics Private Limited,19MKYCT6451B1ZY,,9787322272,user2@madhav344.in,madhav344.in,700001,Kolkata,West Bengal,10.20.1.59,ESC,2026-07-17,SRC-R00386
+R00387,session,Madhav Electronics Private Limited,19MKYCT6451B1ZY,,9787322272,user2@madhav344.in,madhav344.in,700091,Kolkata,West Bengal,10.20.1.59,ESC,2026-01-01,SRC-R00387
+R00388,gst,Madhav Electronics Private Limited,19MKYCT6451B1ZY,,9787322272,accounts@madhav344.in,madhav344.in,706001,Kolkata,West Bengal,10.20.1.59,ESC,2026-03-10,GST-19MKYCT6451B1ZY
+R00389,udyam,Madhav Electronics Pvt Ltd,,MKYCT6451B,9787322272,accounts@madhav344.in,madhav344.in,700001,Kolkata,West Bengal,10.20.1.59,ESC,2026-06-19,SRC-R00389
+R00390,job_post,Madhav Electronics P Ltd,19MKYCT6451B1ZY,,9787322272,accounts@madhav344.in,madhav344.in,700701,Kolkata,West Bengal,10.20.1.59,ESC,2026-11-07,SRC-R00390
+R00391,order,Deccan UAV Systems Limited,09USMCP1226O1ZD,,8529541928,accounts@deccan933.in,deccan933.in,201341,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.60,GPS module,2026-06-06,SRC-R00391
+R00392,order,Deccan UAV Systems Limited,09USMCP1226O1ZD,,8529541928,accounts@deccan933.in,deccan933.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.60,GPS module,2026-04-06,SRC-R00392
+R00393,order,Deccan UAV Systems Limited,,,8529541928,accounts@deccan933.in,deccan933.in,205301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.60,GPS module,2026-06-20,SRC-R00393
+R00394,session,Deccan UAV System Limited,,,,user5@deccan933.in,deccan933.in,281301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.60,GPS module,2026-07-03,SRC-R00394
+R00395,gst,Deccan UAV Systems Limited,09USMCP1226O1ZD,,8529541928,accounts@deccan933.in,deccan933.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.60,LiPo battery,2026-06-17,GST-09USMCP1226O1ZD
+R00396,order,Shree Laksmi Manufacturing Private Limited,09QQECW5406P1ZE,,7645240109,accounts@shreelakshmi751.in,shreelakshmi751.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.61,stepper motor,2026-06-25,SRC-R00396
+R00397,enquiry,Shree Lakshmi Manufacturing Private Limited,09QQECW5406P1ZE,,7645240109,vivaan.nair146@gmail.com,gmail.com,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.61,stepper motor,2025-12-26,SRC-R00397
+R00398,session,Shree Lakshmi Manufacturing Private Limited,09QQECW5406P1ZE,,7645240109,user1@shreelakshmi751.in,shreelakshmi751.in,204301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.61,stepper motor,2026-09-20,SRC-R00398
+R00399,gst,Shree Lakshmi Manufacturing Private Limited,09QQECW5406P1ZE,QQECW5406P,7645240109,accounts@shreelakshmi751.in,shreelakshmi751.in,201801,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.61,stepper motor,2026-01-24,GST-09QQECW5406P1ZE
+R00400,tender,Shree Lakshmi Manufacturing Pvt Ltd,,,7645240109,accounts@shreelakshmi751.in,shreelakshmi751.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.61,stepper motor,2026-08-29,TENDER-C061
+R00401,tender,Shree Lakshmi Manufacturing Private Limited,09QQECW5406P1ZE,,7645240109,accounts@shreelakshmi751.in,shreelakshmi751.in,201201,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.61,stepper motor,2026-04-23,TENDER-C061
+R00402,job_post,Shree Lakshmi Manufacturing P Ltd,09QQECW5406P1ZE,,7645240109,accounts@shreelakshmi751.in,shreelakshmi751.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.61,stepper motor,2026-09-29,SRC-R00402
+R00403,order,Indra Electronics Limited,33FXRCE5539R1ZB,,8719259947,accounts@indra27.in,indra27.in,641001,Coimbatore,Tamil Nadu,10.20.1.62,controller board,2026-01-01,SRC-R00403
+R00404,session,Indra Electronics Limited,33FXRCE5539R1ZB,,8719259947,user2@indra27.in,indra27.in,641001,Coimbatore,Tamil Nadu,10.20.1.62,controller board,2026-03-01,SRC-R00404
+R00405,gst,Indra Electronics Limited,,FXRCE5539R,8719259947,accounts@indra27.in,indra27.in,641001,Coimbatore,Tamil Nadu,10.20.1.62,controller board,2026-11-22,GST-33FXRCE5539R1ZB
+R00406,udyam,Indra Electronics imited,33FXRCE5539R1ZB,FXRCE5539R,8719259947,,,641621,Coimbatore,Tamil Nadu,10.20.1.62,controller board,2026-05-14,SRC-R00406
+R00407,order,Para Automation Private Limited,33GVTCG5956L1ZH,,9911195389,,,625001,Madurai,Tamil Nadu,10.20.1.63,battery pack,2026-04-15,SRC-R00407
+R00408,order,Param Automation P Ltd,33GVTCG5956L1ZH,,9911195389,accounts@param559.in,param559.in,625001,Madurai,Tamil Nadu,10.20.1.63,wheel encoder,2026-10-13,SRC-R00408
+R00409,order,M/s Param Automation Private Limited,33GVTCG5956L1ZH,,9911195389,accounts@param559.in,param559.in,625001,Madurai,Tamil Nadu,10.20.1.63,wheel encoder,2026-03-08,SRC-R00409
+R00410,enquiry,Param Automation Private Limited,33GVTCG5956L1ZH,,,,,625001,Madurai,Tamil Nadu,10.20.1.63,wheel encoder,2025-12-16,SRC-R00410
+R00411,session,Param Automation Pvt Ltd,33GVTCG5956L1ZH,,,user4@param559.in,param559.in,625001,Madurai,Tamil Nadu,10.20.1.63,battery pack,2026-07-17,SRC-R00411
+R00412,gst,Param Automation Private Limited,33GVTCG5956L1ZH,,9911195389,accounts@param559.in,param559.in,625001,Madurai,Tamil Nadu,10.20.1.63,wheel encoder,2026-11-20,GST-33GVTCG5956L1ZH
+R00413,order,Orion Electronics Pvt Ltd,27LDLCW5645Y1ZE,,7069231597,accounts@orion444.in,orion444.in,422011,Nashik,Maharashtra,10.20.1.64,controller board,2026-11-11,SRC-R00413
+R00414,enquiry,Orion Electronics Pvt Ltd,27LDLCW5645Y1ZE,,7069231597,aarav.reddy135@gmail.com,gmail.com,422001,Nashik,Maharashtra,10.20.1.64,print bed,2026-06-16,SRC-R00414
+R00415,session,rion Electronics Pvt Ltd,27LDLCW5645Y1ZE,,7069231597,user1@orion444.in,orion444.in,422001,Nashik,Maharashtra,10.20.1.64,controller board,2026-01-09,SRC-R00415
+R00416,gst,Orion Electronics Pvt Ltd,27LDLCW5645Y1ZE,,7069231597,accounts@orion444.in,orion444.in,422061,Nashik,Maharashtra,10.20.1.64,extruder,2026-04-25,GST-27LDLCW5645Y1ZE
+R00417,udyam,Orion Electronics Pvt Ltd,27LDLCW5645Y1ZE,LDLCW5645Y,7069231597,accounts@orion444.in,orion444.in,422001,Nashik,Maharashtra,10.20.1.64,hotend,2026-12-04,SRC-R00417
+R00418,order,Joti Automation LLP,,,6194772802,accounts@jyoti29.in,jyoti29.in,700001,Kolkata,West Bengal,103.20.30.11,frame,2026-01-03,SRC-R00418
+R00419,order,Jyoti Automation LLP,19YRBCC3022O1Z0,,6194772802,accounts@jyoti29.in,jyoti29.in,706001,Kolkata,West Bengal,103.20.30.11,frame,2026-04-02,SRC-R00419
+R00420,enquiry,Jyoti Automation LLP,19YRBCC3022O1Z0,,6194772802,,,600001,Kolkata,West Bengal,103.20.30.11,frame,2026-11-12,SRC-R00420
+R00421,session,Jyoti Automation LLP,19YRBCC3022O1Z0,,6194772802,user7@jyoti29.in,jyoti29.in,700001,Kolkata,West Bengal,103.20.30.11,frame,2025-12-31,SRC-R00421
+R00422,session,Jyoti Automation LLP,19YRBCC3022O1Z0,,,user7@jyoti29.in,jyoti29.in,700091,Kolkata,West Bengal,103.20.30.11,frame,2026-09-01,SRC-R00422
+R00423,gst,Jyoti Automation LLP,19YRBCC3022O1Z0,,6194772802,accounts@jyoti29.in,jyoti29.in,708001,Kolkata,West Bengal,103.20.30.11,frame,2026-07-28,GST-19YRBCC3022O1Z0
+R00424,job_post,Jyoti Auomation LLP,,,6194772802,accounts@jyoti29.in,jyoti29.in,700091,Kolkata,West Bengal,103.20.30.11,frame,2026-08-26,SRC-R00424
+R00425,order,Ravi Automation Pvt Ltd,29WOYCN0104Y1ZW,,8880185673,accounts@ravi924.in,ravi924.in,590001,Belagavi,Karnataka,10.20.1.66,frame,2026-01-18,SRC-R00425
+R00426,enquiry,Ravi Automation Pvt Ltd,29WOYCN0104Y1ZW,,8880185673,vivaan.patel849@gmail.com,gmail.com,590001,Belagavi,Karnataka,10.20.1.66,frame,2026-01-17,SRC-R00426
+R00427,session,RAVI AUTOMATION PVT LTD,29WOYCN0104Y1ZW,,8880185673,,,590001,Belagavi,Karnataka,10.20.1.66,frame,2026-09-23,SRC-R00427
+R00428,gst,Ravi Automation Pvt Ltd,29WOYCN0104Y1ZW,,8880185673,,,590001,Belagavi,Karnataka,10.20.1.66,flight controller,2026-04-25,GST-29WOYCN0104Y1ZW
+R00429,gst,Ravi Automation Pvt Ltd,24WOYCN0104Y2Z5,WOYCN0104Y,8880185673,accounts@ravi924.in,ravi924.in,380015,Ahmedabad,Gujarat,10.20.1.66,frame,2025-12-11,GST-24WOYCN0104Y2Z5
+R00430,order,Charak Electronics Pvt Ltd,09SCMCE2469Y1ZO,,,,,211301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.67,controller board,2026-08-12,SRC-R00430
+R00431,order,Charak Electronic Pvt Ltd,09SCMCE2469Y1ZO,,6717602886,accounts@charak198.in,charak198.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.67,controller board,2026-02-08,SRC-R00431
+R00432,order,Charak Electronics Pvt Ltd,09SCMCE2469Y1ZO,,6717602886,accounts@charak198.in,charak198.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.67,controller board,2026-01-14,SRC-R00432
+R00433,session,Charak Electronics Pvt Ltd,,,6717602886,user1@charak198.in,charak198.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.67,extruder,2026-02-13,SRC-R00433
+R00434,session,Charak Electronics Pvt Ltd,,,6717602886,user6@charak198.in,charak198.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.67,print bed,2026-01-02,SRC-R00434
+R00435,gst,Charak Electronics Pvt Ltd,09SCMCE2469Y1ZO,SCMCE2469Y,6717602886,,,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.67,hotend,2026-02-21,GST-09SCMCE2469Y1ZO
+R00436,udyam,Charak Electronics Pvt Ltd,09SCMCE2469Y1ZO,SCMCE2469Y,6717602886,accounts@charak198.in,charak198.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.67,hotend,2026-10-24,SRC-R00436
+R00437,tender,Charak Electronics Pvt Ltd,09SCMCE2469Y1ZO,,6717602886,accounts@charak198.in,charak198.in,201303,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.67,print bed,2026-06-26,TENDER-C067
+R00438,order,Rudra Manufacturing Private Limited,27WYECH7906G1ZJ,,9216361336,accounts@rudra947.in,rudra947.in,440001,Nagpur,Maharashtra,10.20.1.68,motor driver,2026-09-23,SRC-R00438
+R00439,session,Rudra Manufacturing Private Limited,27WYECH7906G1ZJ,,9216361336,user6@rudra947.in,rudra947.in,440001,Nagpur,Maharashtra,10.20.1.68,motor driver,2025-12-24,SRC-R00439
+R00440,session,Rudra Manufacturing Private Limited,27WYECH7906G1ZJ,,9216361336,user5@rudra947.in,rudra947.in,440001,Nagpur,Maharashtra,10.20.1.68,battery pack,2025-12-15,SRC-R00440
+R00441,gst,Rudra Manufacturing Private Limited,27WYECH7906G1ZJ,,9216361336,,,440001,Nagpur,Maharashtra,10.20.1.68,battery pack,2026-06-05,GST-27WYECH7906G1ZJ
+R00442,gst,Rudra Manufacturing Private Limited,07WYECH7906G2ZK,,9216361336,accounts@rudra947.in,rudra947.in,110401,New Delhi,Delhi,10.20.1.68,motor driver,2026-10-17,GST-07WYECH7906G2ZK
+R00443,udyam,Rudra Manufacturing Pvt Ltd,27WYECH7906G1ZJ,,9216361336,accounts@rudra947.in,rudra947.in,440001,Nagpur,Maharashtra,10.20.1.68,battery pack,2025-12-26,SRC-R00443
+R00444,order,SRI BALAJI AEROSPACE LIMITED,27QDYCF0932X1ZR,,,,,411057,Pune,Maharashtra,10.20.1.69,motor driver,2026-02-28,SRC-R00444
+R00445,order,Sri Balaji Aerospace Limited,27QDYCF0932X1ZR,,,accounts@sribalaji378.in,sribalaji378.in,411026,Pune,Maharashtra,10.20.1.69,motor driver,2026-04-22,SRC-R00445
+R00446,enquiry,Sri Balaji Aerospace Limited,27QDYCF0932X1ZR,,7843667952,ananya.rao141@gmail.com,gmail.com,411001,Pune,Maharashtra,10.20.1.69,motor driver,2026-06-22,SRC-R00446
+R00447,session,Sri Balaji Aerospace Limited,27QDYCF0932X1ZR,,7843667952,user2@sribalaji378.in,sribalaji378.in,411001,Pune,Maharashtra,10.20.1.69,motor driver,2026-04-06,SRC-R00447
+R00448,gst,Sri Balaji Aerospace Limited,27QDYCF0932X1ZR,QDYCF0932X,7843667952,accounts@sribalaji378.in,sribalaji378.in,411057,Pune,Maharashtra,10.20.1.69,motor driver,2026-01-20,GST-27QDYCF0932X1ZR
+R00449,tender,Sri Balaji Aerospace Limited,27QDYCF0932X1ZR,,7843667952,accounts@sribalaji378.in,sribalaji378.in,411057,Pune,Maharashtra,10.20.1.69,motor driver,2026-12-02,TENDER-C069
+R00450,tender,Sri Balaji Aerospace Limited,27QDYCF0932X1ZR,,7843667952,accounts@sribalaji378.in,sribalaji378.in,461057,Pune,Maharashtra,10.20.1.69,motor driver,2026-04-28,TENDER-C069
+R00451,order,Sahyadri Electronis Limited,,,6400773330,accounts@sahyadri965.in,sahyadri965.in,440001,Nagpur,Maharashtra,103.20.30.13,hotend,2026-12-05,SRC-R00451
+R00452,session,Sahyadri Electronics Liited,27QNACD5371G1ZK,,6400773330,,,440801,Nagpur,Maharashtra,103.20.30.13,hotend,2026-05-12,SRC-R00452
+R00453,session,Sahyadri Electronics Limited,27QNACD5371G1ZK,,6400773330,user1@sahyadri965.in,sahyadri965.in,440001,Nagpur,Maharashtra,103.20.30.13,hotend,2026-11-14,SRC-R00453
+R00454,gst,Sahyadri Electronics Limited,27QNACD5371G1ZK,QNACD5371G,6400773330,accounts@sahyadri965.in,sahyadri965.in,040001,Nagpur,Maharashtra,103.20.30.13,hotend,2026-02-23,GST-27QNACD5371G1ZK
+R00455,gst,Sahyadri Electronics Limited,,,6400773330,accounts@sahyadri965.in,sahyadri965.in,560100,Bengaluru Urban,Karnataka,103.20.30.13,hotend,2026-10-10,GST-29QNACD5371G2ZF
+R00456,udyam,Sahyadri Electronics Limited,27QNACD5371G1ZK,QNACD5371G,6400773330,accounts@sahyadri965.in,sahyadri965.in,440001,Nagpur,Maharashtra,103.20.30.13,hotend,2026-08-21,SRC-R00456
+R00457,job_post,Sahyadri Electronics Limited,27QNACD5371G1ZK,,6400773330,,,448001,Nagpur,Maharashtra,103.20.30.13,hotend,2026-02-09,SRC-R00457
+R00458,order,Vyom UAV Systems LLP,33KISCR1131M1ZG,,8905866732,accounts@vyom630.in,vyom630.in,620001,Madurai,Tamil Nadu,10.20.1.71,ESC,2026-08-01,SRC-R00458
+R00459,session,Vyom UAV Systems LLP,33KISCR1131M1ZG,,8905866732,user6@vyom630.in,vyom630.in,625001,Madurai,Tamil Nadu,10.20.1.71,ESC,2026-07-24,SRC-R00459
+R00460,session,Vyom UAV Sytems LLP,,,8905866732,user9@vyom630.in,vyom630.in,625001,Madurai,Tamil Nadu,10.20.1.71,frame,2026-02-08,SRC-R00460
+R00461,gst,Vyom UAV Systems LLP,33KISCR1131M1ZG,KISCR1131M,8905866732,accounts@vyom630.in,vyom630.in,625001,Madurai,Tamil Nadu,10.20.1.71,frame,2025-12-10,GST-33KISCR1131M1ZG
+R00462,gst,Vyom UAV Systems LLP,32KISCR1131M2ZH,KISCR1131M,8905866732,accounts@vyom630.in,vyom630.in,682030,Ernakulam,Kerala,10.20.1.71,flight controller,2026-01-17,GST-32KISCR1131M2ZH
+R00463,udyam,Vyom UAV Systems LLP,33KISCR1131M1ZG,KISCR1131M,,accounts@vyom630.in,vyom630.in,625401,Madurai,Tamil Nadu,10.20.1.71,flight controller,2026-01-10,SRC-R00463
+R00464,tender,Vyom UAV Systems LLP,33KISCR1131M1ZG,,8905866732,accounts@vyom630.in,vyom630.in,645001,Madurai,Tamil Nadu,10.20.1.71,GPS module,2025-12-17,TENDER-C071
+R00465,tender,Vyom UAV Systems LLP,,,8905866732,,,625001,Madurai,Tamil Nadu,10.20.1.71,GPS module,2026-02-18,TENDER-C071
+R00466,order,Zeal Engineering Pvt Ltd,19RUBCQ0495S1Z0,,9166090562,accounts@zeal221.in,zeal221.in,700091,Kolkata,West Bengal,103.20.30.14,ESC,2026-01-14,SRC-R00466
+R00467,session,Zeal Engineering Pvt Ltd,19RUBCQ0495S1Z0,,,,,790001,Kolkata,West Bengal,103.20.30.14,ESC,2026-08-09,SRC-R00467
+R00468,gst,Zeal Engineering Pvt Ltd,19RUBCQ0495S1Z0,,9166090562,accounts@zeal221.in,zeal221.in,700091,Kolkata,West Bengal,103.20.30.14,ESC,2026-12-08,GST-19RUBCQ0495S1Z0
+R00469,order,Narmada Automation Private Limited,33OOOCT2649R1ZB,,9462451138,accounts@narmada847.in,narmada847.in,441001,Coimbatore,Tamil Nadu,10.20.1.73,motor driver,2026-07-05,SRC-R00469
+R00470,order,M/s Narmada Automation Private Limited,33OOOCT2649R1ZB,,9462451138,accounts@narmada847.in,narmada847.in,641006,Coimbatore,Tamil Nadu,10.20.1.73,motor driver,2026-09-26,SRC-R00470
+R00471,enquiry,Narmada Automation Private Limited,33OOOCT2649R1ZB,,9462451138,aarav.kumar761@gmail.com,gmail.com,641001,Coimbatore,Tamil Nadu,10.20.1.73,motor driver,2025-12-12,SRC-R00471
+R00472,session,Narmada Automation Pvt Ltd,33OOOCT2649R1ZB,,9462451138,user2@narmada847.in,narmada847.in,041001,Coimbatore,Tamil Nadu,10.20.1.73,motor driver,2026-03-03,SRC-R00472
+R00473,session,Narmada Automation Pvt Ltd,,,9462451138,user9@narmada847.in,narmada847.in,641801,Coimbatore,Tamil Nadu,10.20.1.73,motor driver,2026-03-29,SRC-R00473
+R00474,gst,Narmada Automation Private Limited,,,9462451138,accounts@narmada847.in,narmada847.in,641031,Coimbatore,Tamil Nadu,10.20.1.73,motor driver,2026-10-19,GST-33OOOCT2649R1ZB
+R00475,udyam,NARMADA AUTOMATION PRIVATE LIMITED,33OOOCT2649R1ZB,OOOCT2649R,9462451138,accounts@narmada847.in,narmada847.in,641001,Coimbatore,Tamil Nadu,10.20.1.73,battery pack,2026-10-28,SRC-R00475
+R00476,job_post,Narmada Automation Private Limited,33OOOCT2649R1ZB,,9462451138,,,641001,Coimbatore,Tamil Nadu,10.20.1.73,battery pack,2026-11-24,SRC-R00476
+R00477,order,Brahma Aerospace LLP,36SPOCT2529A1Z3,,,accounts@brahma921.in,brahma921.in,500039,Hyderabad,Telangana,10.20.1.74,battery pack,2026-10-29,SRC-R00477
+R00478,order,Brahma Aerospace LLP,36SPOCT2529A1Z3,,9874649924,accounts@brahma921.in,brahma921.in,500081,Hyderabad,Telangana,10.20.1.74,controller,2026-04-25,SRC-R00478
+R00479,session,Brahma Aerospace LLP,36SPOCT2529A1Z3,,9874649924,user3@brahma921.in,brahma921.in,900001,Hyderabad,Telangana,10.20.1.74,motor driver,2026-10-07,SRC-R00479
+R00480,session,Brahm Aerospace LLP,36SPOCT2529A1Z3,,9874649924,user6@brahma921.in,brahma921.in,500032,Hyderabad,Telangana,10.20.1.74,motor driver,2026-08-10,SRC-R00480
+R00481,gst,Brahma Aerospace LLP,36SPOCT2529A1Z3,SPOCT2529A,9874649924,accounts@brahma921.in,brahma921.in,500032,Hyderabad,Telangana,10.20.1.74,battery pack,2026-03-04,GST-36SPOCT2529A1Z3
+R00482,udyam,Brahma Aerospace LLP,36SPOCT2529A1Z3,SPOCT2529A,9874649924,accounts@brahma921.in,brahma921.in,500001,Hyderabad,Telangana,10.20.1.74,controller,2026-01-17,SRC-R00482
+R00483,order,Meru UAV Systems Pvt Ltd,29GRKCH8693Y1ZO,,9530672554,accounts@meru639.in,meru639.in,590007,Belagavi,Karnataka,103.20.30.11,ESC,2026-01-13,SRC-R00483
+R00484,order,Meru UAV Sytems Pvt Ltd,29GRKCH8693Y1ZO,,9530672554,accounts@meru639.in,meru639.in,591001,Belagavi,Karnataka,103.20.30.11,LiPo battery,2026-04-06,SRC-R00484
+R00485,session,Meru UAV Systems Pvt Ltd,,,9530672554,user1@meru639.in,meru639.in,590001,Belagavi,Karnataka,103.20.30.11,ESC,2026-09-09,SRC-R00485
+R00486,session,Meru UAV Systems Pvt Ltd,29GRKCH8693Y1ZO,,9530672554,user8@meru639.in,meru639.in,593001,Belagavi,Karnataka,103.20.30.11,ESC,2026-05-15,SRC-R00486
+R00487,gst,Meru UAV Systems Pvt Ltd,29GRKCH8693Y1ZO,,9530672554,accounts@meru639.in,meru639.in,590001,Belagavi,Karnataka,103.20.30.11,frame,2026-10-02,GST-29GRKCH8693Y1ZO
+R00488,udyam,Meru UAV Systems Pvt Ltd,29GRKCH8693Y1ZO,GRKCH8693Y,9530672554,accounts@meru639.in,meru639.in,590001,Belagavi,Karnataka,103.20.30.11,ESC,2026-11-09,SRC-R00488
+R00489,order,Pvan Manufacturing LLP,,,9103414949,accounts@pavan917.in,pavan917.in,590001,Belagavi,Karnataka,103.20.30.10,servo motor,2026-02-09,SRC-R00489
+R00490,order,Pavan Manufacturing LLP,29RPICP6583Y1ZI,,,accounts@pavan917.in,pavan917.in,590001,Belagavi,Karnataka,103.20.30.10,servo motor,2026-09-10,SRC-R00490
+R00491,order,Pavan Manufacturing LLP,29RPICP6583Y1ZI,,9103414949,accounts@pavan917.in,pavan917.in,590001,Belagavi,Karnataka,103.20.30.10,servo motor,2026-08-12,SRC-R00491
+R00492,enquiry,M/s Pavan Manufacturing LLP,29RPICP6583Y1ZI,,9103414949,vivaan.gupta244@gmail.com,gmail.com,590001,Belagavi,Karnataka,103.20.30.10,servo motor,2026-09-27,SRC-R00492
+R00493,session,M/s Pavan Manufacturing LLP,,,9103414949,user1@pavan917.in,pavan917.in,590001,Belagavi,Karnataka,103.20.30.10,servo motor,2026-04-21,SRC-R00493
+R00494,gst,Pavan Manufacturing LLP,29RPICP6583Y1ZI,RPICP6583Y,9103414949,accounts@pavan917.in,pavan917.in,590001,Belagavi,Karnataka,103.20.30.10,servo motor,2026-05-03,GST-29RPICP6583Y1ZI
+R00495,udyam,Pavan Manufacturing LLP,29RPICP6583Y1ZI,,9103414949,accounts@pavan917.in,pavan917.in,590001,Belagavi,Karnataka,103.20.30.10,servo motor,2026-09-26,SRC-R00495
+R00496,order,Kailash Manufactuing Pvt Ltd,33HKMCQ5382I1Z9,,6415087118,accounts@kailash426.in,kailash426.in,600032,Chennai,Tamil Nadu,10.20.1.77,stepper motor,2025-12-25,SRC-R00496
+R00497,order,Kailash Manufacturing Pvt Ltd,33HKMCQ5382I1Z9,,6415087118,accounts@kailash426.in,kailash426.in,600002,Chennai,Tamil Nadu,10.20.1.77,extruder,2026-06-05,SRC-R00497
+R00498,enquiry,Kailash Manufacturing Pvt Ltd,33HKMCQ5382I1Z9,,6415087118,,,600062,Chennai,Tamil Nadu,10.20.1.77,stepper motor,2026-05-11,SRC-R00498
+R00499,session,Kailash Manufacturing Pvt Ltd,33HKMCQ5382I1Z9,,,user5@kailash426.in,kailash426.in,609032,Chennai,Tamil Nadu,10.20.1.77,extruder,2026-07-27,SRC-R00499
+R00500,session,Kailash Manufacturing Pvt Ltd,33HKMCQ5382I1Z9,,6415087118,user6@kailash426.in,kailash426.in,600032,Chennai,Tamil Nadu,10.20.1.77,stepper motor,2026-09-02,SRC-R00500
+R00501,gst,Kailash Manufacturing Pvt Ltd,33HKMCQ5382I1Z9,HKMCQ5382I,6415087118,accounts@kailash426.in,kailash426.in,600032,Chennai,Tamil Nadu,10.20.1.77,extruder,2026-02-12,GST-33HKMCQ5382I1Z9
+R00502,udyam,Kailash Manufacturing Pvt Ltd,33HKMCQ5382I1Z9,HKMCQ5382I,6415087118,accounts@kailash426.in,kailash426.in,600032,Chennai,Tamil Nadu,10.20.1.77,stepper motor,2026-07-19,SRC-R00502
+R00503,tender,Kailash Manufacturing Pvt Ltd,33HKMCQ5382I1Z9,,6415087118,accounts@kailash426.in,kailash426.in,600032,Chennai,Tamil Nadu,10.20.1.77,extruder,2026-11-19,TENDER-C077
+R00504,order,Utkarsh Robotics Pvt Ltd,27PMPCL9378E1ZP,,9022349408,accounts@utkarsh603.in,utkarsh603.in,422001,Nashik,Maharashtra,10.20.1.78,flight controller,2026-05-02,SRC-R00504
+R00505,order,Utkrsh Robotics Pvt Ltd,27PMPCL9378E1ZP,,9022349408,accounts@utkarsh603.in,utkarsh603.in,422001,Nashik,Maharashtra,10.20.1.78,flight controller,2026-10-01,SRC-R00505
+R00506,enquiry,Utkarsh Robotics Pvt Ltd,,,9022349408,kavya.menon341@gmail.com,gmail.com,423001,Nashik,Maharashtra,10.20.1.78,flight controller,2026-09-29,SRC-R00506
+R00507,session,Utkarsh Robotic Pvt Ltd,27PMPCL9378E1ZP,,9022349408,user6@utkarsh603.in,utkarsh603.in,422501,Nashik,Maharashtra,10.20.1.78,flight controller,2026-05-07,SRC-R00507
+R00508,session,UTKARSH ROBOTICS PVT LTD,27PMPCL9378E1ZP,,9022349408,user5@utkarsh603.in,utkarsh603.in,422901,Nashik,Maharashtra,10.20.1.78,flight controller,2026-01-23,SRC-R00508
+R00509,gst,Utkarsh Robotics Pvt Ltd,,,9022349408,accounts@utkarsh603.in,utkarsh603.in,422001,Nashik,Maharashtra,10.20.1.78,flight controller,2026-04-09,GST-27PMPCL9378E1ZP
+R00510,gst,Utkarsh Robotics Pvt Ltd,,,9022349408,accounts@utkarsh603.in,utkarsh603.in,207301,Gautam Buddha Nagar,Uttar Pradesh,10.20.1.78,flight controller,2026-08-15,GST-09PMPCL9378E2ZM
+R00511,order,Garuda UAV Systems Private Limited,27EYACN5058O1ZJ,,8512466972,accounts@garuda201.in,garuda201.in,400093,Mumbai,Maharashtra,10.20.1.79,HMI,2025-12-29,SRC-R00511
+R00512,order,Garuda UAV Systems Private Limited,27EYACN5058O1ZJ,,8512466972,accounts@garuda201.in,garuda201.in,450093,Mumbai,Maharashtra,10.20.1.79,HMI,2026-02-26,SRC-R00512
+R00513,enquiry,Garuda UAV Systems Private Limited,,,8512466972,neha.kulkarni36@gmail.com,gmail.com,408093,Mumbai,Maharashtra,10.20.1.79,proximity sensor,2026-05-21,SRC-R00513
+R00514,session,Garuda UAV Systems Private Limited,27EYACN5058O1ZJ,,8512466972,user4@garuda201.in,garuda201.in,600093,Mumbai,Maharashtra,10.20.1.79,proximity sensor,2026-03-07,SRC-R00514
+R00515,gst,Garuda UAV Systems Private Limited,27EYACN5058O1ZJ,,8512466972,accounts@garuda201.in,garuda201.in,450093,Mumbai,Maharashtra,10.20.1.79,proximity sensor,2026-04-19,GST-27EYACN5058O1ZJ
+R00516,order,Orion Manufacturing Pvt Ltd,29JCHCW8278B1ZI,,8707630434,accounts@orion530.in,orion530.in,560073,Bengaluru Urban,Karnataka,10.20.1.80,battery pack,2025-12-15,SRC-R00516
+R00517,order,Orion Manufacturing Pvt Ltd,29JCHCW8278B1ZI,,8707630434,accounts@orion530.in,orion530.in,560100,Bengaluru Urban,Karnataka,10.20.1.80,motor driver,2026-10-08,SRC-R00517
+R00518,order,Orin Manufacturing Pvt Ltd,,,8707630434,accounts@orion530.in,orion530.in,860073,Bengaluru Urban,Karnataka,10.20.1.80,wheel encoder,2026-06-22,SRC-R00518
+R00519,enquiry,Orion Manufacturing Pvt Ltd,,,8707630434,rahul.kumar648@gmail.com,gmail.com,563100,Bengaluru Urban,Karnataka,10.20.1.80,LiDAR,2026-08-10,SRC-R00519
+R00520,session,rion Manufacturing Pvt Ltd,29JCHCW8278B1ZI,,8707630434,user1@orion530.in,orion530.in,560100,Bengaluru Urban,Karnataka,10.20.1.80,motor driver,2026-03-07,SRC-R00520
+R00521,session,Orion Manfacturing Pvt Ltd,29JCHCW8278B1ZI,,8707630434,user7@orion530.in,orion530.in,560100,Bengaluru Urban,Karnataka,10.20.1.80,battery pack,2026-08-23,SRC-R00521
+R00522,gst,Orion Manufacturing Pvt Ltd,29JCHCW8278B1ZI,JCHCW8278B,8707630434,accounts@orion530.in,orion530.in,560105,Bengaluru Urban,Karnataka,10.20.1.80,LiDAR,2025-12-22,GST-29JCHCW8278B1ZI
+R00523,order,Elavya Electronics Pvt Ltd,32MBACC6414E1ZX,,8328289867,accounts@eklavya690.in,eklavya690.in,282030,Ernakulam,Kerala,10.20.1.81,hotend,2025-12-25,SRC-R00523
+R00524,session,Eklava Electronics Pvt Ltd,,,8328289867,user4@eklavya690.in,eklavya690.in,682430,Ernakulam,Kerala,10.20.1.81,hotend,2026-08-01,SRC-R00524
+R00525,session,Eklvya Electronics Pvt Ltd,32MBACC6414E1ZX,,8328289867,user9@eklavya690.in,eklavya690.in,682030,Ernakulam,Kerala,10.20.1.81,hotend,2026-05-23,SRC-R00525
+R00526,gst,Eklavya Electronics Pvt Ltd,32MBACC6414E1ZX,MBACC6414E,,accounts@eklavya690.in,eklavya690.in,687030,Ernakulam,Kerala,10.20.1.81,hotend,2026-10-01,GST-32MBACC6414E1ZX
+R00527,udyam,Elavya Electronics Pvt Ltd,32MBACC6414E1ZX,MBACC6414E,,accounts@eklavya690.in,eklavya690.in,682030,Ernakulam,Kerala,10.20.1.81,hotend,2026-10-01,SRC-R00527
+R00528,tender,Eklava Electronics Pvt Ltd,,,8328289867,accounts@eklavya690.in,eklavya690.in,682030,Ernakulam,Kerala,10.20.1.81,hotend,2026-11-22,TENDER-C081
+R00529,order,Kalpa Engineering Pvt Ltd,33FCQCD6695A1Z8,,9197056692,accounts@kalpa552.in,kalpa552.in,640021,Coimbatore,Tamil Nadu,10.20.1.82,wheel encoder,2026-10-21,SRC-R00529
+R00530,enquiry,Kala Engineering Pvt Ltd,33FCQCD6695A1Z8,,9197056692,rohan.singh664@gmail.com,gmail.com,641021,Coimbatore,Tamil Nadu,10.20.1.82,wheel encoder,2026-03-25,SRC-R00530
+R00531,session,Kalpa Engineering Pvt Ltd,33FCQCD6695A1Z8,,9197056692,user4@kalpa552.in,kalpa552.in,641021,Coimbatore,Tamil Nadu,10.20.1.82,wheel encoder,2026-10-11,SRC-R00531
+R00532,session,Kalpa Engineering Pvt Ltd,33FCQCD6695A1Z8,,9197056692,user1@kalpa552.in,kalpa552.in,641021,Coimbatore,Tamil Nadu,10.20.1.82,wheel encoder,2026-08-21,SRC-R00532
+R00533,gst,Kalpa Engineering Pvt Ltd,33FCQCD6695A1Z8,FCQCD6695A,9197056692,accounts@kalpa552.in,kalpa552.in,641021,Coimbatore,Tamil Nadu,10.20.1.82,wheel encoder,2026-06-20,GST-33FCQCD6695A1Z8
+R00534,udyam,Kalp Engineering Pvt Ltd,33FCQCD6695A1Z8,,9197056692,accounts@kalpa552.in,kalpa552.in,641021,Coimbatore,Tamil Nadu,10.20.1.82,wheel encoder,2026-07-19,SRC-R00534
+R00535,job_post,Kalpa Engineering Pvt Ltd,33FCQCD6695A1Z8,,9197056692,accounts@kalpa552.in,kalpa552.in,648021,Coimbatore,Tamil Nadu,10.20.1.82,wheel encoder,2026-06-19,SRC-R00535
+R00536,gst,Kirti Aerospace Limited,24GOYCG6297U1Z3,GOYCG6297U,9026115066,accounts@kirti881.in,kirti881.in,380001,Ahmedabad,Gujarat,10.20.16.191,motors,2026-10-22,SRC-R00536
+R00537,udyam,Kirti Aerospace Limited,24GOYCG6297U1Z3,GOYCG6297U,9026115066,accounts@kirti881.in,kirti881.in,380001,Ahmedabad,Gujarat,10.20.16.191,LiPo battery,2025-12-18,SRC-R00537
+R00538,tender,Kirti Aerospace Limited,24GOYCG6297U1Z3,,,accounts@kirti881.in,kirti881.in,280015,Ahmedabad,Gujarat,10.20.16.191,flight controller,2026-06-06,SRC-R00538
+R00539,gst,Satpura Aerospace Limited,33FMRCI6455N1Z0,FMRCI6455N,6966129673,accounts@satpura949.in,satpura949.in,600058,Chennai,Tamil Nadu,10.20.16.192,servo motor,2026-07-17,SRC-R00539
+R00540,gst,Gagan UAV Systems Private Limited,09GPICG5770O1ZT,GPICG5770O,9714920803,accounts@gagan382.in,gagan382.in,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.10,HMI,2026-05-07,SRC-R00540
+R00541,udyam,GAGAN UAV SYSTEMS PRIVATE LIMITED,09GPICG5770O1ZT,GPICG5770O,9714920803,,,205301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.10,HMI,2026-04-07,SRC-R00541
+R00542,gst,Aadhya Electronics Limited,19CMXCY4059B1Z0,,7370519044,accounts@aadhya88.in,aadhya88.in,700001,Kolkata,West Bengal,103.20.30.14,print bed,2026-02-11,SRC-R00542
+R00543,udyam,Aadhya Electronics Limited,19CMXCY4059B1Z0,CMXCY4059B,7370519044,accounts@aadhya88.in,aadhya88.in,700001,Kolkata,West Bengal,103.20.30.14,stepper motor,2026-11-09,SRC-R00543
+R00544,tender,Aadhya Elecronics Limited,19CMXCY4059B1Z0,,7370519044,accounts@aadhya88.in,aadhya88.in,700011,Kolkata,West Bengal,103.20.30.14,stepper motor,2025-12-31,SRC-R00544
+R00545,gst,Hiranya Electronics Limited,,,7571440132,accounts@hiranya671.in,hiranya671.in,226001,Lucknow,Uttar Pradesh,10.20.16.195,LiPo battery,2026-11-24,SRC-R00545
+R00546,udyam,Hiranya Electronics Limited,09QUQCH4101I1ZX,,7571440132,accounts@hiranya671.in,hiranya671.in,226001,Lucknow,Uttar Pradesh,10.20.16.195,GPS module,2026-02-28,SRC-R00546
+R00547,gst,Mitra Robotics Limited,33LFLCH7616Y1ZX,LFLCH7616Y,9308277936,,,600058,Chennai,Tamil Nadu,103.20.30.10,stepper motor,2026-02-15,SRC-R00547
+R00548,udyam,Mitra Robotics Limited,33LFLCH7616Y1ZX,LFLCH7616Y,9308277936,accounts@mitra969.in,mitra969.in,600832,Chennai,Tamil Nadu,103.20.30.10,stepper motor,2026-03-18,SRC-R00548
+R00549,gst,Krypton Electronics LLP,29QZNCO4050V1ZJ,QZNCO4050V,7360363949,accounts@krypton76.in,krypton76.in,160073,Bengaluru Urban,Karnataka,10.20.16.197,controller,2026-12-01,SRC-R00549
+R00550,gst,Vistar Aerospace Pvt Ltd,,FVXCV6154B,,accounts@vistar829.in,vistar829.in,570076,Mysuru,Karnataka,10.20.16.198,LiDAR,2026-11-20,SRC-R00550
+R00551,gst,Dakshin UAV Systems Private Limited,29JTHCB5124N1Z0,JTHCB5124N,9293499740,accounts@dakshin360.in,dakshin360.in,590101,Belagavi,Karnataka,10.20.16.199,wheel encoder,2026-07-09,SRC-R00551
+R00552,gst,Pragati Electronics LLP,33HHYCG2290Z1ZN,HHYCG2290Z,7157484398,accounts@pragati636.in,pragati636.in,608058,Chennai,Tamil Nadu,10.20.16.200,motors,2026-04-05,SRC-R00552
+R00553,udyam,Pragati Electronics LLP,33HHYCG2290Z1ZN,HHYCG2290Z,7157484398,,,600058,Chennai,Tamil Nadu,10.20.16.200,ESC,2026-02-17,SRC-R00553
+R00554,gst,Lakshya Electronics Limited,27ZKICI0535R1ZT,ZKICI0535R,9920772500,accounts@lakshya20.in,lakshya20.in,411026,Pune,Maharashtra,10.20.16.201,HMI,2026-03-23,SRC-R00554
+R00555,udyam,Lakshya Electronics imited,27ZKICI0535R1ZT,ZKICI0535R,9920772500,accounts@lakshya20.in,lakshya20.in,411026,Pune,Maharashtra,10.20.16.201,HMI,2025-12-17,SRC-R00555
+R00556,tender,Lakshya Electronics Limited,,,,accounts@lakshya20.in,lakshya20.in,311026,Pune,Maharashtra,10.20.16.201,HMI,2026-11-23,SRC-R00556
+R00557,gst,Shakti Manufacturing Private Limited,33TLOCQ2473B1ZE,,6040926685,accounts@shakti112.in,shakti112.in,900058,Chennai,Tamil Nadu,10.20.16.202,ESC,2026-06-03,SRC-R00557
+R00558,udyam,Shakti Manufacturing Private Limited,33TLOCQ2473B1ZE,TLOCQ2473B,6040926685,accounts@shakti112.in,shakti112.in,640001,Chennai,Tamil Nadu,10.20.16.202,frame,2026-09-04,SRC-R00558
+R00559,gst,Ekam Manufacturing Private Limited,32FTQCF9008P1ZT,FTQCF9008P,,accounts@ekam424.in,ekam424.in,682001,Ernakulam,Kerala,10.20.16.203,battery pack,2026-03-28,SRC-R00559
+R00560,udyam,Ekam Manufacturing Private Limited,32FTQCF9008P1ZT,FTQCF9008P,7520253255,accounts@ekam424.in,ekam424.in,682030,Ernakulam,Kerala,10.20.16.203,motor driver,2026-07-24,SRC-R00560
+R00561,gst,Bharat Robotics LLP,27SQICQ6258U1ZU,SQICQ6258U,8890732346,accounts@bharat339.in,bharat339.in,411001,Pune,Maharashtra,10.20.16.204,motors,2026-11-25,SRC-R00561
+R00562,gst,Tejas Electronics Pvt Ltd,,EEPCY2951T,,accounts@tejas70.in,tejas70.in,682030,Ernakulam,Kerala,10.20.16.205,print bed,2026-02-14,SRC-R00562
+R00563,udyam,M/s Tejas Electronics Pvt Ltd,32EEPCY2951T1Z1,EEPCY2951T,6602395592,accounts@tejas70.in,tejas70.in,682000,Ernakulam,Kerala,10.20.16.205,extruder,2026-08-30,SRC-R00563
+R00564,gst,Jupiter Robotics Limited,27NYCCH7916Q1Z7,NYCCH7916Q,7916158264,accounts@jupiter735.in,jupiter735.in,400001,Mumbai,Maharashtra,103.20.30.13,ESC,2026-04-14,SRC-R00564
+R00565,udyam,Jupiter Robotics Limited,27NYCCH7916Q1Z7,NYCCH7916Q,7916158264,accounts@jupiter735.in,jupiter735.in,400001,Mumbai,Maharashtra,103.20.30.13,ESC,2026-09-11,SRC-R00565
+R00566,gst,Narmada Robotics Private Limited,09KNTCG5139R1ZH,KNTCG5139R,6626178475,accounts@narmada943.in,narmada943.in,201301,Gautam Buddha Nagar,Uttar Pradesh,10.20.16.207,conveyor belt,2026-02-07,SRC-R00566
+R00567,gst,Tapti Robotics Pvt Ltd,32MTNCD0694Q1ZN,,6494245572,accounts@tapti128.in,tapti128.in,688030,Ernakulam,Kerala,10.20.16.208,GPS module,2026-06-27,SRC-R00567
+R00568,udyam,Tapti Robotics Pvt Ltd,,MTNCD0694Q,6494245572,accounts@tapti128.in,tapti128.in,682011,Ernakulam,Kerala,10.20.16.208,GPS module,2026-05-14,SRC-R00568
+R00569,gst,Swastik Automation Private Limited,07AUKCA5491Z1Z9,AUKCA5491Z,9676479383,accounts@swastik882.in,swastik882.in,110001,New Delhi,Delhi,10.20.16.209,conveyor belt,2026-09-06,SRC-R00569
+R00570,udyam,Swastik Automation Private Limited,,,,,,116020,New Delhi,Delhi,10.20.16.209,servo motor,2026-02-11,SRC-R00570
+R00571,gst,Eagle UAV Systems Pvt Ltd,32IZPCE9765Z1ZG,IZPCE9765Z,8348221813,accounts@eagle651.in,eagle651.in,682230,Ernakulam,Kerala,10.20.16.210,controller,2025-12-22,SRC-R00571
+R00572,gst,Anant Aerospace Pvt Ltd,09HVUCX1471Z1ZB,,9573544804,accounts@anant325.in,anant325.in,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.13,wheel encoder,2026-04-23,SRC-R00572
+R00573,udyam,Anant Aerospace Pvt Ltd,09HVUCX1471Z1ZB,HVUCX1471Z,9573544804,accounts@anant325.in,anant325.in,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.13,battery pack,2026-11-16,SRC-R00573
+R00574,tender,Anant Aerospace Pvt Ltd,09HVUCX1471Z1ZB,,9573544804,accounts@anant325.in,anant325.in,201301,Gautam Buddha Nagar,Uttar Pradesh,103.20.30.13,wheel encoder,2026-04-22,SRC-R00574
+R00575,gst,Aster Manufacturing Limited,24SEMCT3827O1Z1,SEMCT3827O,7254991712,accounts@aster308.in,aster308.in,386015,Ahmedabad,Gujarat,10.20.16.212,PLC,2026-02-01,SRC-R00575
+R00576,udyam,Aster Manufcturing Limited,24SEMCT3827O1Z1,,7254991712,accounts@aster308.in,aster308.in,380015,Ahmedabad,Gujarat,10.20.16.212,PLC,2026-06-30,SRC-R00576
+R00577,gst,Lakshya UAV Systems Pvt Ltd,36QRDCS1039Z1Z3,QRDCS1039Z,7605386830,accounts@lakshya521.in,lakshya521.in,500032,Hyderabad,Telangana,10.20.16.213,flight controller,2026-06-21,SRC-R00577
+R00578,gst,Eklavya Robotics LLP,,PFICH9186S,,accounts@eklavya198.in,eklavya198.in,411026,Pune,Maharashtra,10.20.16.214,LiPo battery,2026-09-24,SRC-R00578
+R00579,udyam,Eklavya Robotics LLP,27PFICH9186S1ZO,PFICH9186S,8500647885,accounts@eklavya198.in,eklavya198.in,411526,Pune,Maharashtra,10.20.16.214,LiPo battery,2026-03-17,SRC-R00579
+R00580,gst,Saarthi Robotics Pvt Ltd,08ALICC8629M1ZD,ALICC8629M,,accounts@saarthi774.in,saarthi774.in,302401,Jaipur,Rajasthan,103.20.30.15,LiDAR,2026-08-11,SRC-R00580
+R00581,udyam,SAARTHI ROBOTICS PVT LTD,08ALICC8629M1ZD,ALICC8629M,8446571642,,,302000,Jaipur,Rajasthan,103.20.30.15,LiDAR,2026-08-18,SRC-R00581
+R00582,gst,Om Sai Automation Private Limited,,WHJCS4369B,6762102466,accounts@omsai321.in,omsai321.in,540001,Belagavi,Karnataka,103.20.30.12,print bed,2026-11-13,SRC-R00582
+R00583,udyam,OM SAI AUTOMATION PRIVATE LIMITED,29WHJCS4369B1Z5,,6762102466,accounts@omsai321.in,omsai321.in,590001,Belagavi,Karnataka,103.20.30.12,print bed,2025-12-18,SRC-R00583
+R00584,gst,Vindhya Automation Pvt Ltd,07DBVCD7884S1Z0,DBVCD7884S,6088338013,accounts@vindhya147.in,vindhya147.in,110001,New Delhi,Delhi,10.20.16.217,proximity sensor,2026-05-21,SRC-R00584
+R00585,gst,Meridian Robotics Private Limited,27AAKCM4471Q1ZO,,9820011223,accounts@meridianrobotics.in,meridianrobotics.in,411026,Pune,Maharashtra,,motors,2026-10-11,SRC-R00585
+R00586,order,Meridian Robotics Exports LLP,,,9820011223,sales@meridianexports.in,meridianexports.in,411026,Pune,Maharashtra,,LiDAR,2026-11-05,SRC-R00586
+R00587,order,Meridian Robotics Spares Pvt Ltd,,,9820011223,sales@meridianspares.in,meridianspares.in,411026,Pune,Maharashtra,,battery pack,2026-11-28,SRC-R00587
+R00588,order,Coral Packaging Works,,,9847055310,coral@backwaterdesk.in,backwaterdesk.in,682030,Ernakulam,Kerala,,conveyor belt,2026-01-04,SRC-R00588
+R00589,order,Hyderon Flight Labs,,,9847055310,hyderon@backwaterdesk.in,backwaterdesk.in,682030,Ernakulam,Kerala,,flight controller,2026-12-01,SRC-R00589
+R00590,order,Monsoon Fabrics,,,9444071829,monsoon@marinadesk.in,marinadesk.in,600032,Chennai,Tamil Nadu,,proximity sensor,2026-02-03,SRC-R00590
+R00591,order,Quadrix Avionics,,,9444071829,quadrix@marinadesk.in,marinadesk.in,600032,Chennai,Tamil Nadu,,GPS module,2026-11-25,SRC-R00591
+R00592,gst,Tridentra Automation Private Limited,29AAHCT2093K1ZU,,9880033441,accounts@tridentra.in,tridentra.in,560058,Bengaluru Urban,Karnataka,,motors,2026-09-21,SRC-R00592
+R00593,gst,Tridentra Automation Private Limited,27AAHCT2093K1ZY,,,accounts@tridentra.in,tridentra.in,411057,Pune,Maharashtra,,motors,2026-09-26,SRC-R00593
+R00594,order,Tridentra Automation Private Limited,36AAHCT2093K1ZZ,,,,,500081,Hyderabad,Telangana,,PLC,2026-11-22,SRC-R00594
+R00595,gst,Shaktivel Robotics Private Limited,27AAMCS7710H1Z3,,9890044552,accounts@shaktivel.in,shaktivel.in,411001,Pune,Maharashtra,,motors,2026-10-21,SRC-R00595
+R00596,order,शक्तिवेल रोबोटिक्स,27AAMCS7710H1Z3,,9890044552,,,411001,Pune,Maharashtra,,wheel encoder,2026-11-15,SRC-R00596
+R00597,gst,Kaverina Engineering LLP,29AAJCK5528R1ZL,,9900055663,accounts@kaverina.in,kaverina.in,560073,Bengaluru Urban,Karnataka,,motors,2026-10-27,SRC-R00597
+R00598,order,ಕಾವೇರಿನ ಎಂಜಿನಿಯರಿಂಗ್,29AAJCK5528R1ZL,,9900055663,,,560073,Bengaluru Urban,Karnataka,,stepper motor,2026-11-20,SRC-R00598
+R00599,order,Nilgiri Conveyors Pvt Ltd,,,9442066774,,,,,,,conveyor belt,2026-11-12,SRC-R00599
+R00600,enquiry,Nilgri Conveyors Pvt Ltd,,,9442066774,nilgiri.conveyors@gmail.com,gmail.com,,,,,HMI,2026-12-04,SRC-R00600

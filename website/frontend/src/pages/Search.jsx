@@ -21,7 +21,7 @@ function Suggestions() {
     <p className="chips">
       Try{' '}
       {two.map((name) => (
-        <Link key={name} className="chip" to={`/?q=${encodeURIComponent(name)}`}>
+        <Link key={name} className="chip" to={`/search?q=${encodeURIComponent(name)}`}>
           {name}
         </Link>
       ))}
@@ -85,13 +85,13 @@ export default function Search() {
         {!q && usingMocks() && (
           <p className="chips start">
             Try
-            <Link className="chip" to="/?q=Acme%20Robotics">
+            <Link className="chip" to="/search?q=Acme%20Robotics">
               Acme Robotics
             </Link>
             <Link className="chip" to="/territory?pin=560058">
               560058
             </Link>
-            <Link className="chip" to="/?q=29AAACA">
+            <Link className="chip" to="/search?q=29AAACA">
               29AAACA
             </Link>
           </p>

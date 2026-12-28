@@ -215,7 +215,7 @@ export default function Accuracy() {
                     </>
                   ) : (
                     <td colSpan={2} className="muted">
-                      Not trained yet
+                      Not in use: see Learned in the Scoring Lab
                     </td>
                   )}
                 </tr>
