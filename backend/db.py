@@ -21,6 +21,7 @@ from pathlib import Path
 import claims
 import generator
 import metrics as m1
+import migrate
 import resolver
 from common import pin_district
 
@@ -133,6 +134,7 @@ def connect() -> sqlite3.Connection | PostgresConnection:
         for statement in SCHEMA.split(";"):
             if statement.strip():
                 con.execute(statement)
+        migrate.run(con, "postgres")
         return con
 
     if os.environ.get("VERCEL") == "1":
@@ -143,6 +145,7 @@ def connect() -> sqlite3.Connection | PostgresConnection:
     con = sqlite3.connect(folder / "proofgraph.db", check_same_thread=False)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    migrate.run(con, "sqlite")
     return con
 
 
@@ -156,15 +159,21 @@ def load_dataset(con: sqlite3.Connection | PostgresConnection, records: list[dic
     with con:
         for table in ("records", "truth", "labels", "receipts", "accounts"):
             con.execute(f"DELETE FROM {table}")
-        con.executemany(
-            f"INSERT INTO records VALUES ({', '.join('?' for _ in RECORD_COLUMNS)})",
-            [[str(r.get(c) or "") for c in RECORD_COLUMNS] for r in records],
-        )
-        con.executemany("INSERT INTO truth VALUES (?, ?)", [(t["record_id"], t["company_id"]) for t in truth])
+        insert_records(con, records)
+        con.executemany("INSERT INTO truth (record_id, company_id) VALUES (?, ?)",
+                        [(t["record_id"], t["company_id"]) for t in truth])
         old = con.execute("SELECT value FROM meta WHERE key = 'version'").fetchone()
         version = int(old["value"]) + 1 if old else 1
         for key, value in {**info, "receipt_counter": 0, "version": version}.items():
             set_meta(con, key, str(value))
+
+
+def insert_records(con, records: list[dict]) -> None:
+    """Insert rows naming every column, so new columns (tenant_id, ...) keep their defaults."""
+    con.executemany(
+        f"INSERT INTO records ({', '.join(RECORD_COLUMNS)}) VALUES ({', '.join('?' for _ in RECORD_COLUMNS)})",
+        [[str(r.get(c) or "") for c in RECORD_COLUMNS] for r in records],
+    )
 
 
 def load_csv_if_empty(con: sqlite3.Connection | PostgresConnection) -> None:
@@ -466,7 +475,8 @@ class Store:
         with self.con:
             self.con.execute("DELETE FROM accounts")
             self.con.executemany(
-                "INSERT INTO accounts VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO accounts (account_id, legal_name, district, records, identity_state, confidence,"
+                " stage, lifetime_value_inr) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 [
                     (a["account_id"], a["legal_name"], self.info[a["account_id"]]["district"],
                      len(a["records"]) + len(a["signals"]), self.info[a["account_id"]]["identity_state"],
@@ -482,7 +492,8 @@ class Store:
             key = tuple(sorted((a_id, b_id)))
             with self.con:
                 self.con.execute("DELETE FROM labels WHERE (a_id=? AND b_id=?) OR (a_id=? AND b_id=?)", (a_id, b_id, b_id, a_id))
-                self.con.execute("INSERT INTO labels VALUES (?, ?, ?, ?)", (*key, label, dt.datetime.now(IST).isoformat()))
+                self.con.execute("INSERT INTO labels (a_id, b_id, label, created_at) VALUES (?, ?, ?, ?)",
+                                 (*key, label, dt.datetime.now(IST).isoformat()))
             self.rebuild()
 
     def regenerate(self, seed: int, companies: int, noise: float, records_wanted: int | None = None) -> dict:
@@ -498,6 +509,32 @@ class Store:
                     "dataset_seed": seed, "companies": companies, "noise": noise,
                     "match_rate": self.metrics["proofgraph"]["match_rate"],
                     "false_merge_rate": self.metrics["proofgraph"]["false_merge_rate"]}
+
+    def add_records(self, records: list[dict], *, file_name: str, file_format: str, record_type: str,
+                    rows_in: int, rows_skipped: int) -> dict:
+        """Add cleaned rows from an uploaded file (see importers/). Each gets an id IMP000001...
+        and a source_id pointing at its file and line, then everything is resolved again."""
+        with self.lock:
+            n = int(meta(self.con, "import_counter", 0)) + 1
+            import_id = f"IMP-{n:04d}"
+            start = int(meta(self.con, "imported_records", 0))
+            rows = []
+            for i, rec in enumerate(records, start=1):
+                rows.append({**rec, "record_id": f"IMP{start + i:06d}", "source_id": f"{import_id}:{i}"})
+            with self.con:
+                insert_records(self.con, rows)
+                self.con.execute(
+                    "INSERT INTO imports (import_id, file_name, format, record_type, rows_in, rows_added,"
+                    " rows_skipped, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (import_id, file_name, file_format, record_type, rows_in, len(rows), rows_skipped,
+                     dt.datetime.now(IST).isoformat(timespec="seconds")))
+                set_meta(self.con, "import_counter", str(n))
+                set_meta(self.con, "imported_records", str(start + len(rows)))
+            self.rebuild()
+            return {"import_id": import_id, "record_ids": [r["record_id"] for r in rows]}
+
+    def imports(self) -> list[dict]:
+        return [dict(r) for r in self.con.execute("SELECT * FROM imports ORDER BY import_id DESC")]
 
     def next_receipt(self) -> str:
         n = int(meta(self.con, "receipt_counter", 0)) + 1

@@ -2,6 +2,33 @@
 
 Every 2-hour block of the Code Red '26 finale is one tagged release.
 
+## c02 — Import your own data
+
+**M1 (data)**
+- Sample exports in `backend/eval/samples/`: Tally sales register (CSV), IndiaMART leads (CSV),
+  customer master (Excel), made by `python -m eval.make_samples`.
+
+**M2 (matching)**
+- `ai/features.py`: one numeric feature row per record pair (GSTIN, PAN, phone, domain, name scores, PIN, age),
+  ready for the learned matcher in C3.
+
+**M3 (frontend)**
+- Import screen: drop a CSV, auto-matched columns, 10-row preview, record type, import.
+
+**M4 (backend, DevOps)**
+- `POST /api/v1/import/preview`, `POST /api/v1/import`, `GET /api/v1/imports` for CSV, Excel and Tally XML,
+  with IndiaMART and Tally presets, value cleaning and per-row skip reasons (`docs/IMPORT.md`).
+- Numbered SQL migrations for SQLite and PostgreSQL; `tenant_id` on every data table.
+- Routes in `backend/api/`, app factory, `settings.py` (+ `backend/.env`).
+
+**Integration fixes**
+- Presets for M1's two sample CSV layouts, so all three samples import with no manual mapping
+  (200 rows join the existing 550 accounts, no duplicates).
+- Import screen: columns marked "Not in this file" are no longer sent (the API rejected them);
+  added a record-type picker; reads `rows_added` / `rows_skipped` from the API.
+- `api.js` model call re-aligned with `GET /api/v1/model` (lost when the C2 `api.js` replaced C1's).
+- Removed a `sys.path` hack in `test_features.py` that failed lint (pytest already sets the path).
+
 ## c01 — Fix and foundation
 
 **M1 (data)**
