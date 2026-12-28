@@ -15,6 +15,7 @@ DEFAULT_LLM = os.environ.get("DEFAULT_LLM", "qwen2.5:3b")
 LOCAL_OLLAMA_URL = "http://localhost:11434"
 LOCAL_FALLBACK_LLM = "llama3.2:3b"
 HEALTH_TIMEOUT_SECONDS = 2.0
+CHAT_TIMEOUT_SECONDS = 180.0
 CIRCUIT_BREAKER_SECONDS = 30.0
 _CIRCUIT_LOCK = threading.Lock()
 _CIRCUIT_UNTIL: dict[str, float] = {}
@@ -45,7 +46,13 @@ def build_user_prompt(question: str, top_facts: list[dict], facts_by_id: dict[st
 
 
 def _chat_at_url(model: str, system: str, user: str, url: str) -> str:
-    timeout = httpx.Timeout(60.0, connect=2.0, read=60.0, write=60.0, pool=2.0)
+    timeout = httpx.Timeout(
+        CHAT_TIMEOUT_SECONDS,
+        connect=2.0,
+        read=CHAT_TIMEOUT_SECONDS,
+        write=CHAT_TIMEOUT_SECONDS,
+        pool=2.0,
+    )
     payload = {
         "model": model,
         "messages": [
@@ -53,14 +60,14 @@ def _chat_at_url(model: str, system: str, user: str, url: str) -> str:
             {"role": "user", "content": user},
         ],
         "stream": False,
-        "options": {"temperature": 0, "num_ctx": 4096},
+        "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 192},
     }
     try:
         with _client_factory(timeout) as client:
             response = client.post(f"{url}/api/chat", json=payload)
             response.raise_for_status()
     except httpx.TimeoutException as error:
-        raise OllamaUnavailable("Ollama chat timed out after 60 seconds.") from error
+        raise OllamaUnavailable(f"Ollama chat timed out after {CHAT_TIMEOUT_SECONDS:g} seconds.") from error
     except httpx.HTTPStatusError as error:
         raise OllamaUnavailable(
             f"Ollama chat returned HTTP {error.response.status_code}: {error.response.text[:300]}"

@@ -116,6 +116,7 @@ export default function Ask() {
   }
 
   const top = data?.fused_top8?.[0];
+  const alpha = 0.3;
   const factsById = Object.fromEntries(
     [...(data?.keyword_hits || []), ...(data?.vector_hits || []), ...(data?.fused_top8 || [])].map((fact) => [fact.fact_id, fact]),
   );
@@ -174,7 +175,9 @@ export default function Ask() {
         <code>s(d) = alpha*cos_hat + (1-alpha)*bm25_hat</code>
         <code>
           {top
-            ? `0.6 × ${Number(top.cosine_scaled ?? 0).toFixed(3)} + 0.4 × ${Number(top.bm25_scaled ?? 0).toFixed(3)} = ${Number(top.fused_scaled ?? 0).toFixed(3)}`
+            ? data?.mode === 'keyword_only'
+              ? `BM25 score = ${Number(top.bm25_scaled ?? 0).toFixed(3)}`
+              : `${alpha.toFixed(1)} × ${Number(top.cosine_scaled ?? 0).toFixed(3)} + ${(1 - alpha).toFixed(1)} × ${Number(top.bm25_scaled ?? 0).toFixed(3)} = ${Number(top.fused_scaled ?? 0).toFixed(3)}`
             : 'Run a search to show the top result’s score.'}
         </code>
       </div>

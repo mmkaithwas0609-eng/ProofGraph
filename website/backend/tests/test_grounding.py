@@ -138,6 +138,7 @@ def test_evaluate_reports_offline_status_and_metric_shapes(monkeypatch):
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
     matching_fact = {**FACT, "id": questions[0]["gold_fact_ids"][0]}
     monkeypatch.setattr(evaluator, "get_facts", lambda: [matching_fact])
+    monkeypatch.setattr(evaluator, "embed_texts", lambda *args, **kwargs: {})
     monkeypatch.setattr(
         evaluator,
         "hybrid",
@@ -153,6 +154,12 @@ def test_evaluate_reports_offline_status_and_metric_shapes(monkeypatch):
     assert result["answer_accuracy"] == "0 of 30"
     assert result["hit@8"] == pytest.approx(1 / 30)
     assert result["ollama_offline"] is True
+    assert result["processed"] == 30
+    assert result["completed"] == 0
+    assert result["chat_attempted"] == 30
+    assert result["complete"] is False
+    assert result["groundedness"] is None
+    assert len(result["errors"]) == 30
 
 
 def test_chat_sends_non_streaming_deterministic_local_request(monkeypatch):
@@ -160,6 +167,7 @@ def test_chat_sends_non_streaming_deterministic_local_request(monkeypatch):
     from ai import llm
 
     requests = []
+    timeouts = []
 
     def handler(request):
         requests.append((request.url.path, json.loads(request.content)))
@@ -167,16 +175,22 @@ def test_chat_sends_non_streaming_deterministic_local_request(monkeypatch):
 
     original_client = httpx.Client
     monkeypatch.setattr(llm, "_ollama_url", lambda: "http://localhost:11434")
+
+    def mock_client(timeout):
+        timeouts.append(timeout)
+        return original_client(transport=httpx.MockTransport(handler), timeout=timeout)
+
     monkeypatch.setattr(
         llm.httpx,
         "Client",
-        lambda timeout: original_client(transport=httpx.MockTransport(handler), timeout=timeout),
+        mock_client,
     )
     assert chat("local-model", "system text", "user text") == "grounded answer"
     path, body = requests[0]
     assert path == "/api/chat"
     assert body["stream"] is False
-    assert body["options"] == {"temperature": 0, "num_ctx": 4096}
+    assert body["options"] == {"temperature": 0, "num_ctx": 4096, "num_predict": 192}
+    assert timeouts[0].read == 180
     assert body["messages"] == [
         {"role": "system", "content": "system text"},
         {"role": "user", "content": "user text"},

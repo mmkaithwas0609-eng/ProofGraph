@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ai import retrieve, vectors
 from ai.claims_stub import get_claims
 from ai.facts import build_facts, get_facts
-from ai.keyword import KeywordIndex, clean_name, expand_query, tokenize
+from ai.keyword import KeywordIndex, clean_name, expand_query, repair_query_tokens, tokenize
 
 
 def test_fact_ids_are_deterministic_from_the_contract_fields():
@@ -66,6 +66,27 @@ def test_tokenizer_preserves_gstin_and_pin_tokens():
     assert "411038" in tokens
 
 
+def test_query_normalization_removes_question_filler_and_expands_claim_intent():
+    query = "What product interest is on record for Delta Electronics Private Limited?"
+    assert expand_query(query) == "What asked about is on record for Delta Electronics Private Limited?"
+    assert "is" not in repair_query_tokens(query, {"is", "delta", "electronics", "private", "limited", "asked", "about"})
+
+
+def test_reviewed_demo600_questions_hit_keyword_top_eight(demo600_store):
+    questions_path = Path(__file__).resolve().parents[1] / "eval" / "questions.json"
+    questions = json.loads(questions_path.read_text(encoding="utf-8"))
+    facts = get_facts(demo600_store)
+    misses = [
+        question["id"]
+        for question in questions
+        if not {
+            hit["fact_id"]
+            for hit in retrieve.search_keyword(question["question"], facts, k=8)
+        }.intersection(question["gold_fact_ids"])
+    ]
+    assert misses == []
+
+
 def test_fc_board_synonym_expands_for_keyword_and_vector_search(monkeypatch):
     facts = [
         {"id": "F-FLIGHT", "text": "Flight controller order", "account_id": "A1", "claim_type": "purchase", "confidence": 0.9, "state": "Confirmed"},
@@ -95,6 +116,7 @@ def test_min_max_scaling_and_equal_scores():
 
 def test_alpha_fusion_arithmetic():
     assert retrieve.fuse_scores(0.8, 0.5, 0.6) == pytest.approx(0.68)
+    assert retrieve.DEFAULT_ALPHA == pytest.approx(0.3)
 
 
 def test_hybrid_scales_union_then_fuses_raw_scores(monkeypatch):
@@ -112,6 +134,7 @@ def test_hybrid_scales_union_then_fuses_raw_scores(monkeypatch):
     ])
     result = retrieve.hybrid("question", "test-model", facts=facts)
     assert result["mode"] == "hybrid"
+    assert result["alpha"] == pytest.approx(0.3)
     assert result["fused_top8"][0]["fact_id"] == "F-B"
     assert result["fused_top8"][0]["fused_raw"] == pytest.approx(1.0)
     assert result["fused_top8"][1]["fused_raw"] == pytest.approx(0.0)

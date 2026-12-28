@@ -39,7 +39,7 @@ describe('Ask retrieval page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
     await screen.findByText('Demo data');
     fireEvent.click(screen.getByRole('button', { name: 'Show the formula' }));
-    await waitFor(() => expect(screen.getByText('0.6 × 1.000 + 0.4 × 1.000 = 1.000')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('0.3 × 1.000 + 0.7 × 1.000 = 1.000')).toBeTruthy());
   });
 
   it('uses the saved demo response when the live backend is unavailable', async () => {

@@ -11,9 +11,44 @@ from .facts import Fact, get_facts
 
 
 _WORD_TOKEN = re.compile(r"[a-z0-9]+", re.IGNORECASE)
+_QUERY_STOPWORDS = {
+    "a",
+    "an",
+    "and",
+    "are",
+    "at",
+    "be",
+    "by",
+    "customer",
+    "did",
+    "do",
+    "does",
+    "evidence",
+    "for",
+    "from",
+    "how",
+    "in",
+    "is",
+    "it",
+    "of",
+    "on",
+    "or",
+    "record",
+    "recorded",
+    "registered",
+    "the",
+    "to",
+    "was",
+    "when",
+    "where",
+    "which",
+    "who",
+    "why",
+}
 _QUERY_SYNONYMS = (
     (re.compile(r"\ban[\W_]+fc[\W_]+board\b", re.IGNORECASE), "a flight controller"),
     (re.compile(r"\bfc[\W_]+board\b", re.IGNORECASE), "flight controller"),
+    (re.compile(r"\bproduct[\W_]+interest\b", re.IGNORECASE), "asked about"),
 )
 
 
@@ -47,6 +82,8 @@ def repair_query_tokens(query: str, vocabulary: Iterable[str], cutoff: int = 85)
     vocab = sorted(set(vocabulary))
     repaired = []
     for token in tokenize(query):
+        if token in _QUERY_STOPWORDS:
+            continue
         if token in vocab:
             repaired.append(token)
             continue

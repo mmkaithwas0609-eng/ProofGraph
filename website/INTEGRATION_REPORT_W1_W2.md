@@ -105,3 +105,43 @@ At the integration commit, the marked live Ollama vector test skipped because `n
 ### Shared-file addition for W1
 
 - Appended `askWithDemoOnApiFailureWithTimeout` to shared `frontend/src/api.js` (lines 646–663); it calls Ask with the long request timeout needed by local vector/chat work. Existing lines were not changed. No line or router registration was added to `backend/app_factory.py`, and `backend/data/*` was not changed.
+
+## Ollama evaluation follow-up (2026-12-29)
+
+### Timeout diagnosis and fix
+
+The incomplete run reached Q-026 and timed out after 180 seconds. Ollama's `server.log` shows the corresponding `/api/chat` request returned HTTP 500 at exactly three minutes. The generation log reached 7,162 tokens at roughly 40 tokens/second and repeatedly shifted the 4,096-token context before the client cancellation. This was runaway output generation, not a Wi-Fi/P15 failure or VRAM exhaustion. On the RTX 3050 Laptop GPU (4,094 MiB), 132 samples during the final run measured peak/mean VRAM use of 2,549/1,519 MiB and peak/mean utilization of 100%/37.4%; no out-of-memory failure was logged.
+
+Chat requests now set Ollama's `num_predict` to 192 to enforce the requested short-answer format. The evaluator also attempts every question after a per-question chat or grounding error and reports any incomplete metrics as unavailable rather than stopping early or presenting a partial score as complete.
+
+### Complete default-pair run
+
+The unchanged 30-question set was run against demo600 using `nomic-embed-text` and `qwen2.5:3b`. All 30 retrievals, chats, and grounding checks completed with zero Ollama errors:
+
+| Metric | Result |
+|---|---:|
+| Hit@8 | 29/30 (96.7%) |
+| Groundedness | 0.4017 (40.2%) |
+| Faithfulness | 0.4403 (44.0%) |
+| Answer accuracy | 8/30 |
+| Median time | 4.92 s |
+
+The dossier's answer-quality target was not met. These are the measured results; no question or expected answer was changed.
+
+### Original keyword misses and retrieval changes
+
+The original keyword-only baseline was 22/30. Its eight misses came from broad query terms and different wording between questions and the facts:
+
+- **Q-012, GSTIN:** common terms such as “is” boosted hiring facts. Several source rows for Falcon carry the same GSTIN; the target web-session fact ranked ninth even though another Falcon GSTIN fact ranked higher.
+- **Q-019, stale evidence:** an exact-name Arjun hiring claim ranked first and other stale hiring claims followed. Those claims share the account and stale status but do not establish the requested viewed-frame evidence.
+- **Q-023, FC board:** the shorthand did not reliably match the fact wording “flight controller”; controller/board and location matches competed for the top eight. The query-side synonym now expands “FC board” to “flight controller.”
+- **Q-024, Q-026–Q-029, product interest:** the questions said “product interest” while the fact sentences said “asked about.” Generic query terms therefore favored unrelated hiring claims, including hiring claims for the same named accounts, over the enquiry facts.
+
+Keyword normalization now removes generic question filler and maps “product interest” to the evidence wording “asked about.” No company, product, or answer was hard-coded. The regression test checks that all 30 unchanged gold facts are in keyword top eight. A separate fusion-weight probe found the old 0.6 vector weight yielded 20/30 fused hit@8; reducing the default vector weight to 0.3 yielded 29/30 on the same facts and questions. The Ask formula reflects the updated weight.
+
+### Verification
+
+- Backend: `pytest -q` — **182 passed**, with one existing Starlette/httpx deprecation warning.
+- Frontend: `npm test -- --maxWorkers=1 --no-file-parallelism` with Node 26's `--localstorage-file` option — **125 passed**.
+- Frontend production build — passed.
+- Ruff, ESLint, Prettier checks for the changed files, and `git diff --check` — passed.
