@@ -1,0 +1,71 @@
+{
+  "_note": "A2 - saved sample alerts. Used in Demo data mode, when no server is reachable. Same shape as the live API.",
+  "alerts": [
+    {
+      "id": "AL-0001",
+      "account_id": "A_0042",
+      "account_name": "Acme Robotics Private Limited",
+      "record_ids": ["R00412", "R00419"],
+      "records": [
+        {
+          "record_id": "R00412",
+          "type": "order",
+          "name": "Acme Robotics Pvt Ltd",
+          "phone": "9845012345",
+          "gstin": "29AAACA1234B1Z5",
+          "pin": "560058"
+        },
+        { "record_id": "R00419", "type": "enquiry", "name": "Acme Builders", "phone": "9845012345", "gstin": "", "pin": "560073" }
+      ],
+      "reason": "These two records share only a phone number, and the names are very different (Acme Robotics vs Acme Builders).",
+      "probability": 0.62,
+      "severity": "high",
+      "suggested_action": "split",
+      "created_at": "2026-12-28T13:40:00+05:30"
+    },
+    {
+      "id": "AL-0002",
+      "account_id": "A_0107",
+      "account_name": "Shree Ganesh Electronics",
+      "record_ids": ["R00233", "R00251"],
+      "records": [
+        {
+          "record_id": "R00233",
+          "type": "gst",
+          "name": "Shree Ganesh Electronics",
+          "phone": "9900011122",
+          "gstin": "29AABCS1429B1Z2",
+          "pin": "560002"
+        },
+        { "record_id": "R00251", "type": "order", "name": "Sri Ganesh Electricals", "phone": "9900011122", "gstin": "", "pin": "560002" }
+      ],
+      "reason": "The learned model doubts this phone-only link (0.41) while the rules merged it.",
+      "probability": 0.41,
+      "severity": "medium",
+      "suggested_action": "split",
+      "created_at": "2026-12-28T13:52:00+05:30"
+    }
+  ],
+  "live_demo_alert": {
+    "id": "AL-DEMO-LIVE",
+    "account_id": "A_0311",
+    "account_name": "Deccan Drone Works LLP",
+    "record_ids": ["R00590", "IMP000003"],
+    "records": [
+      {
+        "record_id": "R00590",
+        "type": "order",
+        "name": "Deccan Drone Works LLP",
+        "phone": "9811122233",
+        "gstin": "29AAKFD4471M1Z8",
+        "pin": "560073"
+      },
+      { "record_id": "IMP000003", "type": "order", "name": "Deccan Agro Traders", "phone": "9811122233", "gstin": "", "pin": "560100" }
+    ],
+    "reason": "A new upload joined a record from another company through a reassigned mobile number.",
+    "probability": 0.55,
+    "severity": "high",
+    "suggested_action": "split",
+    "created_at": "2026-12-28T14:05:00+05:30"
+  }
+}

@@ -1,0 +1,270 @@
+/* ProofGraph rep app: design tokens and building blocks.
+   The look is a field ledger: cool paper, blue-black ink, and confidence shown as ink stamps.
+   Fonts ship inside the app (see main.jsx), so the APK looks the same offline. */
+:root {
+  --paper: #f1f3f7; /* the page */
+  --sheet: #ffffff; /* a ledger sheet sitting on the page */
+  --ink: #1a1e3a; /* blue-black office ink */
+  --ink-2: #4a5170; /* secondary text */
+  --ink-3: #737a94; /* hints and captions */
+  --rule: #dde1ea; /* ruled lines */
+  --violet: #4a3ab8; /* stamp-pad violet: every action */
+  --violet-soft: #ebe8fb;
+  --on-violet: #ffffff;
+  --good: #1d7a4c; /* Confirmed */
+  --warn: #a8650f; /* Probable */
+  --bad: #b8322a; /* wrong merge, errors */
+  --grey: #6b7186; /* Unknown, Stale */
+
+  --display: 'Bricolage Grotesque Variable', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, sans-serif;
+  --body: 'Figtree Variable', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* GSTINs, PANs, phones and record IDs: Atkinson Hyperlegible keeps 0/O and 1/I apart */
+  --ids: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --r-sheet: 18px;
+  --r-control: 12px;
+  --tap: 48px;
+  --shadow: 0 1px 0 rgb(26 30 58 / 4%), 0 6px 18px -10px rgb(26 30 58 / 22%);
+
+  /* the old names, kept so older screens still read them */
+  --bg: var(--paper);
+  --card: var(--sheet);
+  --muted: var(--ink-2);
+  --line: var(--rule);
+  --brand: var(--violet);
+  --brand-ink: var(--on-violet);
+
+  color-scheme: light dark;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12142a;
+    --sheet: #1b1e38;
+    --ink: #eceefa;
+    --ink-2: #b7bbd4;
+    --ink-3: #8e93b0;
+    --rule: #2e3254;
+    --violet: #9d90ff;
+    --violet-soft: #2a2852;
+    --on-violet: #14122e;
+    --good: #5fd39a;
+    --warn: #f2b45c;
+    --bad: #ff8a7f;
+    --grey: #9da2bb;
+    --shadow: 0 1px 0 rgb(0 0 0 / 25%);
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  background: var(--paper);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  color: var(--ink);
+  text-wrap: balance;
+}
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.1;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  margin: 4px 0 8px;
+}
+h2 {
+  font-size: 1.1rem;
+  line-height: 1.25;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+p {
+  margin: 0 0 10px;
+}
+small,
+.muted {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.lede {
+  color: var(--ink-2);
+  font-size: 1rem;
+  max-width: 34ch;
+  margin-bottom: 18px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+a {
+  color: var(--violet);
+}
+
+/* Buttons: one shape for every action. Filled = the main thing to do, outlined = the other choice. */
+.btn,
+.primary-button,
+.secondary-button {
+  min-height: var(--tap);
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid var(--violet);
+  border-radius: var(--r-control);
+  font: inherit;
+  font-weight: 700;
+  background: var(--violet);
+  color: var(--on-violet);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    background-color 0.15s ease;
+}
+.btn:active:not(:disabled),
+.primary-button:active,
+.secondary-button:active {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.btn-plain,
+.secondary-button {
+  background: transparent;
+  color: var(--violet);
+}
+.btn-wide,
+.full-button {
+  width: 100%;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Form fields */
+.field {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0;
+  font-weight: 700;
+}
+.field input,
+.field select {
+  min-height: 52px;
+  padding: 0 14px;
+  font: inherit;
+  font-weight: 400;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--r-control);
+  background: var(--sheet);
+  color: var(--ink);
+}
+.field input:focus,
+.field select:focus {
+  border-color: var(--violet);
+  outline: none;
+}
+.field small {
+  font-weight: 400;
+}
+.toggle {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 64px;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+.toggle input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: var(--violet);
+}
+.toggle span {
+  display: grid;
+  gap: 2px;
+}
+
+/* Messages */
+.note,
+.notice {
+  padding: 12px 14px;
+  border-radius: var(--r-control);
+  background: var(--violet-soft);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+.note-bad,
+.notice {
+  background: color-mix(in srgb, var(--bad) 11%, var(--sheet));
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--bad) 30%, transparent);
+}
+.empty {
+  padding: 22px 18px;
+  text-align: center;
+  color: var(--ink-2);
+  background: var(--sheet);
+  border: 1.5px dashed var(--rule);
+  border-radius: var(--r-sheet);
+}
+.empty strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.footnote {
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  text-align: center;
+  margin: 22px 0 0;
+}
+
+/* Keyboard focus is always visible */
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.id {
+  font-family: var(--ids);
+  letter-spacing: 0.01em;
+}

@@ -1,0 +1,10 @@
+# Ruff = a fast Python linter. CI runs: ruff check .
+target-version = "py311"
+line-length = 130
+
+[lint]
+# E4/E7/E9 = real errors (bad imports, syntax), F = pyflakes (unused names, undefined names).
+select = ["E4", "E7", "E9", "F"]
+# E731 (lambda assigned to a name) and E741 (variable called l) are style choices in existing code.
+ignore = ["E731", "E741"]
+

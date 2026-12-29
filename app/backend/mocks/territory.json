@@ -1,0 +1,81 @@
+{
+  "filter": {
+    "pin": "560058",
+    "district": "Bengaluru Urban",
+    "build": null
+  },
+  "accounts": [
+    {
+      "account_id": "A_242",
+      "name": "Swastik Robotics LLP",
+      "score": 41952.6,
+      "lifetime_value_inr": 224000,
+      "last_order_days": 145.0,
+      "stage": "Repeat due",
+      "top_gap": "Conveyor belt"
+    },
+    {
+      "account_id": "A_254",
+      "name": "Chetak UAV Systems Limited",
+      "score": 30615.8,
+      "lifetime_value_inr": 42800,
+      "last_order_days": 29.0,
+      "stage": "Active buyer",
+      "top_gap": "Chassis"
+    },
+    {
+      "account_id": "A_316",
+      "name": "Shivalik UAV Systems Limited",
+      "score": 22961.9,
+      "lifetime_value_inr": 32100,
+      "last_order_days": 29.0,
+      "stage": "Active buyer",
+      "top_gap": "Printer frame"
+    },
+    {
+      "account_id": "A_291",
+      "name": "Yamuna Aerospace Private Limited",
+      "score": 17479.9,
+      "lifetime_value_inr": 45600,
+      "last_order_days": 83.0,
+      "stage": "Repeat due",
+      "top_gap": "PLC controller"
+    },
+    {
+      "account_id": "A_261",
+      "name": "Kesari UAV Systems LLP",
+      "score": 15434.0,
+      "lifetime_value_inr": 49000,
+      "last_order_days": 100.0,
+      "stage": "Tendering",
+      "top_gap": "Chassis"
+    },
+    {
+      "account_id": "A_276",
+      "name": "Udaan Robotics Pvt Ltd",
+      "score": 11355.8,
+      "lifetime_value_inr": 25200,
+      "last_order_days": 69.0,
+      "stage": "Repeat due",
+      "top_gap": "Frame"
+    },
+    {
+      "account_id": "A_006",
+      "name": "Helios Robotics Private Limited",
+      "score": 9503.4,
+      "lifetime_value_inr": 11700,
+      "last_order_days": 18.0,
+      "stage": "Active buyer",
+      "top_gap": "Frame"
+    },
+    {
+      "account_id": "A_228",
+      "name": "Hiranya Electronics Private Limited",
+      "score": 5182.2,
+      "lifetime_value_inr": 30000,
+      "last_order_days": 152.0,
+      "stage": "Repeat due",
+      "top_gap": "Frame"
+    }
+  ]
+}

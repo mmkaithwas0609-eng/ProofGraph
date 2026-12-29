@@ -1,0 +1,2662 @@
+{
+  "created_before_fixes": true,
+  "metrics": {
+    "questions": 30,
+    "completed": 30,
+    "hit_at_8": 0.9666666666666667,
+    "groundedness": 0.40166666666666667,
+    "faithfulness": 0.44029591977596283,
+    "accuracy_count": 8,
+    "accuracy": 0.26666666666666666,
+    "median_seconds": 4.939321746677161,
+    "vector_model": "nomic-embed-text",
+    "llm": "qwen2.5:3b",
+    "errors": []
+  },
+  "rows": [
+    {
+      "question_id": "Q-001",
+      "question": "Who bought ESC in Delhi?",
+      "expected_answer": [
+        {
+          "fact_id": "F-06285b3d",
+          "text": "Kesari Electronics LLP bought ESC, order 58 days ago, confidence 0.86, state Confirmed; Delhi, PIN 110320; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "ESC"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Kesari Electronics LLP",
+        "ESC"
+      ],
+      "gold_fact_ids": [
+        "F-06285b3d"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-06285b3d"
+      ],
+      "sent_fact_ids": [
+        "F-06285b3d",
+        "F-12f18d40",
+        "F-4202c1d0",
+        "F-dad882ba",
+        "F-0ec6cb83",
+        "F-322475f1",
+        "F-ee1c6108",
+        "F-64420a9f"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-06285b3d], [F-12f18d40], [F-4202c1d0], [F-dad882ba], [F-0ec6cb83], [F-322475f1]",
+      "llm_eval_count": 75,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-06285b3d], [F-12f18d40], [F-4202c1d0], [F-dad882ba], [F-0ec6cb83], [F-322475f1]",
+          "fact_ids": [
+            "F-06285b3d",
+            "F-12f18d40",
+            "F-4202c1d0",
+            "F-dad882ba",
+            "F-0ec6cb83",
+            "F-322475f1"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.4582958221435547
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Kesari Electronics LLP",
+          "ESC"
+        ]
+      },
+      "seconds": 16.5307308965479,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold fact being sent."
+    },
+    {
+      "question_id": "Q-002",
+      "question": "Who bought frame in Mysuru?",
+      "expected_answer": [
+        {
+          "fact_id": "F-1307829f",
+          "text": "Indus Aerospace Private Limited bought frame, order 81 days ago, confidence 0.91, state Confirmed; Mysuru, PIN 570016; GSTIN 29NLKCQ9994M1Z2; related product claims frame.",
+          "expected_terms": [
+            "Indus Aerospace Private Limited",
+            "frame"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Indus Aerospace Private Limited",
+        "frame"
+      ],
+      "gold_fact_ids": [
+        "F-1307829f"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-1307829f"
+      ],
+      "sent_fact_ids": [
+        "F-1307829f",
+        "F-6ea7a3d6",
+        "F-dcea6b3e",
+        "F-33b379fe",
+        "F-17526251",
+        "F-c511acf8",
+        "F-2d98db70",
+        "F-0da9fdb8"
+      ],
+      "raw_llm_answer": "[F-1307829f] and [F-17526251] indicate Indus Aerospace Private Limited bought frame in Mysuru [F-1307829f], [F-6ea7a3d6], [F-dcea6b3e], [F-33b379fe], [F-17526251], [F-c511acf8], [F-2d98db70], [F-0da9fdb8].",
+      "llm_eval_count": 121,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-1307829f] and [F-17526251] indicate Indus Aerospace Private Limited bought frame in Mysuru [F-1307829f], [F-6ea7a3d6], [F-dcea6b3e], [F-33b379fe], [F-17526251], [F-c511acf8], [F-2d98db70], [F-0da9fdb8].",
+          "fact_ids": [
+            "F-1307829f",
+            "F-17526251",
+            "F-6ea7a3d6",
+            "F-dcea6b3e",
+            "F-33b379fe",
+            "F-c511acf8",
+            "F-2d98db70",
+            "F-0da9fdb8"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.837236762046814
+        }
+      ],
+      "final_answer": "[F-1307829f] and [F-17526251] indicate Indus Aerospace Private Limited bought frame in Mysuru [F-1307829f], [F-6ea7a3d6], [F-dcea6b3e], [F-33b379fe], [F-17526251], [F-c511acf8], [F-2d98db70], [F-0da9fdb8].",
+      "groundedness": 1.0,
+      "faithfulness": 0.837236762046814,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": true,
+        "gold_citations_in_kept_sentences": [
+          "F-1307829f"
+        ],
+        "missing_expected_terms": []
+      },
+      "seconds": 6.520858896698337,
+      "error": null,
+      "primary_cause": null,
+      "cause_detail": null
+    },
+    {
+      "question_id": "Q-003",
+      "question": "Who bought PLC in Ahmedabad?",
+      "expected_answer": [
+        {
+          "fact_id": "F-1fa1a2e2",
+          "text": "Falcon Manufacturing LLP bought PLC, order 53 days ago, confidence 0.99, state Confirmed; Ahmedabad, PIN 380015; GSTIN 24RJACV2631Q1Z5; related product claims PLC.",
+          "expected_terms": [
+            "Falcon Manufacturing LLP",
+            "PLC"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Falcon Manufacturing LLP",
+        "PLC"
+      ],
+      "gold_fact_ids": [
+        "F-1fa1a2e2"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-1fa1a2e2"
+      ],
+      "sent_fact_ids": [
+        "F-609c4572",
+        "F-1fa1a2e2",
+        "F-ce54704f",
+        "F-c498ba16",
+        "F-3462ae69",
+        "F-4b8b421f",
+        "F-d7a589af",
+        "F-b56aa935"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-609c4572], [F-1fa1a2e2], [F-ce54704f]",
+      "llm_eval_count": 41,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-609c4572], [F-1fa1a2e2], [F-ce54704f]",
+          "fact_ids": [
+            "F-609c4572",
+            "F-1fa1a2e2",
+            "F-ce54704f"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.4671348035335541
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Falcon Manufacturing LLP",
+          "PLC"
+        ]
+      },
+      "seconds": 4.393900096684229,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold fact being sent."
+    },
+    {
+      "question_id": "Q-004",
+      "question": "Who bought conveyor belt in Nashik?",
+      "expected_answer": [
+        {
+          "fact_id": "F-32b2caea",
+          "text": "Orion Aerospace Private Limited bought conveyor belt, order 89 days ago, confidence 0.98, state Confirmed; Nashik, PIN 422001; GSTIN 27CDICN3282Y1Z2; related product claims conveyor belt.",
+          "expected_terms": [
+            "Orion Aerospace Private Limited",
+            "conveyor belt"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Orion Aerospace Private Limited",
+        "conveyor belt"
+      ],
+      "gold_fact_ids": [
+        "F-32b2caea"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-32b2caea"
+      ],
+      "sent_fact_ids": [
+        "F-8ebfbddd",
+        "F-ca6ef9ec",
+        "F-32b2caea",
+        "F-8b8212e7",
+        "F-3ca45344",
+        "F-da666ee1",
+        "F-fcc343e0",
+        "F-62a382b0"
+      ],
+      "raw_llm_answer": "[F-8ebfbddd] [F-ca6ef9ec] [F-32b2caea] Orion Aerospace Private Limited bought conveyor belt in Nashik, PIN 422001. [F-8b8212e7] Nilgri Conveyors Pvt Ltd bought conveyor belt in HMI. [F-da666ee1] Hyderon Flight Labs bought conveyor belt in Kochi, PIN 682030. [F-fcc343e0] [F-62a382b0] Orion Aerospace Private Limited viewed conveyor belt in Nashik, PIN 462001. Not enough evidence in the records for who bought conveyor belt in Nashik.",
+      "llm_eval_count": 160,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-8ebfbddd] [F-ca6ef9ec] [F-32b2caea] Orion Aerospace Private Limited bought conveyor belt in Nashik, PIN 422001.",
+          "fact_ids": [
+            "F-8ebfbddd",
+            "F-ca6ef9ec",
+            "F-32b2caea"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.8836609125137329
+        },
+        {
+          "text": "[F-8b8212e7] Nilgri Conveyors Pvt Ltd bought conveyor belt in HMI.",
+          "fact_ids": [
+            "F-8b8212e7"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.8832698464393616
+        },
+        {
+          "text": "[F-da666ee1] Hyderon Flight Labs bought conveyor belt in Kochi, PIN 682030.",
+          "fact_ids": [
+            "F-da666ee1"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.8698248863220215
+        },
+        {
+          "text": "[F-fcc343e0] [F-62a382b0] Orion Aerospace Private Limited viewed conveyor belt in Nashik, PIN 462001.",
+          "fact_ids": [
+            "F-fcc343e0",
+            "F-62a382b0"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.8407096266746521
+        },
+        {
+          "text": "Not enough evidence in the records for who bought conveyor belt in Nashik.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        }
+      ],
+      "final_answer": "[F-8ebfbddd] [F-ca6ef9ec] [F-32b2caea] Orion Aerospace Private Limited bought conveyor belt in Nashik, PIN 422001. [F-8b8212e7] Nilgri Conveyors Pvt Ltd bought conveyor belt in HMI. [F-da666ee1] Hyderon Flight Labs bought conveyor belt in Kochi, PIN 682030. [F-fcc343e0] [F-62a382b0] Orion Aerospace Private Limited viewed conveyor belt in Nashik, PIN 462001.",
+      "groundedness": 0.8,
+      "faithfulness": 0.869366317987442,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": true,
+        "gold_citations_in_kept_sentences": [
+          "F-32b2caea"
+        ],
+        "missing_expected_terms": []
+      },
+      "seconds": 7.488366596668493,
+      "error": null,
+      "primary_cause": null,
+      "cause_detail": null
+    },
+    {
+      "question_id": "Q-005",
+      "question": "Who bought proximity sensor in Delhi?",
+      "expected_answer": [
+        {
+          "fact_id": "F-400bc3cb",
+          "text": "Prithvi Aerospace LLP bought proximity sensor, order 17 days ago, confidence 0.89, state Confirmed; Delhi, PIN 110001; GSTIN 07YWKCT4601P1Z0, 24YWKCT4601P2Z3; related product claims proximity sensor.",
+          "expected_terms": [
+            "Prithvi Aerospace LLP",
+            "proximity sensor"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Prithvi Aerospace LLP",
+        "proximity sensor"
+      ],
+      "gold_fact_ids": [
+        "F-400bc3cb"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-400bc3cb"
+      ],
+      "sent_fact_ids": [
+        "F-400bc3cb",
+        "F-d66d33a4",
+        "F-114773ec",
+        "F-9580b4f3",
+        "F-caacfe4b",
+        "F-b5474135",
+        "F-05e5322a",
+        "F-806fc51a"
+      ],
+      "raw_llm_answer": "[F-400bc3cb] Prithvi Aerospace LLP bought proximity sensor in Delhi. [F-9580b4f3] Prithvi Aerospace LLP asked about proximity sensor in Delhi.",
+      "llm_eval_count": 45,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-400bc3cb] Prithvi Aerospace LLP bought proximity sensor in Delhi.",
+          "fact_ids": [
+            "F-400bc3cb"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.8857303857803345
+        },
+        {
+          "text": "[F-9580b4f3] Prithvi Aerospace LLP asked about proximity sensor in Delhi.",
+          "fact_ids": [
+            "F-9580b4f3"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.8753360509872437
+        }
+      ],
+      "final_answer": "[F-400bc3cb] Prithvi Aerospace LLP bought proximity sensor in Delhi. [F-9580b4f3] Prithvi Aerospace LLP asked about proximity sensor in Delhi.",
+      "groundedness": 1.0,
+      "faithfulness": 0.8805332183837891,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": true,
+        "gold_citations_in_kept_sentences": [
+          "F-400bc3cb"
+        ],
+        "missing_expected_terms": []
+      },
+      "seconds": 4.750294396572281,
+      "error": null,
+      "primary_cause": null,
+      "cause_detail": null
+    },
+    {
+      "question_id": "Q-006",
+      "question": "Who bought flight controller in Hyderabad?",
+      "expected_answer": [
+        {
+          "fact_id": "F-4924e426",
+          "text": "Param UAV Systems Pvt Ltd bought flight controller, order 69 days ago, confidence 0.95, state Confirmed; Hyderabad, PIN 500091; GSTIN 36XBLCK7203E1ZY; related product claims flight controller.",
+          "expected_terms": [
+            "Param UAV Systems Pvt Ltd",
+            "flight controller"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Param UAV Systems Pvt Ltd",
+        "flight controller"
+      ],
+      "gold_fact_ids": [
+        "F-4924e426"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-4924e426"
+      ],
+      "sent_fact_ids": [
+        "F-4924e426",
+        "F-beb48d4e",
+        "F-ff32107d",
+        "F-5ee6b9ac",
+        "F-ba6fb9b6",
+        "F-3803800f",
+        "F-49531a6d",
+        "F-a4b2057a"
+      ],
+      "raw_llm_answer": "[F-4924e426] Param UAV Systems Pvt Ltd bought flight controller in Hyderabad [F-beb44d4e], [F-ff32107d].",
+      "llm_eval_count": 43,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-4924e426] Param UAV Systems Pvt Ltd bought flight controller in Hyderabad [F-beb44d4e], [F-ff32107d].",
+          "fact_ids": [
+            "F-4924e426",
+            "F-BEB44D4E",
+            "F-ff32107d"
+          ],
+          "kept": false,
+          "reason": "cites a fact that was not provided",
+          "cosine": null
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Param UAV Systems Pvt Ltd",
+          "flight controller"
+        ]
+      },
+      "seconds": 5.075779996730853,
+      "error": null,
+      "primary_cause": "b",
+      "cause_detail": "The answer text was right, but it added two fact IDs that were not sent; grounding rejected the sentence."
+    },
+    {
+      "question_id": "Q-007",
+      "question": "Who bought PLC in Hyderabad?",
+      "expected_answer": [
+        {
+          "fact_id": "F-4b8b421f",
+          "text": "Tridentra Automation Private Limited bought PLC, order 18 days ago, confidence 0.89, state Confirmed; Hyderabad, PIN 500081; GSTIN 29AAHCT2093K1ZU, 36AAHCT2093K1ZZ, 27AAHCT2093K1ZY; related product claims PLC.",
+          "expected_terms": [
+            "Tridentra Automation Private Limited",
+            "PLC"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Tridentra Automation Private Limited",
+        "PLC"
+      ],
+      "gold_fact_ids": [
+        "F-4b8b421f"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-4b8b421f"
+      ],
+      "sent_fact_ids": [
+        "F-4b8b421f",
+        "F-609c4572",
+        "F-1fa1a2e2",
+        "F-ce54704f",
+        "F-c498ba16",
+        "F-3462ae69",
+        "F-80f54175",
+        "F-b56aa935"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-4b8b421f], [F-80f54175]",
+      "llm_eval_count": 32,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-4b8b421f], [F-80f54175]",
+          "fact_ids": [
+            "F-4b8b421f",
+            "F-80f54175"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.5119037628173828
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Tridentra Automation Private Limited",
+          "PLC"
+        ]
+      },
+      "seconds": 4.971600196592044,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold fact being sent."
+    },
+    {
+      "question_id": "Q-008",
+      "question": "Who bought servo motor in Belagavi?",
+      "expected_answer": [
+        {
+          "fact_id": "F-50f414ce",
+          "text": "Pavan Manufacturing LLP bought servo motor, order 120 days ago, confidence 0.91, state Confirmed; Belagavi, PIN 590001; GSTIN 29RPICP6583Y1ZI; related product claims servo motor.",
+          "expected_terms": [
+            "Pavan Manufacturing LLP",
+            "servo motor"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Pavan Manufacturing LLP",
+        "servo motor"
+      ],
+      "gold_fact_ids": [
+        "F-50f414ce"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-50f414ce"
+      ],
+      "sent_fact_ids": [
+        "F-d3744b15",
+        "F-74d3360e",
+        "F-50f414ce",
+        "F-994ac422",
+        "F-0f7379c7",
+        "F-ad8944d4",
+        "F-7b1637f7",
+        "F-6315f0a5"
+      ],
+      "raw_llm_answer": "[P-d3744b15] Pavan Manufacturing LLP bought servo motor in Belagavi [f-d3744b15]",
+      "llm_eval_count": 33,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[P-d3744b15] Pavan Manufacturing LLP bought servo motor in Belagavi [f-d3744b15]",
+          "fact_ids": [
+            "F-d3744b15"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.8798176050186157
+        }
+      ],
+      "final_answer": "[P-d3744b15] Pavan Manufacturing LLP bought servo motor in Belagavi [f-d3744b15]",
+      "groundedness": 1.0,
+      "faithfulness": 0.8798176050186157,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": []
+      },
+      "seconds": 4.907043296762277,
+      "error": null,
+      "primary_cause": "b",
+      "cause_detail": "The answer text was right, but its citation did not match the gold fact ID."
+    },
+    {
+      "question_id": "Q-009",
+      "question": "What is the GSTIN of Zeal Robotics Pvt Ltd?",
+      "expected_answer": [
+        {
+          "fact_id": "F-00662982",
+          "text": "Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), order 24 days ago, confidence 0.99, state Confirmed; Nagpur, PIN 440001; GSTIN 27MZBCS1039K1ZM; related product claims PLC, conveyor belt.",
+          "expected_terms": [
+            "Zeal Robotics Pvt Ltd",
+            "27MZBCS1039K1ZM"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Zeal Robotics Pvt Ltd",
+        "27MZBCS1039K1ZM"
+      ],
+      "gold_fact_ids": [
+        "F-00662982"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-00662982"
+      ],
+      "sent_fact_ids": [
+        "F-03ac8ac2",
+        "F-ac6c47b8",
+        "F-67244b23",
+        "F-45db5d66",
+        "F-00662982",
+        "F-2e5db544",
+        "F-ae4a2559",
+        "F-ac6e63f3"
+      ],
+      "raw_llm_answer": "[F-03ac8ac2] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-ac6c47b8] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-67244b23] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-45db5d66] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-00662982] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-",
+      "llm_eval_count": 192,
+      "llm_done_reason": "length",
+      "answer_sentences": [
+        {
+          "text": "[F-03ac8ac2] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-ac6c47b8] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-67244b23] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-45db5d66] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-00662982] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-",
+          "fact_ids": [
+            "F-03ac8ac2",
+            "F-ac6c47b8",
+            "F-67244b23",
+            "F-45db5d66",
+            "F-00662982"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.897773265838623
+        }
+      ],
+      "final_answer": "[F-03ac8ac2] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-ac6c47b8] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-67244b23] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-45db5d66] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-00662982] Zeal Robotics Pvt Ltd has GSTIN 27MZBCS1039K1ZM (Maharashtra), [F-",
+      "groundedness": 1.0,
+      "faithfulness": 0.897773265838623,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": true,
+        "gold_citations_in_kept_sentences": [
+          "F-00662982"
+        ],
+        "missing_expected_terms": []
+      },
+      "seconds": 8.886340596631635,
+      "error": null,
+      "primary_cause": null,
+      "cause_detail": null
+    },
+    {
+      "question_id": "Q-010",
+      "question": "What is the GSTIN of Vega Engineering Limited?",
+      "expected_answer": [
+        {
+          "fact_id": "F-00bcd4cf",
+          "text": "Vega Engineering Limited has GSTIN 29YJGCN0626I1Z7 (Karnataka), order 282 days ago, confidence 0.99, state Confirmed; Hubballi, PIN 580020; GSTIN 29YJGCN0626I1Z7; related product claims ESC, motors.",
+          "expected_terms": [
+            "Vega Engineering Limited",
+            "29YJGCN0626I1Z7"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Vega Engineering Limited",
+        "29YJGCN0626I1Z7"
+      ],
+      "gold_fact_ids": [
+        "F-00bcd4cf"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-00bcd4cf"
+      ],
+      "sent_fact_ids": [
+        "F-5787fb9a",
+        "F-98eae68d",
+        "F-067468c5",
+        "F-9a9b1fe8",
+        "F-b08a3f69",
+        "F-4220580a",
+        "F-00bcd4cf",
+        "F-ca2985c3"
+      ],
+      "raw_llm_answer": "[F-5787fb9a] [F-98eae68d] [F-067468c5] [F-9a9b1fe8] [F-b08a3f69] [F-4220580a] [F-00bcd4cf] [F-ca2985c3] Vega Engineering Limited has GSTIN 29YJGCN0626I1Z7 (Karnataka). [F-5787fb9a] [F-98eae68d] [F-067468c5] [F-9a9b1fe8] [F-b08a3f69] [F-4220580a] [F-00bcd4cf] [F-ca",
+      "llm_eval_count": 192,
+      "llm_done_reason": "length",
+      "answer_sentences": [
+        {
+          "text": "[F-5787fb9a] [F-98eae68d] [F-067468c5] [F-9a9b1fe8] [F-b08a3f69] [F-4220580a] [F-00bcd4cf] [F-ca2985c3] Vega Engineering Limited has GSTIN 29YJGCN0626I1Z7 (Karnataka).",
+          "fact_ids": [
+            "F-5787fb9a",
+            "F-98eae68d",
+            "F-067468c5",
+            "F-9a9b1fe8",
+            "F-b08a3f69",
+            "F-4220580a",
+            "F-00bcd4cf",
+            "F-ca2985c3"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.9036675691604614
+        },
+        {
+          "text": "[F-5787fb9a] [F-98eae68d] [F-067468c5] [F-9a9b1fe8] [F-b08a3f69] [F-4220580a] [F-00bcd4cf] [F-ca",
+          "fact_ids": [
+            "F-5787fb9a",
+            "F-98eae68d",
+            "F-067468c5",
+            "F-9a9b1fe8",
+            "F-b08a3f69",
+            "F-4220580a",
+            "F-00bcd4cf"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.40054851770401
+        }
+      ],
+      "final_answer": "[F-5787fb9a] [F-98eae68d] [F-067468c5] [F-9a9b1fe8] [F-b08a3f69] [F-4220580a] [F-00bcd4cf] [F-ca2985c3] Vega Engineering Limited has GSTIN 29YJGCN0626I1Z7 (Karnataka).",
+      "groundedness": 0.5,
+      "faithfulness": 0.9036675691604614,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": true,
+        "gold_citations_in_kept_sentences": [
+          "F-00bcd4cf"
+        ],
+        "missing_expected_terms": []
+      },
+      "seconds": 8.600173796794843,
+      "error": null,
+      "primary_cause": null,
+      "cause_detail": null
+    },
+    {
+      "question_id": "Q-011",
+      "question": "What is the GSTIN of Kesari Electronics LLP?",
+      "expected_answer": [
+        {
+          "fact_id": "F-0244b666",
+          "text": "Kesari Electronics LLP has GSTIN 07YPPCO6034Y1ZP (Delhi), order 58 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110320; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "07YPPCO6034Y1ZP"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Kesari Electronics LLP",
+        "07YPPCO6034Y1ZP"
+      ],
+      "gold_fact_ids": [
+        "F-0244b666"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-0244b666"
+      ],
+      "sent_fact_ids": [
+        "F-ec07d39f",
+        "F-47565e57",
+        "F-6fe163d3",
+        "F-e483fa57",
+        "F-c44156fb",
+        "F-16021dc3",
+        "F-0244b666",
+        "F-bda2b23c"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-ec07d39f], [F-47565e57], [F-6fe163d3], [F-e483fa57], [F-c44156fb], [F-16021dc3], [F-0244b666]",
+      "llm_eval_count": 85,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-ec07d39f], [F-47565e57], [F-6fe163d3], [F-e483fa57], [F-c44156fb], [F-16021dc3], [F-0244b666]",
+          "fact_ids": [
+            "F-ec07d39f",
+            "F-47565e57",
+            "F-6fe163d3",
+            "F-e483fa57",
+            "F-c44156fb",
+            "F-16021dc3",
+            "F-0244b666"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.48920053243637085
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Kesari Electronics LLP",
+          "07YPPCO6034Y1ZP"
+        ]
+      },
+      "seconds": 6.347954796662089,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold fact being sent."
+    },
+    {
+      "question_id": "Q-012",
+      "question": "What is the GSTIN of Falcon Manufacturing Private Limited?",
+      "expected_answer": [
+        {
+          "fact_id": "F-03ef3817",
+          "text": "Falcon Manufacturing Private Limited has GSTIN 27DUSCL2406T1ZG (Maharashtra), web session 140 days ago, confidence 0.97, state Confirmed; Nagpur, PIN 440005; GSTIN 27DUSCL2406T1ZG, 36DUSCL2406T2ZG; related product claims battery pack, LiDAR.",
+          "expected_terms": [
+            "Falcon Manufacturing Private Limited",
+            "27DUSCL2406T1ZG"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Falcon Manufacturing Private Limited",
+        "27DUSCL2406T1ZG"
+      ],
+      "gold_fact_ids": [
+        "F-03ef3817"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-03ef3817"
+      ],
+      "sent_fact_ids": [
+        "F-69f8f866",
+        "F-21e480aa",
+        "F-c21173af",
+        "F-604b55d1",
+        "F-b79d8246",
+        "F-03ef3817",
+        "F-903879b6",
+        "F-e77d0692"
+      ],
+      "raw_llm_answer": "[F-21e480aa] [F-69f8f866] Falcon Manufacturing Private Limited has GSTIN 27DUSCL2406T1ZG (Maharashtra).",
+      "llm_eval_count": 49,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-21e480aa] [F-69f8f866] Falcon Manufacturing Private Limited has GSTIN 27DUSCL2406T1ZG (Maharashtra).",
+          "fact_ids": [
+            "F-21e480aa",
+            "F-69f8f866"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.8717072010040283
+        }
+      ],
+      "final_answer": "[F-21e480aa] [F-69f8f866] Falcon Manufacturing Private Limited has GSTIN 27DUSCL2406T1ZG (Maharashtra).",
+      "groundedness": 1.0,
+      "faithfulness": 0.8717072010040283,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": []
+      },
+      "seconds": 4.649292996770237,
+      "error": null,
+      "primary_cause": "b",
+      "cause_detail": "The answer text was right, but it cited non-gold facts."
+    },
+    {
+      "question_id": "Q-013",
+      "question": "What is the GSTIN of Orion Manufacturing Pvt Ltd?",
+      "expected_answer": [
+        {
+          "fact_id": "F-040546fe",
+          "text": "Orion Manufacturing Pvt Ltd has GSTIN 29JCHCW8278B1ZI (Karnataka), web session 278 days ago, confidence 0.90, state Confirmed; Bengaluru, PIN 560100; GSTIN 29JCHCW8278B1ZI; related product claims wheel encoder, battery pack, motor driver, LiDAR.",
+          "expected_terms": [
+            "Orion Manufacturing Pvt Ltd",
+            "29JCHCW8278B1ZI"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Orion Manufacturing Pvt Ltd",
+        "29JCHCW8278B1ZI"
+      ],
+      "gold_fact_ids": [
+        "F-040546fe"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-040546fe"
+      ],
+      "sent_fact_ids": [
+        "F-d9756bca",
+        "F-54e9f6b3",
+        "F-3e8c43e1",
+        "F-040546fe",
+        "F-f586f302",
+        "F-3994d8d2",
+        "F-e764bd18",
+        "F-c096ed7c"
+      ],
+      "raw_llm_answer": "[F-d9756bca] Orion Manufacturing Pvt Ltd has GSTIN 29JCHCW8278B1ZI (Karnataka).",
+      "llm_eval_count": 36,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-d9756bca] Orion Manufacturing Pvt Ltd has GSTIN 29JCHCW8278B1ZI (Karnataka).",
+          "fact_ids": [
+            "F-d9756bca"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.8797652125358582
+        }
+      ],
+      "final_answer": "[F-d9756bca] Orion Manufacturing Pvt Ltd has GSTIN 29JCHCW8278B1ZI (Karnataka).",
+      "groundedness": 1.0,
+      "faithfulness": 0.8797652125358582,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": []
+      },
+      "seconds": 4.813300896820147,
+      "error": null,
+      "primary_cause": "b",
+      "cause_detail": "The answer text was right, but it cited a non-gold fact."
+    },
+    {
+      "question_id": "Q-014",
+      "question": "What is the GSTIN of Brahma Aerospace LLP?",
+      "expected_answer": [
+        {
+          "fact_id": "F-053d939e",
+          "text": "Brahma Aerospace LLP has GSTIN 36SPOCT2529A1Z3 (Telangana), gst 281 days ago, confidence 0.97, state Confirmed; Hyderabad, PIN 500032; GSTIN 36SPOCT2529A1Z3; related product claims controller, battery pack.",
+          "expected_terms": [
+            "Brahma Aerospace LLP",
+            "36SPOCT2529A1Z3"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Brahma Aerospace LLP",
+        "36SPOCT2529A1Z3"
+      ],
+      "gold_fact_ids": [
+        "F-053d939e"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-053d939e"
+      ],
+      "sent_fact_ids": [
+        "F-cdcae370",
+        "F-053d939e",
+        "F-13beba41",
+        "F-704a132b",
+        "F-33f4239c",
+        "F-4c9391b2",
+        "F-5a504a08",
+        "F-06d989c5"
+      ],
+      "raw_llm_answer": "[F-cdcae370] Brahma Aerospace LLP has GSTIN 36SPOCT2529A1Z3 (Telangana).",
+      "llm_eval_count": 35,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-cdcae370] Brahma Aerospace LLP has GSTIN 36SPOCT2529A1Z3 (Telangana).",
+          "fact_ids": [
+            "F-cdcae370"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.9081405401229858
+        }
+      ],
+      "final_answer": "[F-cdcae370] Brahma Aerospace LLP has GSTIN 36SPOCT2529A1Z3 (Telangana).",
+      "groundedness": 1.0,
+      "faithfulness": 0.9081405401229858,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": []
+      },
+      "seconds": 5.136637996567879,
+      "error": null,
+      "primary_cause": "b",
+      "cause_detail": "The answer text was right, but it cited a non-gold fact."
+    },
+    {
+      "question_id": "Q-015",
+      "question": "Which account is registered at PIN 110009?",
+      "expected_answer": [
+        {
+          "fact_id": "F-aea97bd7",
+          "text": "Tarang Robotics Limited has 110009, gst 79 days ago, confidence 0.83, state Probable; Delhi, PIN 110009; GSTIN 07FYLCE1164F1ZA, 27FYLCE1164F2Z7; related product claims hotend, extruder.",
+          "expected_terms": [
+            "Tarang Robotics Limited",
+            "110009"
+          ]
+        },
+        {
+          "fact_id": "F-2bdc210d",
+          "text": "Tarang Robotics Limited has 7054668145, gst 79 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110009; GSTIN 07FYLCE1164F1ZA, 27FYLCE1164F2Z7; related product claims hotend, extruder.",
+          "expected_terms": [
+            "Tarang Robotics Limited",
+            "110009"
+          ]
+        },
+        {
+          "fact_id": "F-065505e6",
+          "text": "Tarang Robotics Limited has FYLCE1164F, gst 79 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110009; GSTIN 07FYLCE1164F1ZA, 27FYLCE1164F2Z7; related product claims hotend, extruder.",
+          "expected_terms": [
+            "Tarang Robotics Limited",
+            "110009"
+          ]
+        },
+        {
+          "fact_id": "F-9ef4b734",
+          "text": "Tarang Robotics Limited has GSTIN 07FYLCE1164F1ZA (Delhi), gst 79 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110009; GSTIN 07FYLCE1164F1ZA, 27FYLCE1164F2Z7; related product claims hotend, extruder.",
+          "expected_terms": [
+            "Tarang Robotics Limited",
+            "110009"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Tarang Robotics Limited",
+        "110009"
+      ],
+      "gold_fact_ids": [
+        "F-aea97bd7",
+        "F-2bdc210d",
+        "F-065505e6",
+        "F-9ef4b734"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-aea97bd7"
+      ],
+      "sent_fact_ids": [
+        "F-aea97bd7",
+        "F-0dbf0a82",
+        "F-7ea9dff7",
+        "F-c708b2b1",
+        "F-3fadce20",
+        "F-46ed7128",
+        "F-5c3ce21f",
+        "F-d2208032"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-aea9bd7, F-0dbf0a82, F-7ea9dff7, F-c708b2b1, F-3fadce20, F-46ed7128, F-5c3ce21f, F-d2208032]",
+      "llm_eval_count": 82,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-aea9bd7, F-0dbf0a82, F-7ea9dff7, F-c708b2b1, F-3fadce20, F-46ed7128, F-5c3ce21f, F-d2208032]",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Tarang Robotics Limited",
+          "110009"
+        ]
+      },
+      "seconds": 5.850474696641323,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold facts being sent and emitted malformed citations."
+    },
+    {
+      "question_id": "Q-016",
+      "question": "Which account is registered at PIN 110011?",
+      "expected_answer": [
+        {
+          "fact_id": "F-9592b2a4",
+          "text": "Tarang Robotics Limited has 110011, order 209 days ago, confidence 0.42, state Unknown; Delhi, PIN 110011; GSTIN 07FYLCE1164F1ZA, 27FYLCE1164F2Z7; related product claims hotend, extruder.",
+          "expected_terms": [
+            "Tarang Robotics Limited",
+            "110011"
+          ]
+        },
+        {
+          "fact_id": "F-4c888356",
+          "text": "Tarang Robotics Limited bought extruder, order 209 days ago, confidence 0.85, state Probable; Delhi, PIN 110011; GSTIN 07FYLCE1164F1ZA, 27FYLCE1164F2Z7; related product claims hotend, extruder.",
+          "expected_terms": [
+            "Tarang Robotics Limited",
+            "110011"
+          ]
+        },
+        {
+          "fact_id": "F-2d14e1fa",
+          "text": "Tarang Robotics Limited has GSTIN 07FYLCE1164F1ZA (Delhi), order 209 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110011; GSTIN 07FYLCE1164F1ZA, 27FYLCE1164F2Z7; related product claims hotend, extruder.",
+          "expected_terms": [
+            "Tarang Robotics Limited",
+            "110011"
+          ]
+        },
+        {
+          "fact_id": "F-697c8773",
+          "text": "Tarang Robotics Limited has 7054668145, order 209 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110011; GSTIN 07FYLCE1164F1ZA, 27FYLCE1164F2Z7; related product claims hotend, extruder.",
+          "expected_terms": [
+            "Tarang Robotics Limited",
+            "110011"
+          ]
+        },
+        {
+          "fact_id": "F-cd7c3334",
+          "text": "Tarang Robotics Limited has FYLCE1164F, order 209 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110011; GSTIN 07FYLCE1164F1ZA, 27FYLCE1164F2Z7; related product claims hotend, extruder.",
+          "expected_terms": [
+            "Tarang Robotics Limited",
+            "110011"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Tarang Robotics Limited",
+        "110011"
+      ],
+      "gold_fact_ids": [
+        "F-9592b2a4",
+        "F-4c888356",
+        "F-2d14e1fa",
+        "F-697c8773",
+        "F-cd7c3334"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-9592b2a4"
+      ],
+      "sent_fact_ids": [
+        "F-9592b2a4",
+        "F-0dbf0a82",
+        "F-7ea9dff7",
+        "F-3fadce20",
+        "F-c708b2b1",
+        "F-5c3ce21f",
+        "F-46ed7128",
+        "F-43c3f980"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-9592b2a4]",
+      "llm_eval_count": 20,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-9592b2a4]",
+          "fact_ids": [
+            "F-9592b2a4"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.49428293108940125
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Tarang Robotics Limited",
+          "110011"
+        ]
+      },
+      "seconds": 4.199070696870331,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold facts being sent."
+    },
+    {
+      "question_id": "Q-017",
+      "question": "Which account is registered at PIN 110020?",
+      "expected_answer": [
+        {
+          "fact_id": "F-4202c1d0",
+          "text": "Kesari Electronics LLP bought motors, order 349 days ago, confidence 0.25, state Unknown; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-02aa1e19",
+          "text": "Kesari Electronics LLP has 7361698755, tender 333 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-07b61560",
+          "text": "Kesari Electronics LLP has accounts@kesari326.in, order 349 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-954be6f0",
+          "text": "Kesari Electronics LLP has 110020 (New Delhi, Delhi), order 349 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-1b44c5e8",
+          "text": "Kesari Electronics LLP has accounts@kesari326.in, tender 1 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-879f1cbe",
+          "text": "Kesari Electronics LLP has accounts@kesari326.in, order 211 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-ec65c957",
+          "text": "Kesari Electronics LLP has 7361698755, order 211 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-142e3c0e",
+          "text": "Kesari Electronics LLP has 7361698755, tender 1 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-c44156fb",
+          "text": "Kesari Electronics LLP has GSTIN 07YPPCO6034Y1ZP (Delhi), order 349 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-e483fa57",
+          "text": "Kesari Electronics LLP has GSTIN 07YPPCO6034Y1ZP (Delhi), udyam 310 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-15c79c44",
+          "text": "Kesari Electronics LLP has a tender for LiPo battery, tender 1 days ago, confidence 0.73, state Probable; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-bc652404",
+          "text": "Kesari Electronics LLP has accounts@kesari326.in, gst 51 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-322475f1",
+          "text": "Kesari Electronics LLP has 110020 (New Delhi, Delhi), tender 333 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-9466080f",
+          "text": "Kesari Electronics LLP has YPPCO6034Y, udyam 310 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-0ec6cb83",
+          "text": "Kesari Electronics LLP has 110020 (New Delhi, Delhi), tender 1 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-60449cd8",
+          "text": "Kesari Electronics LLP has YPPCO6034Y, gst 51 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-3796d430",
+          "text": "Kesari Electronics LLP has accounts@kesari326.in, tender 333 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-47565e57",
+          "text": "Kesari Electronics LLP has GSTIN 07YPPCO6034Y1ZP (Delhi), tender 333 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-63cc68d4",
+          "text": "Kesari Electronics LLP has YPPCO6034Y, order 349 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-f836d82b",
+          "text": "Kesari Electronics LLP has 7361698755, order 349 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-ec07d39f",
+          "text": "Kesari Electronics LLP has GSTIN 07YPPCO6034Y1ZP (Delhi), gst 51 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-5d11ecad",
+          "text": "Kesari Electronics LLP has 110020 (New Delhi, Delhi), order 211 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-b6ae12bd",
+          "text": "Kesari Electronics LLP has YPPCO6034Y, tender 333 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-03551df1",
+          "text": "Kesari Electronics LLP has a tender for LiPo battery, tender 333 days ago, confidence 0.73, state Probable; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-dad882ba",
+          "text": "Kesari Electronics LLP has 110020 (New Delhi, Delhi), gst 51 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-a2e85bc8",
+          "text": "Kesari Electronics LLP has 110020 (New Delhi, Delhi), udyam 310 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-12f18d40",
+          "text": "Kesari Electronics LLP bought ESC, order 211 days ago, confidence 0.86, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-fcd6b939",
+          "text": "Kesari Electronics LLP has 7361698755, udyam 310 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        },
+        {
+          "fact_id": "F-d91afb22",
+          "text": "Kesari Electronics LLP has 7361698755, gst 51 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110020"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Kesari Electronics LLP",
+        "110020"
+      ],
+      "gold_fact_ids": [
+        "F-4202c1d0",
+        "F-02aa1e19",
+        "F-07b61560",
+        "F-954be6f0",
+        "F-1b44c5e8",
+        "F-879f1cbe",
+        "F-ec65c957",
+        "F-142e3c0e",
+        "F-c44156fb",
+        "F-e483fa57",
+        "F-15c79c44",
+        "F-bc652404",
+        "F-322475f1",
+        "F-9466080f",
+        "F-0ec6cb83",
+        "F-60449cd8",
+        "F-3796d430",
+        "F-47565e57",
+        "F-63cc68d4",
+        "F-f836d82b",
+        "F-ec07d39f",
+        "F-5d11ecad",
+        "F-b6ae12bd",
+        "F-03551df1",
+        "F-dad882ba",
+        "F-a2e85bc8",
+        "F-12f18d40",
+        "F-fcd6b939",
+        "F-d91afb22"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-07b61560",
+        "F-1b44c5e8",
+        "F-879f1cbe",
+        "F-bc652404",
+        "F-322475f1",
+        "F-0ec6cb83",
+        "F-3796d430",
+        "F-5d11ecad"
+      ],
+      "sent_fact_ids": [
+        "F-07b61560",
+        "F-1b44c5e8",
+        "F-3796d430",
+        "F-879f1cbe",
+        "F-bc652404",
+        "F-0ec6cb83",
+        "F-322475f1",
+        "F-5d11ecad"
+      ],
+      "raw_llm_answer": "[F-0ec6cb83] [F-322475f1] [F-5d11ecad] Kesari Electronics LLP has accounts@kesari326.in, 110020 (New Delhi, Delhi), confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+      "llm_eval_count": 120,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-0ec6cb83] [F-322475f1] [F-5d11ecad] Kesari Electronics LLP has accounts@kesari326.in, 110020 (New Delhi, Delhi), confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "fact_ids": [
+            "F-0ec6cb83",
+            "F-322475f1",
+            "F-5d11ecad"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.9349005222320557
+        }
+      ],
+      "final_answer": "[F-0ec6cb83] [F-322475f1] [F-5d11ecad] Kesari Electronics LLP has accounts@kesari326.in, 110020 (New Delhi, Delhi), confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+      "groundedness": 1.0,
+      "faithfulness": 0.9349005222320557,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": true,
+        "gold_citations_in_kept_sentences": [
+          "F-0ec6cb83",
+          "F-322475f1",
+          "F-5d11ecad"
+        ],
+        "missing_expected_terms": []
+      },
+      "seconds": 6.6709125966648575,
+      "error": null,
+      "primary_cause": null,
+      "cause_detail": null
+    },
+    {
+      "question_id": "Q-018",
+      "question": "Which account is registered at PIN 110023?",
+      "expected_answer": [
+        {
+          "fact_id": "F-2e61e29f",
+          "text": "Kesari Electronics LLP has accounts@kesari326.in, job post 109 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110023; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110023"
+          ]
+        },
+        {
+          "fact_id": "F-5cdb904d",
+          "text": "Kesari Electronics LLP has YPPCO6034Y, job post 109 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110023; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110023"
+          ]
+        },
+        {
+          "fact_id": "F-4ff6769d",
+          "text": "Kesari Electronics LLP has 110023, job post 109 days ago, confidence 0.11, state Stale; Delhi, PIN 110023; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110023"
+          ]
+        },
+        {
+          "fact_id": "F-581faee4",
+          "text": "Kesari Electronics LLP is hiring for motors, job post 109 days ago, confidence 0.11, state Stale; Delhi, PIN 110023; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110023"
+          ]
+        },
+        {
+          "fact_id": "F-87de3218",
+          "text": "Kesari Electronics LLP has GSTIN 07YPPCO6034Y1ZP (Delhi), job post 109 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110023; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "110023"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Kesari Electronics LLP",
+        "110023"
+      ],
+      "gold_fact_ids": [
+        "F-2e61e29f",
+        "F-5cdb904d",
+        "F-4ff6769d",
+        "F-581faee4",
+        "F-87de3218"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-2e61e29f",
+        "F-4ff6769d"
+      ],
+      "sent_fact_ids": [
+        "F-4ff6769d",
+        "F-2e61e29f",
+        "F-7ea9dff7",
+        "F-0dbf0a82",
+        "F-c708b2b1",
+        "F-3fadce20",
+        "F-46ed7128",
+        "F-5c3ce21f"
+      ],
+      "raw_llm_answer": "[F-2e61e29f] Kesari Electronics LLP has accounts@kesari326.in, job post 109 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110023; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC. [F-4ff6769d] Delhi, PIN 110023",
+      "llm_eval_count": 117,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-2e61e29f] Kesari Electronics LLP has accounts@kesari326.in, job post 109 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110023; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "fact_ids": [
+            "F-2e61e29f"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 1.0
+        },
+        {
+          "text": "[F-4ff6769d] Delhi, PIN 110023",
+          "fact_ids": [
+            "F-4ff6769d"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.6422773599624634
+        }
+      ],
+      "final_answer": "[F-2e61e29f] Kesari Electronics LLP has accounts@kesari326.in, job post 109 days ago, confidence 1.00, state Confirmed; Delhi, PIN 110023; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+      "groundedness": 0.5,
+      "faithfulness": 1.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": true,
+        "gold_citations_in_kept_sentences": [
+          "F-2e61e29f"
+        ],
+        "missing_expected_terms": []
+      },
+      "seconds": 5.207991696579848,
+      "error": null,
+      "primary_cause": null,
+      "cause_detail": null
+    },
+    {
+      "question_id": "Q-019",
+      "question": "What stale evidence is recorded for Arjun UAV Systems Limited?",
+      "expected_answer": [
+        {
+          "fact_id": "F-001b9b8a",
+          "text": "Arjun UAV Systems Limited viewed frame, web session 138 days ago, confidence 0.00, state Stale; Noida, PIN 201301; GSTIN 09JPICU7424B1Z8, 27JPICU7424B2Z9; related product claims frame, ESC.",
+          "expected_terms": [
+            "Arjun UAV Systems Limited",
+            "frame"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Arjun UAV Systems Limited",
+        "frame"
+      ],
+      "gold_fact_ids": [
+        "F-001b9b8a"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-001b9b8a"
+      ],
+      "sent_fact_ids": [
+        "F-80762d67",
+        "F-001b9b8a",
+        "F-a17b3fd3",
+        "F-7e3128f2",
+        "F-0744049e",
+        "F-d72b38bc",
+        "F-4ba20daf",
+        "F-af3ccfc7"
+      ],
+      "raw_llm_answer": "[F-7e3128f2] Arjun UAV Systems Limited has ishita.gupta41@gmail.com, web session 138 days ago, confidence 0.22, state Stale; Noida, PIN 201301; GSTIN 09JPICU7424B1Z8, 27JPICU7424B2Z9; related product claims frame, ESC. [F-4ba20daf] Arjun UAV Systems Limited has 9514617135, web session 154 days ago, confidence 0.00, state Stale; Noida, PIN 201301; GSTIN 09JPICU7424B1Z8, 27JPICU7424B2Z9;",
+      "llm_eval_count": 192,
+      "llm_done_reason": "length",
+      "answer_sentences": [
+        {
+          "text": "[F-7e3128f2] Arjun UAV Systems Limited has ishita.gupta41@gmail.com, web session 138 days ago, confidence 0.22, state Stale; Noida, PIN 201301; GSTIN 09JPICU7424B1Z8, 27JPICU7424B2Z9; related product claims frame, ESC.",
+          "fact_ids": [
+            "F-7e3128f2"
+          ],
+          "kept": false,
+          "reason": "number is not in cited facts: 138",
+          "cosine": null
+        },
+        {
+          "text": "[F-4ba20daf] Arjun UAV Systems Limited has 9514617135, web session 154 days ago, confidence 0.00, state Stale; Noida, PIN 201301; GSTIN 09JPICU7424B1Z8, 27JPICU7424B2Z9;",
+          "fact_ids": [
+            "F-4ba20daf"
+          ],
+          "kept": false,
+          "reason": "number is not in cited facts: 154",
+          "cosine": null
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Arjun UAV Systems Limited",
+          "frame"
+        ]
+      },
+      "seconds": 7.073488796630409,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Confused stale enquiry email/phone claims with the website-activity fact, asserted an unsupported 138-day value, and cited the wrong claims; the later token cutoff was not the primary cause."
+    },
+    {
+      "question_id": "Q-020",
+      "question": "किसने flight controller खरीदा?",
+      "expected_answer": [
+        {
+          "fact_id": "F-4924e426",
+          "text": "Param UAV Systems Pvt Ltd bought flight controller, order 69 days ago, confidence 0.95, state Confirmed; Hyderabad, PIN 500091; GSTIN 36XBLCK7203E1ZY; related product claims flight controller.",
+          "expected_terms": [
+            "Param UAV Systems Pvt Ltd",
+            "flight controller"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Param UAV Systems Pvt Ltd",
+        "flight controller"
+      ],
+      "gold_fact_ids": [
+        "F-4924e426"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-4924e426"
+      ],
+      "sent_fact_ids": [
+        "F-9266df1d",
+        "F-ba6fb9b6",
+        "F-3803800f",
+        "F-12fe781e",
+        "F-49531a6d",
+        "F-9e1d82bc",
+        "F-a4b2057a",
+        "F-4924e426"
+      ],
+      "raw_llm_answer": "[F-9266df1d] Utkarsh Robotics Pvt Ltd asked about flight controller, confidence 0.46, state Unknown [F-ba6fb9b6] Utkarsh Robotics Pvt Ltd bought flight controller, confidence 0.84, state Probable",
+      "llm_eval_count": 63,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-9266df1d] Utkarsh Robotics Pvt Ltd asked about flight controller, confidence 0.46, state Unknown [F-ba6fb9b6] Utkarsh Robotics Pvt Ltd bought flight controller, confidence 0.84, state Probable",
+          "fact_ids": [
+            "F-9266df1d",
+            "F-ba6fb9b6"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.898776650428772
+        }
+      ],
+      "final_answer": "[F-9266df1d] Utkarsh Robotics Pvt Ltd asked about flight controller, confidence 0.46, state Unknown [F-ba6fb9b6] Utkarsh Robotics Pvt Ltd bought flight controller, confidence 0.84, state Probable",
+      "groundedness": 1.0,
+      "faithfulness": 0.898776650428772,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Param UAV Systems Pvt Ltd"
+        ]
+      },
+      "seconds": 3.8332762966514564,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Named Utkarsh Robotics instead of the gold account Param UAV Systems."
+    },
+    {
+      "question_id": "Q-021",
+      "question": "ಯಾರು flight controller ಖರೀದಿಸಿದರು?",
+      "expected_answer": [
+        {
+          "fact_id": "F-4924e426",
+          "text": "Param UAV Systems Pvt Ltd bought flight controller, order 69 days ago, confidence 0.95, state Confirmed; Hyderabad, PIN 500091; GSTIN 36XBLCK7203E1ZY; related product claims flight controller.",
+          "expected_terms": [
+            "Param UAV Systems Pvt Ltd",
+            "flight controller"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Param UAV Systems Pvt Ltd",
+        "flight controller"
+      ],
+      "gold_fact_ids": [
+        "F-4924e426"
+      ],
+      "gold_fact_sent_to_llm": false,
+      "gold_fact_ids_sent": [],
+      "sent_fact_ids": [
+        "F-5ee6b9ac",
+        "F-3803800f",
+        "F-a3970b4e",
+        "F-9266df1d",
+        "F-12fe781e",
+        "F-9e1d82bc",
+        "F-ba6fb9b6",
+        "F-4ecb21be"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-5ee6b9ac], [F-3803800f], [F-a3970b4e], [F-9266df1d], [F-12fe781e], [F-9e1d82bc], [F-ba6fb9b6], [F-4ecb21be]",
+      "llm_eval_count": 94,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-5ee6b9ac], [F-3803800f], [F-a3970b4e], [F-9266df1d], [F-12fe781e], [F-9e1d82bc], [F-ba6fb9b6], [F-4ecb21be]",
+          "fact_ids": [
+            "F-5ee6b9ac",
+            "F-3803800f",
+            "F-a3970b4e",
+            "F-9266df1d",
+            "F-12fe781e",
+            "F-9e1d82bc",
+            "F-ba6fb9b6",
+            "F-4ecb21be"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.4748316705226898
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": false,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Param UAV Systems Pvt Ltd",
+          "flight controller"
+        ]
+      },
+      "seconds": 4.735941696597729,
+      "error": null,
+      "primary_cause": "retrieval_miss",
+      "cause_detail": "The gold fact was not included in the top eight, so this is an upstream retrieval miss, not one of causes a-f."
+    },
+    {
+      "question_id": "Q-022",
+      "question": "Who bought fligt controller in Hyderabad?",
+      "expected_answer": [
+        {
+          "fact_id": "F-4924e426",
+          "text": "Param UAV Systems Pvt Ltd bought flight controller, order 69 days ago, confidence 0.95, state Confirmed; Hyderabad, PIN 500091; GSTIN 36XBLCK7203E1ZY; related product claims flight controller.",
+          "expected_terms": [
+            "Param UAV Systems Pvt Ltd",
+            "flight controller"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Param UAV Systems Pvt Ltd",
+        "flight controller"
+      ],
+      "gold_fact_ids": [
+        "F-4924e426"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-4924e426"
+      ],
+      "sent_fact_ids": [
+        "F-4924e426",
+        "F-beb48d4e",
+        "F-ff32107d",
+        "F-5ee6b9ac",
+        "F-ba6fb9b6",
+        "F-3803800f",
+        "F-49531a6d",
+        "F-a4b2057a"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-4924e426], [F-beb44d4e], [F-ff32107d]",
+      "llm_eval_count": 41,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-4924e426], [F-beb44d4e], [F-ff32107d]",
+          "fact_ids": [
+            "F-4924e426",
+            "F-BEB44D4E",
+            "F-ff32107d"
+          ],
+          "kept": false,
+          "reason": "cites a fact that was not provided",
+          "cosine": null
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Param UAV Systems Pvt Ltd",
+          "flight controller"
+        ]
+      },
+      "seconds": 3.430971796659287,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold fact being sent and added citations that were not provided."
+    },
+    {
+      "question_id": "Q-023",
+      "question": "Which customer bought an FC board in Hyderabad?",
+      "expected_answer": [
+        {
+          "fact_id": "F-4924e426",
+          "text": "Param UAV Systems Pvt Ltd bought flight controller, order 69 days ago, confidence 0.95, state Confirmed; Hyderabad, PIN 500091; GSTIN 36XBLCK7203E1ZY; related product claims flight controller.",
+          "expected_terms": [
+            "Param UAV Systems Pvt Ltd",
+            "flight controller"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Param UAV Systems Pvt Ltd",
+        "flight controller"
+      ],
+      "gold_fact_ids": [
+        "F-4924e426"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-4924e426"
+      ],
+      "sent_fact_ids": [
+        "F-4924e426",
+        "F-beb48d4e",
+        "F-ff32107d",
+        "F-5ee6b9ac",
+        "F-3803800f",
+        "F-ba6fb9b6",
+        "F-49531a6d",
+        "F-a4b2057a"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-4924e426], [F-beb44d4e], [F-ff32107d]",
+      "llm_eval_count": 41,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-4924e426], [F-beb44d4e], [F-ff32107d]",
+          "fact_ids": [
+            "F-4924e426",
+            "F-BEB44D4E",
+            "F-ff32107d"
+          ],
+          "kept": false,
+          "reason": "cites a fact that was not provided",
+          "cosine": null
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Param UAV Systems Pvt Ltd",
+          "flight controller"
+        ]
+      },
+      "seconds": 3.3596660967799834,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold fact being sent and added citations that were not provided."
+    },
+    {
+      "question_id": "Q-024",
+      "question": "What product interest is on record for Delta Electronics Private Limited?",
+      "expected_answer": [
+        {
+          "fact_id": "F-02e9a01b",
+          "text": "Delta Electronics Private Limited asked about LiDAR, enquiry 58 days ago, confidence 0.50, state Probable; Kochi, PIN 682001; GSTIN 32SAGCO7420Q1ZM; related product claims LiDAR, wheel encoder.",
+          "expected_terms": [
+            "Delta Electronics Private Limited",
+            "LiDAR"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Delta Electronics Private Limited",
+        "LiDAR"
+      ],
+      "gold_fact_ids": [
+        "F-02e9a01b"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-02e9a01b"
+      ],
+      "sent_fact_ids": [
+        "F-02e9a01b",
+        "F-201886ce",
+        "F-682ab32c",
+        "F-7fac8d74",
+        "F-c511acf8",
+        "F-7eaf8018",
+        "F-08f83e9e",
+        "F-1f35af7f"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-02e9a01b, F-201886ce]",
+      "llm_eval_count": 30,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-02e9a01b, F-201886ce]",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Delta Electronics Private Limited",
+          "LiDAR"
+        ]
+      },
+      "seconds": 3.139162796700839,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold fact being sent."
+    },
+    {
+      "question_id": "Q-025",
+      "question": "What tender is on record for Kesari Electronics LLP?",
+      "expected_answer": [
+        {
+          "fact_id": "F-03551df1",
+          "text": "Kesari Electronics LLP has a tender for LiPo battery, tender 333 days ago, confidence 0.73, state Probable; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "expected_terms": [
+            "Kesari Electronics LLP",
+            "LiPo battery"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Kesari Electronics LLP",
+        "LiPo battery"
+      ],
+      "gold_fact_ids": [
+        "F-03551df1"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-03551df1"
+      ],
+      "sent_fact_ids": [
+        "F-03551df1",
+        "F-15c79c44",
+        "F-02aa1e19",
+        "F-b6ae12bd",
+        "F-142e3c0e",
+        "F-47565e57",
+        "F-3796d430",
+        "F-322475f1"
+      ],
+      "raw_llm_answer": "[F-47565e57] Kesari Electronics LLP has a tender for LiPo battery, tender 333 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC. [F-03551df1]",
+      "llm_eval_count": 104,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-47565e57] Kesari Electronics LLP has a tender for LiPo battery, tender 333 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+          "fact_ids": [
+            "F-47565e57"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.8903179168701172
+        },
+        {
+          "text": "[F-03551df1]",
+          "fact_ids": [
+            "F-03551df1"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.5189800262451172
+        }
+      ],
+      "final_answer": "[F-47565e57] Kesari Electronics LLP has a tender for LiPo battery, tender 333 days ago, confidence 0.99, state Confirmed; Delhi, PIN 110020; GSTIN 07YPPCO6034Y1ZP, 33YPPCO6034Y2ZT; related product claims motors, ESC.",
+      "groundedness": 0.5,
+      "faithfulness": 0.8903179168701172,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": []
+      },
+      "seconds": 5.197636196541135,
+      "error": null,
+      "primary_cause": "b",
+      "cause_detail": "The answer text was right, but it cited a non-gold fact."
+    },
+    {
+      "question_id": "Q-026",
+      "question": "What product interest is on record for Zeal Manufacturing Private Limited?",
+      "expected_answer": [
+        {
+          "fact_id": "F-1f35af7f",
+          "text": "Zeal Manufacturing Private Limited asked about GPS module, enquiry 43 days ago, confidence 0.55, state Probable; Ahmedabad, PIN 380015; GSTIN 24NWJCO2166C1Z4; related product claims GPS module.",
+          "expected_terms": [
+            "Zeal Manufacturing Private Limited",
+            "GPS module"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Zeal Manufacturing Private Limited",
+        "GPS module"
+      ],
+      "gold_fact_ids": [
+        "F-1f35af7f"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-1f35af7f"
+      ],
+      "sent_fact_ids": [
+        "F-1f35af7f",
+        "F-87f10ce5",
+        "F-a6811ee4",
+        "F-ea48fd97",
+        "F-01532707",
+        "F-06a1cd8a",
+        "F-582e8423",
+        "F-9d777a42"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-1f35af7f, F-a6811ee4]",
+      "llm_eval_count": 28,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-1f35af7f, F-a6811ee4]",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Zeal Manufacturing Private Limited",
+          "GPS module"
+        ]
+      },
+      "seconds": 3.2586796966264955,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold fact being sent."
+    },
+    {
+      "question_id": "Q-027",
+      "question": "What product interest is on record for Delta Electronics LLP?",
+      "expected_answer": [
+        {
+          "fact_id": "F-201886ce",
+          "text": "Delta Electronics LLP asked about GPS module, enquiry 16 days ago, confidence 0.64, state Probable; Nagpur, PIN 440001; GSTIN 27BSACH2348L1ZF; related product claims GPS module.",
+          "expected_terms": [
+            "Delta Electronics LLP",
+            "GPS module"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Delta Electronics LLP",
+        "GPS module"
+      ],
+      "gold_fact_ids": [
+        "F-201886ce"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-201886ce"
+      ],
+      "sent_fact_ids": [
+        "F-201886ce",
+        "F-02e9a01b",
+        "F-d5cfd015",
+        "F-6d541de1",
+        "F-f048feb9",
+        "F-41496843",
+        "F-88db9527",
+        "F-8e0394c5"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-201886ce]",
+      "llm_eval_count": 19,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-201886ce]",
+          "fact_ids": [
+            "F-201886ce"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.490433931350708
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Delta Electronics LLP",
+          "GPS module"
+        ]
+      },
+      "seconds": 3.2731547966017387,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold fact being sent."
+    },
+    {
+      "question_id": "Q-028",
+      "question": "What product interest is on record for Orion Aerospace Private Limited?",
+      "expected_answer": [
+        {
+          "fact_id": "F-3ca45344",
+          "text": "Orion Aerospace Private Limited asked about conveyor belt, enquiry 18 days ago, confidence 0.63, state Probable; Nashik, PIN 422001; GSTIN 27CDICN3282Y1Z2; related product claims conveyor belt.",
+          "expected_terms": [
+            "Orion Aerospace Private Limited",
+            "conveyor belt"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Orion Aerospace Private Limited",
+        "conveyor belt"
+      ],
+      "gold_fact_ids": [
+        "F-3ca45344"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-3ca45344"
+      ],
+      "sent_fact_ids": [
+        "F-3ca45344",
+        "F-0d00416b",
+        "F-3041a2a0",
+        "F-1fc967f2",
+        "F-2fedb99d",
+        "F-4a4e1940",
+        "F-682ab32c",
+        "F-f97a3a26"
+      ],
+      "raw_llm_answer": "Not enough evidence in the records. [F-3ca45344], [F-0d00416b], [F-3041a2a0], [F-1fc967f2], [F-2fedb99d], [F-4a4e1940]",
+      "llm_eval_count": 76,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "Not enough evidence in the records.",
+          "fact_ids": [],
+          "kept": false,
+          "reason": "no citation",
+          "cosine": null
+        },
+        {
+          "text": "[F-3ca45344], [F-0d00416b], [F-3041a2a0], [F-1fc967f2], [F-2fedb99d], [F-4a4e1940]",
+          "fact_ids": [
+            "F-3ca45344",
+            "F-0d00416b",
+            "F-3041a2a0",
+            "F-1fc967f2",
+            "F-2fedb99d",
+            "F-4a4e1940"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.45850643515586853
+        }
+      ],
+      "final_answer": "",
+      "groundedness": 0.0,
+      "faithfulness": 0.0,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Orion Aerospace Private Limited",
+          "conveyor belt"
+        ]
+      },
+      "seconds": 4.664277396665421,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Refused despite the gold fact being sent."
+    },
+    {
+      "question_id": "Q-029",
+      "question": "What product interest is on record for Jyoti Automation LLP?",
+      "expected_answer": [
+        {
+          "fact_id": "F-41496843",
+          "text": "Jyoti Automation LLP asked about frame, enquiry 28 days ago, confidence 0.60, state Probable; Kolkata, PIN 600001; GSTIN 19YRBCC3022O1Z0; related product claims frame.",
+          "expected_terms": [
+            "Jyoti Automation LLP",
+            "frame"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Jyoti Automation LLP",
+        "frame"
+      ],
+      "gold_fact_ids": [
+        "F-41496843"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-41496843"
+      ],
+      "sent_fact_ids": [
+        "F-41496843",
+        "F-d52b6ec5",
+        "F-794315b2",
+        "F-b356e621",
+        "F-7eaf8018",
+        "F-08f83e9e",
+        "F-985f086c",
+        "F-cb16ca1c"
+      ],
+      "raw_llm_answer": "[F-41496843] Jyoti Automation LLP is on record for a frame product interest. [F-41496843]",
+      "llm_eval_count": 38,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-41496843] Jyoti Automation LLP is on record for a frame product interest.",
+          "fact_ids": [
+            "F-41496843"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.8009883165359497
+        },
+        {
+          "text": "[F-41496843]",
+          "fact_ids": [
+            "F-41496843"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.5325527191162109
+        }
+      ],
+      "final_answer": "[F-41496843] Jyoti Automation LLP is on record for a frame product interest.",
+      "groundedness": 0.5,
+      "faithfulness": 0.8009883165359497,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": true,
+        "gold_citations_in_kept_sentences": [
+          "F-41496843"
+        ],
+        "missing_expected_terms": []
+      },
+      "seconds": 3.4719933965592644,
+      "error": null,
+      "primary_cause": null,
+      "cause_detail": null
+    },
+    {
+      "question_id": "Q-030",
+      "question": "What tender is on record for Sri Balaji Aerospace Limited?",
+      "expected_answer": [
+        {
+          "fact_id": "F-774102aa",
+          "text": "Sri Balaji Aerospace Limited has a tender for motor driver, tender 226 days ago, confidence 0.62, state Probable; Pune, PIN 461057; GSTIN 27QDYCF0932X1ZR; related product claims motor driver.",
+          "expected_terms": [
+            "Sri Balaji Aerospace Limited",
+            "motor driver"
+          ]
+        }
+      ],
+      "expected_terms": [
+        "Sri Balaji Aerospace Limited",
+        "motor driver"
+      ],
+      "gold_fact_ids": [
+        "F-774102aa"
+      ],
+      "gold_fact_sent_to_llm": true,
+      "gold_fact_ids_sent": [
+        "F-774102aa"
+      ],
+      "sent_fact_ids": [
+        "F-774102aa",
+        "F-c068ca8d",
+        "F-b11dbe36",
+        "F-98de6126",
+        "F-65545f16",
+        "F-ab2370cb",
+        "F-5fcd07ee",
+        "F-436042a2"
+      ],
+      "raw_llm_answer": "[F-b11dbe36] Tender for motor driver, 226 days ago, state Confirmed, related product claims motor driver. [F-65545f16] Tender for motor driver, 8 days ago, state Confirmed, related product claims motor driver. [F-ab2370cb] Tender for motor driver, 8 days ago, state Confirmed, related product claims motor driver. [F-436042a2] Tender for motor driver, 8 days ago, state Confirmed, related product claims motor driver.",
+      "llm_eval_count": 124,
+      "llm_done_reason": "stop",
+      "answer_sentences": [
+        {
+          "text": "[F-b11dbe36] Tender for motor driver, 226 days ago, state Confirmed, related product claims motor driver.",
+          "fact_ids": [
+            "F-b11dbe36"
+          ],
+          "kept": true,
+          "reason": "grounded",
+          "cosine": 0.7558864951133728
+        },
+        {
+          "text": "[F-65545f16] Tender for motor driver, 8 days ago, state Confirmed, related product claims motor driver.",
+          "fact_ids": [
+            "F-65545f16"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.7337841391563416
+        },
+        {
+          "text": "[F-ab2370cb] Tender for motor driver, 8 days ago, state Confirmed, related product claims motor driver.",
+          "fact_ids": [
+            "F-ab2370cb"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.7153676748275757
+        },
+        {
+          "text": "[F-436042a2] Tender for motor driver, 8 days ago, state Confirmed, related product claims motor driver.",
+          "fact_ids": [
+            "F-436042a2"
+          ],
+          "kept": false,
+          "reason": "semantic similarity below 0.75",
+          "cosine": 0.7238998413085938
+        }
+      ],
+      "final_answer": "[F-b11dbe36] Tender for motor driver, 226 days ago, state Confirmed, related product claims motor driver.",
+      "groundedness": 0.25,
+      "faithfulness": 0.7558864951133728,
+      "hit_at_8": true,
+      "marker_verdict": {
+        "correct": false,
+        "gold_citations_in_kept_sentences": [],
+        "missing_expected_terms": [
+          "Sri Balaji Aerospace Limited"
+        ]
+      },
+      "seconds": 5.679967496579048,
+      "error": null,
+      "primary_cause": "a",
+      "cause_detail": "Returned a tender/product sentence without the expected account name."
+    }
+  ],
+  "failure_cause_counts": {
+    "a": {
+      "label": "LLM answered wrongly or incompletely",
+      "count": 15,
+      "question_ids": [
+        "Q-001",
+        "Q-003",
+        "Q-007",
+        "Q-011",
+        "Q-015",
+        "Q-016",
+        "Q-019",
+        "Q-020",
+        "Q-022",
+        "Q-023",
+        "Q-024",
+        "Q-026",
+        "Q-027",
+        "Q-028",
+        "Q-030"
+      ]
+    },
+    "b": {
+      "label": "Correct answer with missing or malformed citation",
+      "count": 6,
+      "question_ids": [
+        "Q-006",
+        "Q-008",
+        "Q-012",
+        "Q-013",
+        "Q-014",
+        "Q-025"
+      ]
+    },
+    "c": {
+      "label": "Correct answer rejected by lexical number/date/name/unit check",
+      "count": 0,
+      "question_ids": []
+    },
+    "d": {
+      "label": "Correct answer rejected only by cosine below 0.75",
+      "count": 0,
+      "question_ids": []
+    },
+    "e": {
+      "label": "Truncation caused the wrong answer",
+      "count": 0,
+      "question_ids": []
+    },
+    "f": {
+      "label": "Correct answer incorrectly judged by the marker",
+      "count": 0,
+      "question_ids": []
+    },
+    "retrieval_miss": {
+      "label": "Gold fact not retrieved (outside causes a-f)",
+      "count": 1,
+      "question_ids": [
+        "Q-021"
+      ]
+    }
+  },
+  "after_fix_metrics": {
+    "vector_model": "nomic-embed-text",
+    "llm": "qwen2.5:3b",
+    "questions": 30,
+    "processed": 30,
+    "completed": 30,
+    "complete": true,
+    "hit_at_8": 0.9333333333333333,
+    "groundedness": 0.7555555555555555,
+    "faithfulness": 0.696177711420589,
+    "answer_accuracy": "19 of 30",
+    "answer_accuracy_count": 19,
+    "direct_record_fallbacks": 7,
+    "median_seconds": 4.659424129931722,
+    "ollama_offline": false,
+    "errors": []
+  },
+  "holdout_after_fix_metrics": {
+    "vector_model": "nomic-embed-text",
+    "llm": "qwen2.5:3b",
+    "questions": 15,
+    "processed": 15,
+    "completed": 15,
+    "complete": true,
+    "hit_at_8": 0.6666666666666666,
+    "groundedness": 0.7333333333333333,
+    "faithfulness": 0.6619858980178833,
+    "answer_accuracy": "4 of 15",
+    "answer_accuracy_count": 4,
+    "direct_record_fallbacks": 4,
+    "median_seconds": 4.251964966556988,
+    "ollama_offline": false,
+    "errors": [],
+    "pre_fix_evaluation": "not run; holdout was reserved for one post-fix run"
+  }
+}

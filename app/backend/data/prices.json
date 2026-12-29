@@ -1,0 +1,11 @@
+{
+  "_note": "M4 adapter: synthetic unit prices in INR, used only because records.csv has no order value column. Replace once M1 adds order values.",
+  "Frame": 2400, "Motors": 6800, "ESCs": 4200, "Flight controller": 7500, "LiPo battery": 3900,
+  "Propellers": 600, "GPS module": 2800, "Radio receiver": 1900,
+  "Chassis": 14000, "Drive motors": 9500, "LiDAR sensor": 38000, "Camera module": 5200, "Battery pack": 11000,
+  "Motor controller": 4800, "Computer unit": 16500, "Emergency stop": 900, "Wheels and tires": 3200, "Safety bumper": 2100,
+  "Printer frame": 8000, "Print head": 3500, "Extruder": 2600, "Build plate": 1800, "Filament spool": 1400,
+  "Stepper motors": 2200, "Controller board": 4100, "Power supply": 2300, "Cooling fans": 500,
+  "PLC controller": 28000, "Conveyor belt": 22000, "Robotic arm": 185000, "Sensors": 1600, "HMI panel": 18000,
+  "Pneumatic actuators": 6500, "Safety interlocks": 3800, "Power supply unit": 5400, "Network switch": 7200, "Status lights": 1100
+}

@@ -1,0 +1,23 @@
+# Dependencies and builds
+node_modules/
+dist/
+coverage/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Local data the backend creates (never commit)
+backend/data/*.db
+backend/data/*.db-*
+backend/data/models/
+
+# Made on each laptop by "npx cap add android" and by the APK build
+app/android/
+*.apk
+
+# Secrets
+.env
+.env.local

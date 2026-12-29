@@ -1,0 +1,479 @@
+{
+  "account_id": "A_043",
+  "legal_name": "Nova Electronics LLP",
+  "identity": {
+    "state": "Confirmed",
+    "confidence": 1.0,
+    "merged": {
+      "order": 1,
+      "enquiry": 1,
+      "session": 2,
+      "gst": 2,
+      "job": 1
+    }
+  },
+  "stage": "Repeat due",
+  "lifetime_value_inr": 7200,
+  "last_order_days": 104.0,
+  "pitch": {
+    "items": [
+      "Motors",
+      "ESCs",
+      "Flight controller"
+    ],
+    "build": "Drone build",
+    "reason": "Bought Frame but no Motors, ESCs, Flight controller, LiPo battery, Propellers, GPS module and Radio receiver.",
+    "timing": null
+  },
+  "claims": [
+    {
+      "fact": "GSTIN",
+      "value": "09CTTCS3131U2Z6 (Uttar Pradesh)",
+      "state": "Probable",
+      "confidence": 0.506,
+      "last_seen_days": 343.0,
+      "origins": 1,
+      "pii": false,
+      "sources": [
+        {
+          "record_id": "R00273",
+          "type": "gst",
+          "days_ago": 343.0,
+          "reliability": 0.97,
+          "freshness": 0.521
+        }
+      ]
+    },
+    {
+      "fact": "GSTIN",
+      "value": "29CTTCS3131U1Z5 (Karnataka)",
+      "state": "Confirmed",
+      "confidence": 0.903,
+      "last_seen_days": 104.0,
+      "origins": 6,
+      "pii": false,
+      "sources": [
+        {
+          "record_id": "R00268",
+          "type": "order",
+          "days_ago": 104.0,
+          "reliability": 0.95,
+          "freshness": 0.67
+        },
+        {
+          "record_id": "R00269",
+          "type": "enquiry",
+          "days_ago": 117.0,
+          "reliability": 0.7,
+          "freshness": 0.509
+        },
+        {
+          "record_id": "R00270",
+          "type": "session",
+          "days_ago": 122.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        },
+        {
+          "record_id": "R00271",
+          "type": "session",
+          "days_ago": 185.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        },
+        {
+          "record_id": "R00272",
+          "type": "gst",
+          "days_ago": 285.0,
+          "reliability": 0.97,
+          "freshness": 0.582
+        },
+        {
+          "record_id": "R00274",
+          "type": "job",
+          "days_ago": 165.0,
+          "reliability": 0.6,
+          "freshness": 0.079
+        }
+      ]
+    },
+    {
+      "fact": "PAN",
+      "value": "CTTCS3131U",
+      "state": "Confirmed",
+      "confidence": 0.952,
+      "last_seen_days": 104.0,
+      "origins": 7,
+      "pii": false,
+      "sources": [
+        {
+          "record_id": "R00268",
+          "type": "order",
+          "days_ago": 104.0,
+          "reliability": 0.95,
+          "freshness": 0.67
+        },
+        {
+          "record_id": "R00269",
+          "type": "enquiry",
+          "days_ago": 117.0,
+          "reliability": 0.7,
+          "freshness": 0.509
+        },
+        {
+          "record_id": "R00270",
+          "type": "session",
+          "days_ago": 122.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        },
+        {
+          "record_id": "R00271",
+          "type": "session",
+          "days_ago": 185.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        },
+        {
+          "record_id": "R00272",
+          "type": "gst",
+          "days_ago": 285.0,
+          "reliability": 0.97,
+          "freshness": 0.582
+        },
+        {
+          "record_id": "R00273",
+          "type": "gst",
+          "days_ago": 343.0,
+          "reliability": 0.97,
+          "freshness": 0.521
+        },
+        {
+          "record_id": "R00274",
+          "type": "job",
+          "days_ago": 165.0,
+          "reliability": 0.6,
+          "freshness": 0.079
+        }
+      ]
+    },
+    {
+      "fact": "PIN/district",
+      "value": "201301 (Gautam Buddha Nagar, Uttar Pradesh)",
+      "state": "Probable",
+      "confidence": 0.506,
+      "last_seen_days": 343.0,
+      "origins": 1,
+      "pii": false,
+      "sources": [
+        {
+          "record_id": "R00273",
+          "type": "gst",
+          "days_ago": 343.0,
+          "reliability": 0.97,
+          "freshness": 0.521
+        }
+      ]
+    },
+    {
+      "fact": "PIN/district",
+      "value": "270016 (Mysuru, Karnataka)",
+      "state": "Probable",
+      "confidence": 0.565,
+      "last_seen_days": 285.0,
+      "origins": 1,
+      "pii": false,
+      "sources": [
+        {
+          "record_id": "R00272",
+          "type": "gst",
+          "days_ago": 285.0,
+          "reliability": 0.97,
+          "freshness": 0.582
+        }
+      ]
+    },
+    {
+      "fact": "PIN/district",
+      "value": "570001 (Mysuru, Karnataka)",
+      "state": "Unknown",
+      "confidence": 0.387,
+      "last_seen_days": 117.0,
+      "origins": 2,
+      "pii": false,
+      "sources": [
+        {
+          "record_id": "R00269",
+          "type": "enquiry",
+          "days_ago": 117.0,
+          "reliability": 0.7,
+          "freshness": 0.509
+        },
+        {
+          "record_id": "R00274",
+          "type": "job",
+          "days_ago": 165.0,
+          "reliability": 0.6,
+          "freshness": 0.079
+        }
+      ]
+    },
+    {
+      "fact": "PIN/district",
+      "value": "570016 (Mysuru, Karnataka)",
+      "state": "Probable",
+      "confidence": 0.636,
+      "last_seen_days": 104.0,
+      "origins": 2,
+      "pii": false,
+      "sources": [
+        {
+          "record_id": "R00268",
+          "type": "order",
+          "days_ago": 104.0,
+          "reliability": 0.95,
+          "freshness": 0.67
+        },
+        {
+          "record_id": "R00271",
+          "type": "session",
+          "days_ago": 185.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        }
+      ]
+    },
+    {
+      "fact": "PIN/district",
+      "value": "576001",
+      "state": "Stale",
+      "confidence": 0.0,
+      "last_seen_days": 122.0,
+      "origins": 1,
+      "pii": false,
+      "sources": [
+        {
+          "record_id": "R00270",
+          "type": "session",
+          "days_ago": 122.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        }
+      ]
+    },
+    {
+      "fact": "Bought",
+      "value": "Frame",
+      "state": "Probable",
+      "confidence": 0.636,
+      "last_seen_days": 104.0,
+      "origins": 1,
+      "pii": false,
+      "sources": [
+        {
+          "record_id": "R00268",
+          "type": "order",
+          "days_ago": 104.0,
+          "reliability": 0.95,
+          "freshness": 0.67
+        }
+      ]
+    },
+    {
+      "fact": "Browsing now",
+      "value": "ESCs, Flight controller",
+      "state": "Stale",
+      "confidence": 0.0,
+      "last_seen_days": 122.0,
+      "origins": 2,
+      "pii": false,
+      "sources": [
+        {
+          "record_id": "R00270",
+          "type": "session",
+          "days_ago": 122.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        },
+        {
+          "record_id": "R00271",
+          "type": "session",
+          "days_ago": 185.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        }
+      ]
+    },
+    {
+      "fact": "Hiring",
+      "value": "1 job post",
+      "state": "Stale",
+      "confidence": 0.047,
+      "last_seen_days": 165.0,
+      "origins": 1,
+      "pii": false,
+      "sources": [
+        {
+          "record_id": "R00274",
+          "type": "job",
+          "days_ago": 165.0,
+          "reliability": 0.6,
+          "freshness": 0.079
+        }
+      ]
+    },
+    {
+      "fact": "Phone",
+      "value": "8284538836",
+      "state": "Confirmed",
+      "confidence": 0.952,
+      "last_seen_days": 104.0,
+      "origins": 7,
+      "pii": true,
+      "sources": [
+        {
+          "record_id": "R00268",
+          "type": "order",
+          "days_ago": 104.0,
+          "reliability": 0.95,
+          "freshness": 0.67
+        },
+        {
+          "record_id": "R00269",
+          "type": "enquiry",
+          "days_ago": 117.0,
+          "reliability": 0.7,
+          "freshness": 0.509
+        },
+        {
+          "record_id": "R00270",
+          "type": "session",
+          "days_ago": 122.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        },
+        {
+          "record_id": "R00271",
+          "type": "session",
+          "days_ago": 185.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        },
+        {
+          "record_id": "R00272",
+          "type": "gst",
+          "days_ago": 285.0,
+          "reliability": 0.97,
+          "freshness": 0.582
+        },
+        {
+          "record_id": "R00273",
+          "type": "gst",
+          "days_ago": 343.0,
+          "reliability": 0.97,
+          "freshness": 0.521
+        },
+        {
+          "record_id": "R00274",
+          "type": "job",
+          "days_ago": 165.0,
+          "reliability": 0.6,
+          "freshness": 0.079
+        }
+      ]
+    },
+    {
+      "fact": "Email",
+      "value": "accounts@nova850.in",
+      "state": "Confirmed",
+      "confidence": 0.925,
+      "last_seen_days": 104.0,
+      "origins": 4,
+      "pii": true,
+      "sources": [
+        {
+          "record_id": "R00268",
+          "type": "order",
+          "days_ago": 104.0,
+          "reliability": 0.95,
+          "freshness": 0.67
+        },
+        {
+          "record_id": "R00272",
+          "type": "gst",
+          "days_ago": 285.0,
+          "reliability": 0.97,
+          "freshness": 0.582
+        },
+        {
+          "record_id": "R00273",
+          "type": "gst",
+          "days_ago": 343.0,
+          "reliability": 0.97,
+          "freshness": 0.521
+        },
+        {
+          "record_id": "R00274",
+          "type": "job",
+          "days_ago": 165.0,
+          "reliability": 0.6,
+          "freshness": 0.079
+        }
+      ]
+    },
+    {
+      "fact": "Email",
+      "value": "aditya.kumar212@gmail.com",
+      "state": "Unknown",
+      "confidence": 0.356,
+      "last_seen_days": 117.0,
+      "origins": 1,
+      "pii": true,
+      "sources": [
+        {
+          "record_id": "R00269",
+          "type": "enquiry",
+          "days_ago": 117.0,
+          "reliability": 0.7,
+          "freshness": 0.509
+        }
+      ]
+    },
+    {
+      "fact": "Email",
+      "value": "user5@nova850.in",
+      "state": "Stale",
+      "confidence": 0.0,
+      "last_seen_days": 122.0,
+      "origins": 1,
+      "pii": true,
+      "sources": [
+        {
+          "record_id": "R00270",
+          "type": "session",
+          "days_ago": 122.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        }
+      ]
+    },
+    {
+      "fact": "Email",
+      "value": "user6@nova850.in",
+      "state": "Stale",
+      "confidence": 0.0,
+      "last_seen_days": 185.0,
+      "origins": 1,
+      "pii": true,
+      "sources": [
+        {
+          "record_id": "R00271",
+          "type": "session",
+          "days_ago": 185.0,
+          "reliability": 0.6,
+          "freshness": 0.0
+        }
+      ]
+    }
+  ]
+}

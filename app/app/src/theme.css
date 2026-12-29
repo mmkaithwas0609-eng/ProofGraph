@@ -1,0 +1,486 @@
+/* ProofGraph look: the website team's original design (dark, red, star map), used by the
+   website and the rep app alike. Loaded last, after every other stylesheet. */
+:root {
+  color-scheme: dark;
+  --paper: #08090d;
+  --sheet: #0e1018;
+  --ink: #ffffff;
+  --ink-2: #a1a1aa;
+  --ink-3: #71717a;
+  --rule: rgb(255 255 255 / 0.1);
+  --violet: #e5182d; /* the red: every action */
+  --violet-deep: #b80f22;
+  --violet-soft: rgb(255 45 70 / 0.12);
+  --on-violet: #ffffff;
+  --accent: #ff6675; /* red for text on black */
+  --good: #14f1c7;
+  --warn: #ffd166;
+  --bad: #ff8a95;
+  --grey: #a1a1aa;
+  --thread: linear-gradient(90deg, #ff4655, #ff9142, #ffd166, #ff86be, #ae7bff);
+  --display: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Anek Kannada Variable', system-ui, sans-serif;
+  --body: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Anek Kannada Variable', system-ui, sans-serif;
+  --ids: 'Anek Latin Variable', system-ui, sans-serif;
+  --r-sheet: 20px;
+  --r-control: 12px;
+  --shadow: none;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+body {
+  font-size: 17px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+/* A faint grid with slow red and purple lights behind it */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  background:
+    radial-gradient(52vw 46vh at 88% -6%, rgb(229 24 45 / 0.2), transparent 70%),
+    radial-gradient(46vw 44vh at 4% 104%, rgb(147 51 234 / 0.16), transparent 70%),
+    radial-gradient(28vw 30vh at 60% 110%, rgb(255 145 66 / 0.08), transparent 70%);
+  animation: pg-drift 22s ease-in-out infinite alternate;
+}
+body::after {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.028) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(90% 70% at 50% 0%, #000 20%, transparent 85%);
+}
+@keyframes pg-drift {
+  to {
+    transform: translate3d(-2%, 2%, 0) scale(1.04);
+  }
+}
+@keyframes pg-run {
+  to {
+    background-position: 200% 0;
+  }
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-stretch: 118%;
+  font-weight: 700;
+  color: var(--ink);
+}
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+::selection {
+  background: #e5182d;
+  color: #fff;
+}
+a {
+  color: var(--accent);
+}
+
+/* ---- Header: dark glass with a running colour thread underneath */
+.app-header {
+  background: rgb(8 9 13 / 0.78);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+}
+.app-header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 1px;
+  background: var(--thread);
+  background-size: 200% 100%;
+  opacity: 0.75;
+  mask-image: linear-gradient(90deg, #000, transparent 70%);
+  animation: pg-run 9s linear infinite;
+}
+.wordmark {
+  color: #fff;
+  font-stretch: 118%;
+  font-weight: 750;
+}
+.wordmark-seal {
+  border: 0;
+  background: #fff;
+  color: #e5182d;
+  transform: none;
+  box-shadow: 0 0 0 3px rgb(229 24 45 / 0.45);
+}
+.conn {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--ink-2);
+}
+.conn-ok .conn-dot {
+  box-shadow: 0 0 0 3px rgb(20 241 199 / 0.18);
+}
+.header-button,
+.header-settings {
+  color: var(--ink-2);
+}
+.header-button:hover {
+  color: #fff;
+}
+
+/* ---- Tab bar / sidebar */
+.tabbar {
+  background: rgb(8 9 13 / 0.92);
+  backdrop-filter: blur(16px);
+  border-color: var(--rule);
+}
+.tabbar a {
+  color: #8b8b94;
+}
+.tabbar a.active {
+  color: #fff;
+}
+.tabbar a.active .tab-icon {
+  background: var(--violet-soft);
+  color: var(--accent);
+}
+.tab-count {
+  background: #e5182d;
+  border-color: var(--paper);
+}
+
+/* ---- Buttons: red fill, lift on hover */
+.btn,
+.primary-button,
+.secondary-button,
+.same-button,
+.next-open,
+.search-form button,
+.file-drop input::file-selector-button {
+  border-radius: 12px;
+  transition:
+    transform 0.15s var(--ease),
+    box-shadow 0.25s var(--ease),
+    background 0.2s,
+    border-color 0.2s;
+}
+.btn,
+.primary-button,
+.same-button,
+.search-form button {
+  background: #e5182d;
+  border: 2px solid #e5182d;
+  color: #fff;
+}
+.btn:hover:not(:disabled),
+.primary-button:hover,
+.same-button:hover:not(:disabled),
+.search-form button:hover:not(:disabled) {
+  background: var(--violet-deep);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -8px rgb(215 25 42 / 0.7);
+}
+.btn-plain,
+.secondary-button,
+.different-button {
+  background: var(--sheet);
+  color: var(--accent);
+  border: 2px solid var(--rule);
+}
+.btn-plain:hover:not(:disabled),
+.different-button:hover:not(:disabled) {
+  background: var(--violet-soft);
+  border-color: #e5182d;
+}
+
+/* ---- Cards and lists */
+.ledger,
+.evidence-card,
+.review-pair,
+.alert-card,
+.how-block,
+.evidence-note,
+.upload-history li,
+.sample-button,
+.analysis-tiles > div {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sheet);
+  box-shadow: none;
+}
+.ledger-row:hover {
+  background: rgb(255 255 255 / 0.03);
+}
+.ledger-row:active,
+.history-open:active {
+  background: var(--violet-soft);
+}
+.initial,
+.trace-step {
+  border-color: rgb(255 255 255 / 0.22);
+  color: #fff;
+}
+.trace-how {
+  background: rgb(20 241 199 / 0.08);
+  border: 1px solid rgb(20 241 199 / 0.18);
+}
+.pitch-card,
+.why-meaning,
+.formula {
+  background: linear-gradient(140deg, rgb(229 24 45 / 0.18), rgb(147 51 234 / 0.12));
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+.pitch-label,
+.next-label,
+.record-tag,
+.history-open small {
+  color: var(--accent);
+}
+
+/* ---- Today: the next visit is the red tile */
+.next-visit {
+  border: 0;
+  box-shadow: 0 18px 40px -22px rgb(229 24 45 / 0.8);
+  background: linear-gradient(140deg, #c91526, #6d0711);
+  color: #fff;
+}
+.next-visit:active {
+  transform: scale(0.99);
+  box-shadow: none;
+}
+.next-visit .meta,
+.next-visit .next-pitch {
+  color: rgb(255 255 255 / 0.86);
+}
+.next-visit .next-label {
+  color: #fff;
+  opacity: 0.85;
+}
+.next-visit .next-open {
+  background: #fff;
+  color: #8f0b1b;
+}
+.next-visit .merge-chip {
+  background: rgb(0 0 0 / 0.35);
+  border-color: rgb(255 255 255 / 0.2);
+  color: #fff;
+}
+.quiet-row {
+  border-color: rgb(255 255 255 / 0.18);
+  color: var(--accent);
+}
+.alert-strip {
+  background: rgb(255 45 70 / 0.12);
+  border-color: rgb(255 45 70 / 0.45);
+}
+.alert-strip-count {
+  background: #e5182d;
+}
+
+/* ---- Figures: tiles with a coloured edge, as on the original dashboard */
+.figures {
+  gap: 12px;
+  border: 0;
+}
+.figures > div,
+.figures > div + div {
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid #ff4655;
+  border-radius: 16px;
+  background: var(--sheet);
+}
+.figures > div + div {
+  border-left-color: #ff9142;
+}
+.figures dd,
+.analysis-tiles dd,
+.priority-score,
+.review-confidence strong {
+  font-stretch: 118%;
+}
+.analysis-tiles > div {
+  border-left: 3px solid #ff4655;
+  border-radius: 16px;
+}
+.analysis-tiles > div:nth-child(2) {
+  border-left-color: #ff9142;
+}
+.analysis-tiles > div:nth-child(3) {
+  border-left-color: #ae7bff;
+}
+.analysis-tiles > div:nth-child(4) {
+  border-left-color: #ff86be;
+}
+.analysis-tiles .tile-bad {
+  background: rgb(255 45 70 / 0.12);
+}
+.review-progress,
+.why-value,
+.page-rule {
+  border-color: rgb(255 255 255 / 0.22);
+}
+
+/* ---- Confidence badges: coloured pills, as on the original site */
+.stamp {
+  border: 0;
+  border-radius: 99px;
+  box-shadow: none;
+  padding: 3px 10px;
+  font-family: var(--body);
+  font-weight: 800;
+  font-size: 0.76rem;
+  background: rgb(255 255 255 / 0.07);
+  color: var(--ink-2);
+}
+.stamp-confirmed {
+  color: #14f1c7;
+  background: rgb(20 241 199 / 0.1);
+}
+.stamp-probable {
+  color: #ffd166;
+  background: rgb(255 209 102 / 0.1);
+}
+.stamp-stale {
+  opacity: 1;
+  color: #ff8a95;
+  background: transparent;
+  outline: 1.5px dashed currentColor;
+  outline-offset: -1px;
+}
+.stamp-large {
+  padding: 8px 16px;
+  font-size: 1.05rem;
+  transform: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  animation: pg-pop 0.4s cubic-bezier(0.34, 1.45, 0.5, 1) both;
+}
+@keyframes pg-pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+.merge-chip {
+  background: rgb(255 255 255 / 0.06);
+  border-color: var(--rule);
+  color: var(--ink-2);
+}
+.merge-false_merge {
+  background: rgb(255 45 70 / 0.14);
+  color: #ff8a95;
+}
+.merge-check {
+  color: #ffd166;
+}
+.result-joined {
+  color: #14f1c7;
+}
+.result-new {
+  color: #ae7bff;
+  border-color: rgb(174 123 255 / 0.4);
+}
+
+/* ---- Forms */
+.search-form input,
+.field input,
+.field select,
+.upload-select,
+.mapping-row select {
+  background: var(--sheet);
+  border-color: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+.search-form input:focus {
+  border-color: #e5182d;
+  box-shadow: 0 0 0 4px rgb(229 24 45 / 0.2);
+}
+.file-drop {
+  background: var(--sheet);
+  border-color: rgb(255 255 255 / 0.2);
+  color: var(--accent);
+}
+.signal-track > span,
+.strength-bar > span {
+  background: var(--thread);
+}
+.freshness-track > span {
+  background: #14f1c7;
+}
+.notice {
+  background: rgb(255 45 70 / 0.12);
+  border-color: rgb(255 45 70 / 0.4);
+  color: #fff;
+}
+.note,
+.upload-busy {
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+}
+.offline-note {
+  background: rgb(255 209 102 / 0.12);
+  color: #ffd166;
+}
+.empty {
+  background: var(--sheet);
+  border-color: rgb(255 255 255 / 0.16);
+}
+.why-sheet {
+  background: #0e1018;
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+}
+.icon-button,
+.versus {
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+.review-actions {
+  background: linear-gradient(transparent, var(--paper) 16px);
+}
+.toast {
+  background: #fff;
+  color: #08090d;
+}
+.sheet-backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+.upload-result {
+  background: rgb(20 241 199 / 0.08);
+  border-color: rgb(20 241 199 / 0.3);
+}
+.reset-confirm {
+  background: rgb(255 209 102 / 0.08);
+  border-color: rgb(255 209 102 / 0.3);
+}
+:focus-visible {
+  outline-color: #ff5a66;
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .app-header::after {
+    animation: none;
+  }
+}
+
+.analysis-download .btn {
+  white-space: nowrap;
+  padding: 0 12px;
+  font-size: 0.95rem;
+}
+
+/* The logo: red tile mark, "Proof" in white and "Graph" in coral, as on the brand sheet */
+.wordmark {
+  gap: 10px;
+}
+.logo-mark {
+  flex: none;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px -8px rgb(200 16 46 / 0.8);
+}
+.wordmark-graph {
+  color: #ff4d5e;
+}

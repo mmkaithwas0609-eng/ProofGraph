@@ -1,0 +1,101 @@
+Date,Voucher No,Party Name,GSTIN/UIN,Item Name,Pincode,State
+2026-08-02,R00001,Delta Electronics Private Limited,32SAGCO7420Q1ZM,wheel encoder,682001,Kerala
+2026-11-17,R00002,Delta Electronics Private Limited,32SAGCO7420Q1ZM,LiDAR,082001,Kerala
+2026-07-04,R00007,Delta Eectronics LLP,27BSACH2348L1ZF,frame,440001,Maharashtra
+2026-05-05,R00011,Agni Electronics Private Limited,29TEDCY1723L1Z9,motor driver,575001,Karnataka
+2026-11-08,R00012,Agni Electronics Private Limited,29TEDCY1723L1Z9,LiDAR,875001,Karnataka
+2026-12-01,R00013,Agni Electrnics Private Limited,29TEDCY1723L1Z9,controller,505001,Karnataka
+2026-02-10,R00017,Agni Electronics LLP,33OMSCF6738I1Z1,HMI,600032,Tamil Nadu
+2026-06-05,R00018,Agni Electronics LLP,33OMSCF6738I1Z1,HMI,600001,Tamil Nadu
+2026-10-01,R00019,Agni Electronics LLP,33OMSCF6738I1Z1,HMI,200058,Tamil Nadu
+2026-07-22,R00024,Helis Robotics Private Limited,,frame,560071,Karnataka
+2026-11-23,R00025,HELIOS ROBOTICS PRIVATE LIMITED,29CEDCT7727N1ZB,LiPo battery,560058,Karnataka
+2026-12-08,R00030,Helios Robotcs LLP,29JFVCP2596Z1ZZ,motor driver,570816,Karnataka
+2026-04-09,R00031,Helios Robotics LLP,29JFVCP2596Z1ZZ,controller,270001,Karnataka
+2026-05-08,R00037,Dhuva Electronics Private Limited,29MZUCG1610L1ZG,print bed,560073,Karnataka
+2026-01-31,R00044,Dhruva Electronics LLP,29ZXMCZ2969C1ZR,LiPo battery,575001,Karnataka
+2026-03-24,R00051,Surya Automation Private Limited,29ZSACM3593Q1ZZ,stepper motor,571001,Karnataka
+2026-07-04,R00059,Surya Autmation LLP,29WPTCO7925N1ZT,hotend,570001,Karnataka
+2026-05-06,R00060,Surya Autmation LLP,29WPTCO7925N1ZT,print bed,570001,Karnataka
+2026-02-19,R00065,Falcon Manufacturing Private Limited,27DUSCL2406T1ZG,controller,440001,Maharashtra
+2026-04-30,R00066,Falcon Manufacturing Private Limited,27DUSCL2406T1ZG,motor driver,440001,Maharashtra
+2026-06-20,R00073,Flcon Manufacturing LLP,24RJACV2631Q1Z5,PLC,300001,Gujarat
+2026-04-25,R00074,Falcon Manufacturing LLP,24RJACV2631Q1Z5,PLC,380015,Gujarat
+2026-11-04,R00075,Falcon Manufacturing LLP,24RJACV2631Q1Z5,PLC,380001,Gujarat
+2026-01-28,R00083,Paam UAV Systems Pvt Ltd,36XBLCK7203E1ZY,flight controller,500001,Telangana
+2026-02-06,R00084,Pram UAV Systems Pvt Ltd,36XBLCK7203E1ZY,flight controller,500001,Telangana
+2026-04-24,R00085,PARAM UAV SYSTEMS PVT LTD,36XBLCK7203E1ZY,flight controller,500001,Telangana
+2026-02-21,R00089,Shree Engineering LLP,27CAVCN2960R1ZA,motor driver,411026,Maharashtra
+2026-02-22,R00090,Sri Engineering LLP,27CAVCN2960R1ZA,motor driver,411026,Maharashtra
+2026-08-07,R00094,Kinetic Robotics Limited,29EYDCR1495Z1ZL,motor driver,580020,Karnataka
+2026-02-25,R00095,Kinetic Robotics Limited,29EYDCR1495Z1ZL,motor driver,580020,Karnataka
+2026-08-14,R00100,Vega Aerospace LLP,29OFUCE0692O1ZZ,hotend,590701,Karnataka
+2026-10-03,R00101,Vega Aerospace LLP,29OFUCE0692O1ZZ,hotend,590001,Karnataka
+2025-12-25,R00102,Vega Aerospae LLP,29OFUCE0692O1ZZ,controller board,510001,Karnataka
+2025-12-27,R00107,Shree Ganesh Robotics LLP,24TYZCC0200L1ZS,wheel encoder,380015,Gujarat
+2025-12-16,R00108,Shree Ganesh Robotics LLP,,wheel encoder,380015,Gujarat
+2026-12-05,R00109,Shree Ganesh Robotics LLP,24TYZCC0200L1ZS,battery pack,380018,Gujarat
+2026-08-20,R00116,Helios Manufacturing Pvt Ltd,27TSRCE1671G1ZU,PLC,400793,Maharashtra
+2026-10-04,R00117,Helios Manufacturing Pvt Ltd,,proximity sensor,400097,Maharashtra
+2026-10-10,R00121,Zeal Manufacturing P Ltd,24NWJCO2166C1Z4,GPS module,380015,Gujarat
+2026-01-08,R00122,Zeal Manufaturing Private Limited,,flight controller,380015,Gujarat
+2026-10-30,R00123,Zeal Manufacturing P Ltd,24NWJCO2166C1Z4,GPS module,380015,Gujarat
+2026-10-26,R00129,Sagr Manufacturing LLP,09WNJCR2723P1ZG,hotend,201301,Uttar Pradesh
+2026-02-10,R00134,Sri Balaji UAV Systems Private Limited,27RSZCB0264F1ZY,stepper motor,411026,Maharashtra
+2026-08-14,R00135,Sri Balaji UAV Systems Private Limited,27RSZCB0264F1ZY,stepper motor,411061,Maharashtra
+2026-02-10,R00141,Prithvi Aerospace LLP,,proximity sensor,160001,Delhi
+2026-05-18,R00142,Prithvi Aerospace LLP,07YWKCT4601P1Z0,proximity sensor,110001,Delhi
+2026-09-20,R00143,Prithvi Aerospace LLP,07YWKCT4601P1Z0,proximity sensor,110001,Delhi
+2026-04-06,R00147,Ira UAV Systems Pvt Ltd,33SCPCB8471Y1ZR,PLC,625001,Tamil Nadu
+2026-09-27,R00148,Ira UAV Systems Pvt Ltd,33SCPCB8471Y1ZR,PLC,625001,Tamil Nadu
+2026-07-18,R00153,Zeal UAV Sytems Pvt Ltd,24GCXCM8098H1ZB,GPS module,380501,Gujarat
+2026-11-18,R00154,Zeal UAV Systems Pvt Ltd,24GCXCM8098H1ZB,GPS module,380001,Gujarat
+2026-07-18,R00163,Amrit Aerospace Pvt Ltd,07LYSCU2107U1ZT,controller board,110001,Delhi
+2026-02-21,R00170,Eagle Engineering Private Limited,24BOQCN8849S1ZB,proximity sensor,380001,Gujarat
+2026-07-07,R00171,Eagle Engineering Private Limited,,HMI,380075,Gujarat
+2025-12-31,R00172,Eagle Engineering Private Limited,24BOQCN8849S1ZB,conveyor belt,380015,Gujarat
+2026-10-05,R00176,Tejas UAV Systems Limited,29NIFCK3200Y1Z0,stepper motor,560100,Karnataka
+2026-03-12,R00177,Tejs UAV Systems Limited,29NIFCK3200Y1Z0,stepper motor,560100,Karnataka
+2026-04-21,R00183,Bhavya Engineering Pvt Ltd,,HMI,440001,Maharashtra
+2026-07-27,R00184,Bhavya Engineering Pvt Ltd,27STICR4086V1ZN,HMI,440001,Maharashtra
+2026-08-07,R00185,Bhavya Engineering Pvt Ltd,,HMI,440001,Maharashtra
+2026-03-25,R00190,M/s Orion Aerospace Private Limited,27CDICN3282Y1Z2,conveyor belt,422001,Maharashtra
+2026-08-03,R00191,Orion Aerospace Private Limited,27CDICN3282Y1Z2,conveyor belt,422001,Maharashtra
+2026-08-26,R00192,Orion Aerospace Private Limited,27CDICN3282Y1Z2,conveyor belt,422002,Maharashtra
+2026-11-16,R00196,ZENITH ROBOTICS LIMITED,32QFQCS1274S1ZW,battery pack,682030,Kerala
+2026-07-03,R00201,Sahyadri Automation Limited,09RHLCS9090Z1ZT,wheel encoder,226061,Uttar Pradesh
+2026-10-11,R00202,Sahyadri Automation Limited,09RHLCS9090Z1ZT,controller,226001,Uttar Pradesh
+2026-11-21,R00210,Cobalt Arospace Pvt Ltd,33QZTCP6127C1ZK,motor driver,641221,Tamil Nadu
+2026-11-20,R00211,Cobalt Aerospace Pvt Ltd,33QZTCP6127C1ZK,wheel encoder,641001,Tamil Nadu
+2026-05-13,R00212,Cobalt Aerospace Pvt Ltd,33QZTCP6127C1ZK,wheel encoder,641001,Tamil Nadu
+2026-10-11,R00218,Indus Aerospace P Ltd,29NLKCQ9994M1Z2,frame,570036,Karnataka
+2026-01-24,R00219,Indus Aerospace Private Limited,29NLKCQ9994M1Z2,frame,570001,Karnataka
+2026-09-04,R00224,Mitra Aerospace Pvt Ltd,09FLPCD5350U1ZU,controller board,201307,Uttar Pradesh
+2026-03-25,R00228,Sindhu Automation Limited,29GLLCU8461O1ZG,motor driver,560058,Karnataka
+2026-01-29,R00229,Sindhu Automation Limited,29GLLCU8461O1ZG,motor driver,560058,Karnataka
+2026-07-07,R00234,Udaan Automtion Private Limited,,GPS module,590000,Karnataka
+2026-03-08,R00235,Udaan Automation Private Limited,29UCACN3186P1Z5,ESC,590001,Karnataka
+2026-08-10,R00236,Udaan Automation Private Limited,29UCACN3186P1Z5,ESC,590001,Karnataka
+2026-03-27,R00241,Vega Engineering Limited,29YJGCN0626I1Z7,ESC,580040,Karnataka
+2026-11-01,R00242,Vega Engineering Limited,,motors,580020,Karnataka
+2025-12-30,R00247,Aadhya Manufacturing Pvt Ltd,29IHDCB0668W1Z5,motor driver,591001,Karnataka
+2026-02-11,R00248,Aadhya Manufacturing Pvt Ltd,29IHDCB0668W1Z5,wheel encoder,594001,Karnataka
+2026-02-20,R00254,Jyti Manufacturing Limited,33UBVCY8293M1ZI,PLC,600001,Tamil Nadu
+2026-07-31,R00255,Jyoti Manufactring Limited,33UBVCY8293M1ZI,HMI,600001,Tamil Nadu
+2026-08-29,R00261,Satpura UAV Systems Pvt Ltd,29RGTCL9208O1ZM,flight controller,590001,Karnataka
+2026-11-05,R00262,Satpura UAV Systems Pvt Ltd,,flight controller,590000,Karnataka
+2026-10-07,R00263,Satpra UAV Systems Pvt Ltd,,flight controller,590001,Karnataka
+2026-08-29,R00268,Nova Electronics LLP,29CTTCS3131U1Z5,frame,570016,Karnataka
+2026-04-30,R00275,Trang Robotics Limited,07FYLCE1164F1ZA,hotend,110001,Delhi
+2026-10-08,R00280,Kaveri Aerospace LLP,29DLZCC9865D1Z0,HMI,592001,Karnataka
+2026-11-09,R00286,Quantum Automation Limited,33LJTCR3166K1Z1,frame,625001,Tamil Nadu
+2026-04-19,R00287,Quantu Automation Limited,33LJTCR3166K1Z1,GPS module,625001,Tamil Nadu
+2026-03-17,R00288,Quantm Automation Limited,33LJTCR3166K1Z1,GPS module,625001,Tamil Nadu
+2026-03-03,R00294,SAARTHI AEROSPACE PRIVATE LIMITED,29SLSCO8570S1ZT,HMI,580020,Karnataka
+2026-05-21,R00295,Saarthi erospace Private Limited,29SLSCO8570S1ZT,HMI,580020,Karnataka
+2026-08-25,R00296,SAARTHI AEROSPACE PRIVATE LIMITED,29SLSCO8570S1ZT,HMI,580020,Karnataka
+2026-06-14,R00301,Vindhya Manufacturing Private Limited,29QVXCS4159T1Z7,servo motor,594001,Karnataka
+2026-07-19,R00302,Vindhya Manufacturing Private Limited,29QVXCS4159T1Z7,servo motor,590001,Karnataka
+2026-02-11,R00303,Vindhya Manufacturing Private Lmited,29QVXCS4159T1Z7,servo motor,590001,Karnataka
+2025-12-19,R00307,Zeal Robotics Pvt Ltd,,conveyor belt,440001,Maharashtra
+2026-07-08,R00312,Sudarshan Engineering LLP,27URPCF8111B1Z9,controller board,400093,Maharashtra

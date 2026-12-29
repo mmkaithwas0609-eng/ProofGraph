@@ -1,0 +1,12 @@
+{
+  "receipt_id": "DPDP-000001",
+  "time": "2026-12-11T13:45:39+05:30",
+  "person_key": "P_9C1EEA",
+  "records_changed": 1,
+  "fields_erased": [
+    "email",
+    "person",
+    "phone"
+  ],
+  "kept": "Business identifiers (GSTIN, PAN, company name) are not personal data"
+}

@@ -1,0 +1,46 @@
+{
+  "query": "nova",
+  "took_ms": 19,
+  "results": [
+    {
+      "account_id": "A_043",
+      "name": "Nova Electronics LLP",
+      "matched_on": "name",
+      "district": "Mysuru",
+      "identity_state": "Confirmed",
+      "records": 7
+    },
+    {
+      "account_id": "A_090",
+      "name": "Nova Manufacturing Pvt Ltd",
+      "matched_on": "name",
+      "district": "Hyderabad",
+      "identity_state": "Confirmed",
+      "records": 7
+    },
+    {
+      "account_id": "A_125",
+      "name": "Nova Automation Limited",
+      "matched_on": "name",
+      "district": "Mumbai",
+      "identity_state": "Confirmed",
+      "records": 4
+    },
+    {
+      "account_id": "A_421",
+      "name": "Nova Engineering Pvt Ltd",
+      "matched_on": "name",
+      "district": "New Delhi",
+      "identity_state": "Confirmed",
+      "records": 3
+    },
+    {
+      "account_id": "A_476",
+      "name": "Nova Robotics Pvt Ltd",
+      "matched_on": "name",
+      "district": "Ernakulam",
+      "identity_state": "Confirmed",
+      "records": 3
+    }
+  ]
+}

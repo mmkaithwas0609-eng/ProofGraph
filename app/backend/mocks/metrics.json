@@ -1,0 +1,161 @@
+{
+  "identity_records": 2031,
+  "true_pairs": 3498,
+  "proofgraph": {
+    "match_rate": 0.9969,
+    "false_merge_rate": 0.0,
+    "tp": 3487,
+    "fp": 0,
+    "fn": 11
+  },
+  "naive": {
+    "match_rate": 1.0,
+    "false_merge_rate": 0.9901,
+    "tp": 3498,
+    "fp": 348483,
+    "fn": 0
+  },
+  "errors": [
+    {
+      "kind": "missed",
+      "a": "R00024",
+      "b": "R00025",
+      "evidence": [
+        "same company email domain (helios43.in)",
+        "similar names ('helis robotics' ~ 'helios robotics', 0.94)",
+        "shared IP (10.20.1.5)"
+      ],
+      "points": 1.5,
+      "probability": 0.982,
+      "in_review_queue": true
+    },
+    {
+      "kind": "missed",
+      "a": "R00024",
+      "b": "R00026",
+      "evidence": [
+        "similar names ('helis robotics' ~ 'helios robotics', 0.94)",
+        "shared IP (10.20.1.5)"
+      ],
+      "points": 0.5,
+      "probability": 0.269,
+      "in_review_queue": false
+    },
+    {
+      "kind": "missed",
+      "a": "R00024",
+      "b": "R00029",
+      "evidence": [
+        "same company email domain (helios43.in)",
+        "similar names ('helis robotics' ~ 'helios robotics', 0.94)",
+        "shared IP (10.20.1.5)"
+      ],
+      "points": 1.5,
+      "probability": 0.982,
+      "in_review_queue": true
+    },
+    {
+      "kind": "missed",
+      "a": "R00121",
+      "b": "R00122",
+      "evidence": [
+        "very similar names ('zeal manufacturing p' ~ 'zeal manufaturing', 0.97)",
+        "same PIN (380015)",
+        "shared IP (10.20.1.19)"
+      ],
+      "points": 1.5,
+      "probability": 0.924,
+      "in_review_queue": true
+    },
+    {
+      "kind": "missed",
+      "a": "R00122",
+      "b": "R00123",
+      "evidence": [
+        "very similar names ('zeal manufaturing' ~ 'zeal manufacturing p', 0.97)",
+        "same PIN (380015)",
+        "shared IP (10.20.1.19)"
+      ],
+      "points": 1.5,
+      "probability": 0.924,
+      "in_review_queue": true
+    },
+    {
+      "kind": "missed",
+      "a": "R00122",
+      "b": "R00124",
+      "evidence": [
+        "very similar names ('zeal manufaturing' ~ 'zeal manufacturing', 0.99)",
+        "same district (Ahmedabad, Gujarat)",
+        "shared IP (10.20.1.19)"
+      ],
+      "points": 1.5,
+      "probability": 0.881,
+      "in_review_queue": true
+    },
+    {
+      "kind": "missed",
+      "a": "R00122",
+      "b": "R00127",
+      "evidence": [
+        "very similar names ('zeal manufaturing' ~ 'zeal manufacturing', 0.99)",
+        "same PIN (380015)",
+        "shared IP (10.20.1.19)"
+      ],
+      "points": 1.5,
+      "probability": 0.924,
+      "in_review_queue": true
+    },
+    {
+      "kind": "missed",
+      "a": "R00766",
+      "b": "R00771",
+      "evidence": [
+        "same company email domain (anant793.in)",
+        "same PIN (226001)",
+        "shared IP (10.20.1.114)"
+      ],
+      "points": 1.5,
+      "probability": 0.924,
+      "in_review_queue": true
+    },
+    {
+      "kind": "missed",
+      "a": "R00767",
+      "b": "R00771",
+      "evidence": [
+        "same company email domain (anant793.in)",
+        "shared IP (10.20.1.114)"
+      ],
+      "points": 1.0,
+      "probability": 0.731,
+      "in_review_queue": true
+    },
+    {
+      "kind": "missed",
+      "a": "R00768",
+      "b": "R00771",
+      "evidence": [
+        "same company email domain (anant793.in)",
+        "same PIN (226001)",
+        "shared IP (10.20.1.114)"
+      ],
+      "points": 1.5,
+      "probability": 0.924,
+      "in_review_queue": true
+    },
+    {
+      "kind": "missed",
+      "a": "R00770",
+      "b": "R00771",
+      "evidence": [
+        "same company email domain (anant793.in)",
+        "same district (Lucknow, Uttar Pradesh)",
+        "shared IP (10.20.1.114)"
+      ],
+      "points": 1.5,
+      "probability": 0.881,
+      "in_review_queue": true
+    }
+  ]
+}

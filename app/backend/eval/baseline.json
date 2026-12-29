@@ -1,0 +1,47 @@
+{
+  "baseline_version": "c01-rule-based-v1",
+  "created_at": "2026-12-28",
+  "dataset": {
+    "records_file": "backend/data/records.csv",
+    "truth_file": "backend/data/truth.csv",
+    "total_records": 3000,
+    "identity_records_scored": 2031,
+    "account_count": 550
+  },
+  "method": "Rule-based resolver run by db.Store (records adapted by db.adapt, no review labels); scored with db.fast_evaluate, which gives the same numbers as metrics.evaluate.",
+  "proofgraph": {
+    "identity_records": 2031,
+    "true_pairs": 3498,
+    "predicted_pairs": 3487,
+    "total_pairs": 2061465,
+    "tp": 3487,
+    "fp": 0,
+    "fn": 11,
+    "tn": 2057967,
+    "match_rate": 0.996855,
+    "false_merge_rate": 0.0,
+    "precision": 1.0,
+    "recall": 0.996855,
+    "f1": 0.998425
+  },
+  "naive": {
+    "identity_records": 2031,
+    "true_pairs": 3498,
+    "predicted_pairs": 351981,
+    "total_pairs": 2061465,
+    "tp": 3498,
+    "fp": 348483,
+    "fn": 0,
+    "tn": 1709484,
+    "match_rate": 1.0,
+    "false_merge_rate": 0.990062,
+    "precision": 0.009938,
+    "recall": 1.0,
+    "f1": 0.01968
+  },
+  "notes": [
+    "This is the pre-ML baseline for comparison; do not overwrite it during model training.",
+    "Use company-level train/test splits for subsequent learned-model evaluation.",
+    "Preserve PAN cannot-link and minimum evidence safeguards in the learned resolver."
+  ]
+}

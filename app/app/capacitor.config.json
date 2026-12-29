@@ -1,0 +1,17 @@
+{
+  "appId": "in.marsz.proofgraph",
+  "appName": "ProofGraph",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#E5182D"
+    }
+  }
+}
