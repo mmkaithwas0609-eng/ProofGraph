@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProofGraph by MARSZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a hackathon product site, confident and technical, mirrors the Code Red brief pages
+   IDEA   an evidence file: every claim pinned to its sources, stamped with a date and a confidence
+   PICTURE fragments of one buyer flying into one profile card (hero); a live resolution graph (simulator)
+   COLOUR night ground #0b0b10, ink white, Code Red red #ed2024 leads, green for Confirmed, amber for Probable
+   TYPE   Inter Tight 700/800 for titles, Inter for text
+   LAYOUT sticky tab bar; each tab is a full page; simulator = controls | graph | workflows, stacks on phones */
+:root{color-scheme:dark;--bg:#0b0b10;--bg2:#121219;--card:#16161f;--line:#2a2a36;--ink:#f4f4f7;--mute:#a9a9b8;--red:#ed2024;--red2:#8e1b1e;--ok:#6fd08c;--warn:#f0b84a;--blue:#8ab4ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,64px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(32px,5vw,72px) 0}
+.mute{color:var(--mute)}
+.red{color:var(--red)}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px "Inter Tight",Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.brand small{font:500 12px Inter,sans-serif;color:var(--mute);display:block;letter-spacing:0}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+.nav a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;transition:.2s}
+.nav a:hover{color:var(--ink);background:var(--bg2)}
+.nav a[aria-current=page]{color:#fff;background:var(--red)}
+.nav a.sim{border:1px solid var(--red);color:#fff}
+@media(max-width:860px){.nav{justify-content:flex-start;order:3;flex:1 1 100%;padding-bottom:8px}.top .wrap{gap:4px;padding-top:8px}}
+.view{display:none}
+.view.on{display:block;animation:enter .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri:hover{background:#ff3438}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn:focus-visible,.nav a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+.pill.r{border-color:var(--red);color:#fff;background:color-mix(in srgb,var(--red) 22%,transparent)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red);flex:none}
+.ico svg{width:24px;height:24px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:clamp(28px,5vw,64px) 0}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:36em}
+.heroart{position:relative;aspect-ratio:1.15;min-height:320px}
+.heroart svg{position:absolute;inset:0;width:100%;height:100%}
+.frag{animation:fly 7s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes fly{0%,12%{transform:translate(var(--dx),var(--dy));opacity:1}38%,78%{transform:none;opacity:0}79%{opacity:0;transform:translate(var(--dx),var(--dy))}100%{opacity:1;transform:translate(var(--dx),var(--dy))}}
+.prof{animation:prof 7s ease infinite}
+@keyframes prof{0%,30%{opacity:.25;transform:scale(.96)}42%,86%{opacity:1;transform:none}100%{opacity:.25;transform:scale(.96)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:22px 18px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:800 clamp(28px,3.2vw,40px)/1 "Inter Tight",Inter,sans-serif;color:var(--red);white-space:nowrap}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* problem page */
+.ps-head{background:linear-gradient(180deg,#1a0b0d,var(--bg));border-bottom:1px solid var(--line)}
+.reqs{counter-reset:r;display:grid;gap:12px}
+.req{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.15fr) auto;gap:18px;align-items:start;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.req .n{font:800 22px "Inter Tight",Inter,sans-serif;color:var(--red)}
+.req .ans{border-left:2px solid var(--red2);padding-left:16px}
+@media(max-width:800px){.req{grid-template-columns:36px minmax(0,1fr)}.req .ans,.req .go{grid-column:2}}
+.crit{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.crit:last-child{border-bottom:0}
+.crit .w{font:800 15px "Inter Tight",Inter,sans-serif;background:var(--red);color:#fff;border-radius:8px;min-width:32px;height:32px;display:grid;place-items:center}
+/* solution */
+.claimsvg{width:100%;height:auto;display:block}
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.states{grid-template-columns:minmax(0,1fr)}}
+.st{border-radius:14px;padding:18px;border:1px solid var(--line)}
+.formula{font:600 clamp(16px,2vw,22px) "Inter Tight",Inter,sans-serif;background:var(--bg2);border:1px dashed var(--red2);border-radius:12px;padding:16px;overflow-x:auto;white-space:nowrap}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+/* features */
+.fgroup{margin-bottom:34px}
+.feat{display:flex;gap:14px;align-items:flex-start}
+.feat h3{font-size:17px;margin-bottom:4px}
+.feat p{font-size:15px;color:var(--mute);margin:0}
+.new{font-size:12px;font-weight:700;color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 50%,transparent);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+/* architecture */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.stn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;z-index:1}
+.stn b{display:block;font:800 17px "Inter Tight",Inter,sans-serif;margin:8px 0 4px}
+.stn span{font-size:14px;color:var(--mute)}
+.track{position:absolute;left:4%;right:4%;top:38px;height:2px;background:var(--line)}
+.tok{position:absolute;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);animation:tok 5s linear infinite}
+@keyframes tok{from{left:0}to{left:calc(100% - 14px)}}
+@media(max-width:800px){.pipe{grid-template-columns:minmax(0,1fr)}.track{display:none}}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.layer>b{background:var(--red);border-radius:10px;padding:10px;text-align:center;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid var(--red);background:#2a0c0e;white-space:nowrap}
+.chip.later{border:1px dashed #6e6e78;background:none;color:var(--mute);font-weight:500}
+@media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr)}}
+/* simulator */
+.simhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font:800 clamp(24px,2.6vw,32px)/1.05 "Inter Tight",Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--mute);font-size:13px}
+.kpi .tgt{font-size:12.5px;margin-top:4px;font-weight:600}
+.simgrid{display:grid;grid-template-columns:270px minmax(0,1fr) 430px;gap:14px;align-items:start}
+@media(max-width:1280px){.simgrid{grid-template-columns:260px minmax(0,1fr)}.wf{grid-column:1/-1}}
+@media(max-width:760px){.simgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h3{font-size:16px;margin-bottom:10px}
+.ctl{margin-bottom:14px}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:4px;gap:8px}
+.ctl label output{color:var(--red);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.tog{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;cursor:pointer;min-height:40px}
+.tog input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.tog small{display:block;color:var(--mute);font-size:12.5px}
+.gwrap{position:relative;height:clamp(400px,48vw,560px);background:radial-gradient(circle at 50% 40%,#16131c,#0d0d13);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gwrap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mute);pointer-events:none;right:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.ghint{position:absolute;top:10px;right:12px;font-size:12.5px;color:var(--mute);pointer-events:none}
+.cmp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:13.5px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);transition:width .6s}
+.bar.ok i{background:var(--ok)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:-4px -4px 12px;padding:4px}
+.tabs button{flex:none;border:1px solid var(--line);background:none;color:var(--mute);border-radius:999px;padding:8px 13px;font:600 13.5px Inter,sans-serif;cursor:pointer;min-height:38px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+input[type=search],input[type=text],select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);min-height:44px}
+.res{display:grid;gap:6px;margin:10px 0}
+.res button{text-align:left;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:10px;padding:10px 12px;font:14px Inter,sans-serif;cursor:pointer}
+.res button:hover{border-color:var(--red)}
+.brief h4{font:800 20px "Inter Tight",Inter,sans-serif;margin:4px 0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.b-Confirmed{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.b-Probable{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.b-Unknown{background:#2a2a36;color:var(--mute)}
+.b-Stale{background:color-mix(in srgb,var(--red) 22%,transparent);color:#ff8a8c}
+.pitch{background:color-mix(in srgb,var(--red) 16%,transparent);border:1px solid var(--red2);border-radius:12px;padding:12px;margin:10px 0;font-size:14.5px}
+.claims .row{border-bottom:1px solid var(--line);padding:9px 0;cursor:pointer}
+.claims .row:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.claims .top1{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:14px}
+.claims .f{color:var(--mute);font-weight:600;font-size:13px}
+.claims .ev{display:none;margin-top:8px;font-size:13px;color:var(--mute);background:var(--bg2);border-radius:8px;padding:8px 10px}
+.claims .row.open .ev{display:block}
+.cbar{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.cbar i{display:block;height:100%}
+.list .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list .it small{display:block;color:var(--mute);font-size:12.5px}
+.pair{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13.5px}
+.pair .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ev-chip{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border-radius:999px;font-size:12px;background:#22222c}
+.ev-chip.s{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.ev-chip.n{background:color-mix(in srgb,var(--red) 18%,transparent);color:#ff8a8c}
+.log{font-size:13px;color:var(--mute);max-height:180px;overflow:auto;border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.errs{margin-top:14px}
+.errs .e{font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--line)}
+/* criteria */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(5,5,9,.72);display:none;place-items:center;padding:16px}
+.modal.on{display:grid;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.mbox{background:var(--bg2);border:1px solid var(--red2);border-radius:18px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:clamp(18px,3vw,30px);animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.92) translateY(10px);opacity:0}}
+.mcrit{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);animation:slide .5s both}
+@keyframes slide{from{opacity:0;transform:translateX(-12px)}}
+.mcrit .w{width:32px;height:32px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:800 15px "Inter Tight",Inter,sans-serif}
+.mcrit small{color:var(--mute);display:block;font-size:13.5px}
+.dock{position:fixed;right:16px;bottom:16px;z-index:40;width:min(330px,calc(100vw - 32px));background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+.dock.on{display:block}
+.dock header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;cursor:pointer;font-weight:700;font-size:14px;gap:8px}
+.dock ul{list-style:none;margin:0;padding:0 14px 12px;font-size:13.5px}
+.dock.min ul{display:none}
+.dock li{display:flex;gap:8px;align-items:center;padding:5px 0;color:var(--mute)}
+.dock li i{width:18px;height:18px;border-radius:50%;border:2px solid #555;flex:none;display:grid;place-items:center;font-style:normal;font-size:11px}
+.dock li.done{color:var(--ink)}
+.dock li.done i{background:var(--ok);border-color:var(--ok);color:#111}
+.toasts{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:70;display:grid;gap:8px;width:min(440px,calc(100vw - 32px))}
+.toast{background:#13261a;border:1px solid var(--ok);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;animation:tin .4s cubic-bezier(.2,.9,.3,1.3)}
+.toast.info{background:var(--bg2);border-color:var(--line)}
+@keyframes tin{from{transform:translateY(-14px) scale(.95);opacity:0}}
+/* market */
+.hbar{display:grid;grid-template-columns:150px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:10px 0;font-size:14.5px}
+.hbar .bar{height:22px;border-radius:6px}
+.hbar .bar i{transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.peer{width:100%;height:auto;display:block}
+.rev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.rev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rev div{background:var(--bg2);border-radius:12px;padding:16px}
+.rev b{display:block;font:800 24px "Inter Tight",Inter,sans-serif;color:var(--red);white-space:nowrap}
+/* team */
+.mem{text-align:left}
+.av{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;font:800 30px "Inter Tight",Inter,sans-serif;color:#fff;margin-bottom:14px;background:linear-gradient(135deg,var(--red),#5b0f12)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-id" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h5M13 14h4"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M7 7h10M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-file2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="m23 6-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m1 6 7-4 8 4 7-4v16l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></symbol>
+<symbol id="i-thumb" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z"/></symbol>
+<symbol id="i-graph" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-head" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 1 .7V2l-3 2-3-2-3 2-3-2-3 2z"/><path d="M8 8h8M8 12h8"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m5 3 14 9-14 9z"/></symbol>
+</defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#overview"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="8" cy="8" r="4" fill="#ed2024"/><circle cx="22" cy="10" r="3" fill="#f4f4f7"/><circle cx="14" cy="22" r="5" fill="#ed2024"/><path d="M8 8 22 10 14 22Z" fill="none" stroke="#f4f4f7" stroke-width="1.5"/></svg><span>ProofGraph<small>Team MARSZ · Code Red ’26</small></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#features">Features</a><a href="#architecture">Architecture</a><a href="#simulator" class="sim">Simulator</a><a href="#market">Market</a><a href="#team">Team</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- OVERVIEW -->
+<section class="view" id="v-overview">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="pill r" style="margin-bottom:18px">Startup track · Think Robotics · PS 01</div>
+        <h1>Every customer fact, with its proof.</h1>
+        <p class="lead">ProofGraph turns scattered orders, Gmail enquiries, shipping PINs, web sessions and public records into one customer graph for Indian B2B commerce. Each fact carries its sources, when it was last seen and how sure we are. Then it tells a field rep what to pitch.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn pri" href="#simulator">Open the simulator</a><a class="btn" href="#problem">How we answer the brief</a></div>
+      </div>
+      <div class="heroart" aria-label="Five fragments of one buyer merge into one profile">
+        <svg viewBox="0 0 560 480" role="img">
+          <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1d28"/><stop offset="1" stop-color="#121219"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ed2024" stop-opacity=".35"/><stop offset="1" stop-color="#ed2024" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="290" cy="245" r="230" fill="url(#glow)"/>
+          <g class="prof" style="transform-origin:290px 245px">
+            <rect x="160" y="120" width="260" height="250" rx="22" fill="url(#hg)" stroke="#f4f4f7" stroke-opacity=".5"/>
+            <text x="184" y="158" fill="#a9a9b8" font-size="12" font-family="Inter">ProofGraph · account brief</text>
+            <text x="184" y="186" fill="#f4f4f7" font-size="19" font-weight="700" font-family="Inter Tight">Acme Robotics Pvt Ltd</text>
+            <text x="184" y="208" fill="#6fd08c" font-size="13" font-weight="700" font-family="Inter">Confirmed · 0.94</text>
+            <g font-family="Inter" font-size="12.5" fill="#d9d9e2">
+              <text x="184" y="236"><tspan font-weight="700">Merged</tspan> order, Gmail, 2 PINs, 2 GSTINs</text>
+              <text x="184" y="258"><tspan font-weight="700">Buys</tspan> frames, motors, ESCs</text>
+              <text x="184" y="280"><tspan font-weight="700">Gap</tspan> no flight controller</text>
+              <text x="184" y="302"><tspan font-weight="700">Tender</tspan> GeM, 12 days ago</text>
+            </g>
+            <rect x="184" y="318" width="212" height="34" rx="17" fill="#ed2024"/>
+            <text x="290" y="340" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Inter">Pitch: flight controller + LiPo</text>
+          </g>
+          <g font-family="Inter" font-size="12.5" font-weight="600" fill="#f4f4f7">
+            <g class="frag" style="--dx:-120px;--dy:-120px;animation-delay:0s"><rect x="200" y="150" width="180" height="36" rx="18" fill="#1d1d28" stroke="#ed2024"/><text x="290" y="173" text-anchor="middle">Order · Acme Robotics Pvt Ltd</text></g>
+            <g class="frag" style="--dx:150px;--dy:-110px;animation-delay:.25s"><rect x="210" y="190" width="160" height="36" rx="18" fill="#1d1d28" stroke="#ff7a59"/><text x="290" y="213" text-anchor="middle">rahul.s42@gmail.com</text></g>
+            <g class="frag" style="--dx:-150px;--dy:40px;animation-delay:.5s"><rect x="215" y="230" width="150" height="36" rx="18" fill="#1d1d28" stroke="#e8c547"/><text x="290" y="253" text-anchor="middle">Ships to 560058, 560099</text></g>
+            <g class="frag" style="--dx:150px;--dy:60px;animation-delay:.75s"><rect x="220" y="270" width="140" height="36" rx="18" fill="#1d1d28" stroke="#8ab4ff"/><text x="290" y="293" text-anchor="middle">Session · IP 49.37.x.x</text></g>
+            <g class="frag" style="--dx:-30px;--dy:150px;animation-delay:1s"><rect x="205" y="310" width="170" height="36" rx="18" fill="#1d1d28" stroke="#6fd08c"/><text x="290" y="333" text-anchor="middle">GSTIN 29AAACA…1Z5</text></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="stats" id="ovstats"></div><p class="mute" style="font-size:13px;margin-top:8px" id="ovnote">Measured live in your browser on our synthetic, labelled Indian B2B dataset.</p></div>
+  <div class="wrap band">
+    <h2>One graph, four workflows</h2>
+    <p class="mute" style="max-width:62ch">The brief asks for a single connected model that serves a field rep, a telecaller, a marketer and a sales leader. Each one asks a different question of the same graph.</p>
+    <div class="grid g4" id="ovflows"></div>
+  </div>
+  <div class="wrap band" style="padding-top:0">
+    <div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:linear-gradient(120deg,#2a0c0e,#16161f)">
+      <div><h2 style="margin-bottom:6px">See it resolve 200+ messy records</h2><p class="mute" style="margin:0">Change the noise, switch features off, label merges by hand and delete a person’s data. The scores update as you go.</p></div>
+      <a class="btn pri" href="#simulator">Start the simulator</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="view" id="v-problem">
+  <div class="ps-head"><div class="wrap band">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><span class="pill r">Track 6 · Startup track</span><span class="pill">Think Robotics</span><span class="pill">PS 01</span><span class="pill">Finale 28–29 Dec 2026, BMSIT&amp;M</span><span class="pill">Team of 3–4</span></div>
+    <h1 style="max-width:18ch">Customer knowledge graph for hybrid B2B commerce</h1>
+    <p class="lead mute" style="max-width:64ch;font-size:18px">A B2B marketplace for robotics, automation, electronic components, drones and 3D printing sells both online and through field sales. One customer shows up under several names, personal email accounts, many shipping addresses, browsing history and scattered public records. The brief: connect these fragments, rate how trustworthy each claim is, and turn the evidence into sales actions. The main user is a field salesperson on a phone.</p>
+  </div></div>
+  <div class="wrap band">
+    <h2>The nine requirements, and our answer to each</h2>
+    <div class="reqs" id="reqs"></div>
+  </div>
+  <div class="wrap band" style="padding-top:0">
+    <div class="grid g2">
+      <div class="card"><h2 style="font-size:28px">How it is judged</h2><p class="mute">In the brief’s own order of weight. No numeric pass mark is set.</p><div id="critlist"></div></div>
+      <div class="card"><h2 style="font-size:28px">Constraints we design for</h2><div id="cons"></div></div>
+    </div>
+  </div>
+  <div class="wrap band" style="padding-top:0">
+    <h2>Rounds and what we bring to each</h2>
+    <div class="grid g3" id="rounds"></div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="view" id="v-solution">
+  <div class="wrap band">
+    <h1 style="max-width:20ch">Claims, not columns</h1>
+    <p class="lead mute" style="max-width:62ch;font-size:18px">A normal CRM stores one value per field and forgets where it came from. ProofGraph stores every fact as a claim: the value, every source that saw it, when each source last saw it, and a confidence that falls as evidence gets old.</p>
+    <div class="grid g2" style="align-items:center;margin-top:26px">
+      <svg class="claimsvg" viewBox="0 0 560 330" role="img" aria-label="Anatomy of a claim">
+        <rect x="150" y="110" width="260" height="110" rx="16" fill="#16161f" stroke="#ed2024" stroke-width="2"/>
+        <text x="172" y="142" fill="#a9a9b8" font-size="13" font-family="Inter">Claim · Tender signal</text>
+        <text x="172" y="170" fill="#f4f4f7" font-size="19" font-weight="700" font-family="Inter Tight">LiDAR on GeM + CPPP</text>
+        <rect x="172" y="186" width="150" height="8" rx="4" fill="#2a2a36"/><rect x="172" y="186" width="104" height="8" rx="4" fill="#f0b84a"/>
+        <text x="332" y="195" fill="#f0b84a" font-size="13" font-weight="700" font-family="Inter">0.69 Probable</text>
+        <g font-family="Inter" font-size="13" fill="#f4f4f7">
+          <rect x="10" y="20" width="170" height="54" rx="12" fill="#1d1d28" stroke="#e8c547"/><text x="24" y="43">GeM tender #4471</text><text x="24" y="62" fill="#a9a9b8" font-size="12">public · 12 days ago</text>
+          <rect x="380" y="20" width="170" height="54" rx="12" fill="#1d1d28" stroke="#e8c547" stroke-dasharray="5 4"/><text x="394" y="43">CPPP mirror</text><text x="394" y="62" fill="#a9a9b8" font-size="12">same origin, counts once</text>
+          <rect x="10" y="256" width="170" height="54" rx="12" fill="#1d1d28" stroke="#3a3a48"/><text x="24" y="279">Reliability 0.75</text><text x="24" y="298" fill="#a9a9b8" font-size="12">public tender portal</text>
+          <rect x="380" y="256" width="170" height="54" rx="12" fill="#1d1d28" stroke="#3a3a48"/><text x="394" y="279">Freshness 0.76</text><text x="394" y="298" fill="#a9a9b8" font-size="12">half-life 30 days</text>
+        </g>
+        <path d="M180 64 220 110M380 64 340 110M180 270 220 220M380 270 340 220" stroke="#ed2024" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+      </svg>
+      <div>
+        <h3>The confidence of a claim</h3>
+        <div class="formula">confidence = 1 − ∏ (1 − reliability × freshness)</div>
+        <p class="mute" style="margin-top:12px">Taken over independent origins only. Two sources that copy the same tender count once. A fresh order outweighs a year-old Udyam record. When a source stops reporting, its weight halves every half-life, so the answer slides from Confirmed to Probable to Unknown instead of breaking.</p>
+        <div class="scroll"><table><thead><tr><th>Source</th><th class="n">Reliability</th><th class="n">Half-life</th><th class="n">Stale after</th></tr></thead><tbody id="reltable"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap band" style="padding-top:0">
+    <h2>Three honest states</h2>
+    <div class="states">
+      <div class="st" style="border-color:var(--ok)"><span class="badge b-Confirmed">Confirmed</span><h3 style="margin-top:10px">≥ 0.85</h3><p class="mute" style="margin:0">Independent sources agree and are fresh. Safe to act on in a meeting.</p></div>
+      <div class="st" style="border-color:var(--warn)"><span class="badge b-Probable">Probable</span><h3 style="margin-top:10px">0.50 – 0.85</h3><p class="mute" style="margin:0">Shown with its evidence, so the rep can judge. Never silently merged.</p></div>
+      <div class="st"><span class="badge b-Unknown">Unknown</span><h3 style="margin-top:10px">&lt; 0.50 or stale</h3><p class="mute" style="margin:0">We say we don’t know. Old facts are flagged, never shown as current.</p></div>
+    </div>
+  </div>
+  <div class="wrap band" style="padding-top:0">
+    <div class="grid g2">
+      <div class="card">
+        <h2 style="font-size:28px">When do two records merge?</h2>
+        <p class="mute">Two tests, both required: the match probability clears the threshold (0.90 by default) and the pair earns at least 2 evidence points.</p>
+        <div class="scroll"><table><thead><tr><th>Evidence</th><th class="n">Points</th></tr></thead><tbody>
+          <tr><td>Same GSTIN, same PAN, same phone, same company email, logged-in account</td><td class="n">1 each</td></tr>
+          <tr><td>Exact name after Indian normalisation</td><td class="n">1.5</td></tr>
+          <tr><td>Similar name, same PIN or district, same contact person</td><td class="n">0.5 each</td></tr>
+          <tr><td>Shared IP, shared Gmail domain</td><td class="n">0</td></tr>
+          <tr><td>Different PAN (two legal entities)</td><td class="n">Never merge</td></tr>
+        </tbody></table></div>
+        <p class="mute" style="margin:12px 0 0;font-size:14px">Hard identifiers resolve first, exact names second, everything else last, so a PAN conflict can block a bad merge before it happens. Every merge keeps its evidence and can be undone.</p>
+      </div>
+      <div class="card">
+        <h2 style="font-size:28px">Worked example: Acme Robotics</h2>
+        <svg viewBox="0 0 520 300" style="width:100%;height:auto" role="img" aria-label="Seven records linked to one account">
+          <g font-family="Inter" font-size="12.5" fill="#f4f4f7">
+            <g stroke-width="1.6" fill="none"><path d="M140 40 230 140M140 100 230 145M140 160 230 152M140 230 230 160" stroke="#8ab4ff"/><path d="M140 230 230 160" stroke="#8ab4ff" stroke-dasharray="5 4"/><path d="M380 50 290 140M380 140 300 150" stroke="#e8c547"/><path d="M380 240 290 160" stroke="#e8c547" stroke-dasharray="5 4"/></g>
+            <rect x="10" y="22" width="140" height="36" rx="10" fill="#1d1d28" stroke="#8ab4ff"/><text x="22" y="45">Order #1042 · GSTIN</text>
+            <rect x="10" y="82" width="140" height="36" rx="10" fill="#1d1d28" stroke="#8ab4ff"/><text x="22" y="105">Gmail enquiry</text>
+            <rect x="10" y="142" width="140" height="36" rx="10" fill="#1d1d28" stroke="#8ab4ff"/><text x="22" y="165">2 shipping PINs</text>
+            <rect x="10" y="212" width="140" height="36" rx="10" fill="#1d1d28" stroke="#8ab4ff" stroke-dasharray="5 4"/><text x="22" y="235">Session, shared IP</text>
+            <rect x="370" y="32" width="140" height="36" rx="10" fill="#1d1d28" stroke="#e8c547"/><text x="382" y="55">Udyam · same PAN</text>
+            <rect x="370" y="122" width="140" height="36" rx="10" fill="#1d1d28" stroke="#e8c547"/><text x="382" y="145">GeM tender ×2</text>
+            <rect x="370" y="222" width="140" height="36" rx="10" fill="#1d1d28" stroke="#e8c547" stroke-dasharray="5 4"/><text x="382" y="245">Job post: drone pilot</text>
+            <rect x="205" y="125" width="110" height="50" rx="12" fill="#ed2024"/><text x="260" y="146" text-anchor="middle" font-weight="700">Acme Robotics</text><text x="260" y="164" text-anchor="middle" font-size="11.5">Confirmed · 0.94</text>
+            <text x="12" y="285" fill="#a9a9b8" font-size="12">Solid: merged on 2+ points · Dashed: Probable, attached as evidence only</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="view" id="v-features">
+  <div class="wrap band">
+    <h1 style="max-width:22ch">Everything ProofGraph does</h1>
+    <p class="lead mute" style="max-width:62ch;font-size:18px">The deck had room for the headline features. Here is the full list, grouped by who it helps. Features marked <span class="new">Beyond the deck</span> are new in this build.</p>
+    <div id="featlist" style="margin-top:28px"></div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="view" id="v-architecture">
+  <div class="wrap band">
+    <h1>How data flows</h1>
+    <p class="lead mute" style="max-width:62ch;font-size:18px">Five stations, one direction, and a feedback loop from the field. New events re-score only the account they touch.</p>
+    <div class="pipe" style="margin-top:26px"><div class="track"><div class="tok"></div></div>
+      <div class="stn"><div class="ico"><svg class="i"><use href="#i-plug"/></svg></div><b>Ingest</b><span>Orders, enquiries, sessions, GST, Udyam, GeM, job posts. Names, GSTINs and PINs cleaned.</span></div>
+      <div class="stn"><div class="ico"><svg class="i"><use href="#i-lock"/></svg></div><b>Privacy tag</b><span>Personal fields split into a PII vault and tagged with a purpose.</span></div>
+      <div class="stn"><div class="ico"><svg class="i"><use href="#i-link"/></svg></div><b>Resolve</b><span>Score pairs, apply the false-merge guard, resolve in stages.</span></div>
+      <div class="stn"><div class="ico"><svg class="i"><use href="#i-graph"/></svg></div><b>Claim graph</b><span>Facts become claims with sources, dates and confidence.</span></div>
+      <div class="stn"><div class="ico"><svg class="i"><use href="#i-phone"/></svg></div><b>Serve</b><span>Brief, territory, leads, next needs. Rep taps flow back to Resolve.</span></div>
+    </div>
+  </div>
+  <div class="wrap band" style="padding-top:0">
+    <div class="grid g2">
+      <div class="card">
+        <h2 style="font-size:28px">The graph model</h2>
+        <p class="mute">One schema serves all four workflows. A new data type is a new node or edge, not a new table.</p>
+        <svg viewBox="0 0 520 330" style="width:100%;height:auto" role="img" aria-label="Entity relationship graph">
+          <g stroke="#3a3a48" stroke-width="1.6">
+            <path d="M260 165 110 60M260 165 410 60M260 165 90 170M260 165 430 170M260 165 120 280M260 165 400 280M410 60 470 120M120 280 260 300"/>
+          </g>
+          <g font-family="Inter" font-size="13" font-weight="600" fill="#f4f4f7" text-anchor="middle">
+            <circle cx="260" cy="165" r="44" fill="#ed2024"/><text x="260" y="170">Account</text>
+            <circle cx="110" cy="60" r="34" fill="#1d1d28" stroke="#ed2024"/><text x="110" y="65">Person</text>
+            <circle cx="410" cy="60" r="34" fill="#1d1d28" stroke="#ed2024"/><text x="410" y="65">Order</text>
+            <circle cx="470" cy="120" r="26" fill="#1d1d28" stroke="#3a3a48"/><text x="470" y="125" font-size="11.5">SKU</text>
+            <circle cx="90" cy="170" r="34" fill="#1d1d28" stroke="#ed2024"/><text x="90" y="175">Location</text>
+            <circle cx="430" cy="170" r="34" fill="#1d1d28" stroke="#ed2024"/><text x="430" y="175">Session</text>
+            <circle cx="120" cy="280" r="34" fill="#1d1d28" stroke="#ed2024"/><text x="120" y="285">Claim</text>
+            <circle cx="260" cy="300" r="26" fill="#1d1d28" stroke="#3a3a48"/><text x="260" y="305" font-size="11.5">Source</text>
+            <circle cx="400" cy="280" r="34" fill="#1d1d28" stroke="#ed2024"/><text x="400" y="278" font-size="12">External</text><text x="400" y="293" font-size="12">record</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card">
+        <h2 style="font-size:28px">Stack: now and later</h2>
+        <p class="mute">Solid chips run in the prototype. Dashed chips are the production path. Everything is open source and runs on a private server.</p>
+        <div id="stack"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATOR -->
+<section class="view" id="v-simulator">
+  <div class="wrap band" style="padding-top:28px">
+    <div class="simhead">
+      <div><h1 style="font-size:clamp(30px,4vw,44px);margin:0">ProofGraph simulator</h1><p class="mute" style="margin:4px 0 0">Synthetic Indian B2B data with a known answer key, resolved live in your browser.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="showcrit" type="button">Judging criteria</button><button class="btn sm pri" id="bench" type="button">Run benchmark (15 datasets)</button></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="simgrid">
+      <aside class="panel">
+        <h3>Dataset</h3>
+        <div class="ctl"><label for="s-n">Customer companies <output id="o-n"></output></label><input type="range" id="s-n" min="10" max="40" step="1" value="24"></div>
+        <div class="ctl"><label for="s-noise">Mess level <output id="o-noise"></output></label><input type="range" id="s-noise" min="0" max="1" step=".05" value=".35"></div>
+        <div class="ctl"><label for="s-ip">Shared office IPs <output id="o-ip"></output></label><input type="range" id="s-ip" min="0" max=".8" step=".05" value=".3"></div>
+        <button class="btn sm" id="regen" type="button" style="width:100%;justify-content:center"><svg class="i"><use href="#i-refresh"/></svg>New dataset</button>
+        <h3 style="margin-top:18px">Resolver</h3>
+        <div class="ctl"><label for="s-T">Merge threshold <output id="o-T"></output></label><input type="range" id="s-T" min=".5" max=".99" step=".01" value=".9"></div>
+        <div class="ctl"><label for="s-P">Probable threshold <output id="o-P"></output></label><input type="range" id="s-P" min=".2" max=".9" step=".05" value=".5"></div>
+        <label class="tog"><input type="checkbox" id="c-guard" checked><span>False-merge guard<small>2+ evidence points, PAN cannot-link</small></span></label>
+        <label class="tog"><input type="checkbox" id="c-pan" checked><span>GSTIN → PAN linking<small>branches in other states</small></span></label>
+        <label class="tog"><input type="checkbox" id="c-norm" checked><span>Indian name normalisation<small>Pvt Ltd, Shree/Sri, M/s</small></span></label>
+        <label class="tog"><input type="checkbox" id="c-pin" checked><span>PIN typo tolerance<small>one wrong digit, same district</small></span></label>
+        <h3 style="margin-top:18px">Live events</h3>
+        <div style="display:grid;gap:8px">
+          <button class="btn sm" type="button" data-ev="order">+ New order arrives</button>
+          <button class="btn sm" type="button" data-ev="session">+ Web session arrives</button>
+          <button class="btn sm" type="button" data-ev="tender">+ Tender published</button>
+        </div>
+        <div class="log" id="evlog" aria-live="polite"></div>
+      </aside>
+      <div>
+        <div class="gwrap" id="gwrap"><canvas id="graph" aria-label="Resolution graph: each cluster is one resolved account"></canvas>
+          <div class="ghint">Click a cluster to open its brief</div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="panel errs" id="errs"></div>
+      </div>
+      <div class="panel wf">
+        <div class="tabs" role="tablist" id="wftabs">
+          <button role="tab" data-t="brief" aria-selected="true">Account brief</button>
+          <button role="tab" data-t="territory">Territory</button>
+          <button role="tab" data-t="leads">Leads</button>
+          <button role="tab" data-t="review">Review queue</button>
+          <button role="tab" data-t="fresh">Freshness</button>
+          <button role="tab" data-t="privacy">Privacy</button>
+        </div>
+        <div id="wfbody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="view" id="v-market">
+  <div class="wrap band">
+    <h1 style="max-width:20ch">A huge market that still buys offline</h1>
+    <p class="lead mute" style="max-width:62ch;font-size:18px">Indian MSMEs spend about ₹124.9 trillion a year on procurement and only 30–40% of it is digital. Field sales will stay for years, so the win is to make every visit smarter.</p>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card">
+        <h3>MSME procurement, per year</h3>
+        <svg viewBox="0 0 200 200" style="width:62%;display:block;margin:8px auto" role="img" aria-label="About 35 percent digital">
+          <circle cx="100" cy="100" r="76" fill="none" stroke="#2a2a36" stroke-width="26"/>
+          <circle cx="100" cy="100" r="76" fill="none" stroke="#ed2024" stroke-width="26" stroke-dasharray="167 478" transform="rotate(-90 100 100)"><animate attributeName="stroke-dasharray" from="0 478" to="167 478" dur="1.4s" fill="freeze"/></circle>
+          <text x="100" y="98" text-anchor="middle" fill="#f4f4f7" font-family="Inter Tight" font-weight="800" font-size="28">₹124.9T</text>
+          <text x="100" y="120" text-anchor="middle" fill="#a9a9b8" font-family="Inter" font-size="12">30–40% digital</text>
+        </svg>
+        <p class="mute" style="font-size:13px;margin:0">India SME Forum, MSME Digital Procurement Report 2026.</p>
+      </div>
+      <div class="card">
+        <h3>Our buyers’ markets grow fast</h3>
+        <p class="mute" style="font-size:14px">Forecast growth per year, India</p>
+        <div id="cagr"></div>
+        <p class="mute" style="font-size:13px;margin:8px 0 0">MarketsandMarkets 2025–30; Mordor Intelligence 2026–31.</p>
+      </div>
+      <div class="card">
+        <h3>Trends on our side</h3>
+        <div id="trends"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap band" style="padding-top:0">
+    <div class="grid g2">
+      <div class="card">
+        <h2 style="font-size:28px">Where existing tools sit</h2>
+        <p class="mute" style="font-size:14px">Our assessment. Global contact databases are thin on Indian SMEs; Indian company-data APIs are verified but do not score each fact; CRMs store what reps type; entity-resolution engines don’t do sales.</p>
+        <svg class="peer" viewBox="0 0 520 330" role="img" aria-label="Peer map">
+          <path d="M50 20V290H510" stroke="#6e6e78" stroke-width="1.5" fill="none"/>
+          <path d="M280 20V290M50 155H510" stroke="#2a2a36" stroke-dasharray="4 5"/>
+          <text x="280" y="318" text-anchor="middle" fill="#a9a9b8" font-family="Inter" font-size="13">Understands Indian business identity (GSTIN, PAN, PIN) →</text>
+          <text x="18" y="155" text-anchor="middle" fill="#a9a9b8" font-family="Inter" font-size="13" transform="rotate(-90 18 155)">Evidence and confidence per fact →</text>
+          <g font-family="Inter" font-size="13.5" fill="#f4f4f7" id="peerdots"></g>
+        </svg>
+        <p style="font-size:14.5px;margin:6px 0 0"><b class="red">Trend:</b> ZoomInfo now sells a “GTM Context Graph”, so sales data is moving to graphs. <b class="red">Gap:</b> nobody builds that graph for Indian SMB identity, on private servers.</p>
+      </div>
+      <div class="card">
+        <h2 style="font-size:28px">How it earns</h2>
+        <div class="rev">
+          <div><small class="mute">Seat SaaS</small><b>₹1.5–3K</b><span style="font-size:13.5px">per rep / month</span></div>
+          <div><small class="mute">Platform</small><b>Tiered</b><span style="font-size:13.5px">by accounts + enrichment</span></div>
+          <div><small class="mute">Private</small><b>Annual</b><span style="font-size:13.5px">on-prem licence + support</span></div>
+          <div><small class="mute">Onboarding</small><b>One-time</b><span style="font-size:13.5px">connect CRM, orders, web</span></div>
+        </div>
+        <h3 style="margin-top:22px">Go-to-market</h3>
+        <div class="list">
+          <div class="it"><div><b>Beachhead</b><small>Hybrid sellers of robotics, drones, automation and 3D printing, including school tinkering labs and college labs that buy on budget cycles</small></div></div>
+          <div class="it"><div><b>Next</b><small>Any Indian B2B distributor with field reps: electrical, industrial MRO, lab equipment</small></div></div>
+          <div class="it"><div><b>ROI story</b><small>Fewer blind visits, faster prep, re-orders found from build gaps and look-alike leads</small></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="mute" style="font-size:12.5px;margin-top:14px">Sources: India SME Forum (2026); MarketsandMarkets, India drone and intelligent robotics markets; Mordor Intelligence, India e-commerce B2B segment 2026–31; Ministry of MSME, Udyam registrations (July 2026); Union Budget 2025–26 and Ministry of Education (Atal Tinkering Labs); ZoomInfo product pages.</p>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="view" id="v-team">
+  <div class="wrap band">
+    <h1>Team MARSZ</h1>
+    <p class="lead mute" style="max-width:60ch;font-size:18px">Four builders working on ProofGraph for Code Red ’26, Think Robotics PS 01.</p>
+    <div class="grid g4" id="teamgrid" style="margin-top:26px"></div>
+  </div>
+  <div class="wrap band" style="padding-top:0">
+    <div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:linear-gradient(120deg,#2a0c0e,#16161f)">
+      <div><h2 style="margin-bottom:6px">Ask us anything at the finale</h2><p class="mute" style="margin:0">BMSIT&amp;M, Bengaluru · 28–29 December 2026. Bring a company name or a PIN code and we’ll answer with sources and confidence.</p></div>
+      <a class="btn pri" href="#simulator">Try it now</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span><b style="color:var(--ink)">ProofGraph</b> · Team MARSZ · Code Red ’26, BMSIT&amp;M</span><span>All data in the simulator is synthetic and generated in your browser.</span></div></footer>
+
+<div class="modal" id="critmodal" role="dialog" aria-modal="true" aria-labelledby="crittitle">
+  <div class="mbox">
+    <div class="pill r" style="margin-bottom:12px">Think Robotics PS 01 · evaluation</div>
+    <h2 id="crittitle" style="font-size:30px">What the judges score, and where to see it</h2>
+    <p class="mute" style="margin-bottom:6px">Each criterion lights up in the checklist (bottom right) once you have tried it here.</p>
+    <div id="critmodalist"></div>
+    <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn pri" id="critgo" type="button">Start exploring</button><span class="mute" style="font-size:13.5px;align-self:center">Code Red also scores problem fit, differentiation, completeness, execution, UX and business model.</span></div>
+  </div>
+</div>
+<div class="modal" id="benchmodal" role="dialog" aria-modal="true" aria-labelledby="benchtitle">
+  <div class="mbox"><h2 id="benchtitle" style="font-size:28px">Benchmark: 15 fresh datasets</h2><div id="benchbody"></div><button class="btn pri" type="button" id="benchclose" style="margin-top:16px">Close</button></div>
+</div>
+<div class="dock min" id="dock"><header id="dockh"><span>Judging criteria · <span id="dockc">0/6</span></span><span class="mute">▾</span></header><ul id="docklist"></ul></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+const ENG = (() => {
+  const rngOf = seed => { let s = (seed * 9301 + 49297) % 2147483647; if (s <= 0) s += 2147483646; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+  const AN = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const gstCheck = s => { let sum = 0; for (let i = 0; i < 14; i++) { const p = AN.indexOf(s[i]) * (i % 2 ? 2 : 1); sum += Math.floor(p / 36) + p % 36; } return AN[(36 - sum % 36) % 36]; };
+  const DIST = [
+    { d: 'Bengaluru Urban', city: 'Bengaluru', st: '29', pins: ['560058', '560099', '560100', '560073'] },
+    { d: 'Pune', city: 'Pune', st: '27', pins: ['411026', '411018', '411057'] },
+    { d: 'Chennai', city: 'Chennai', st: '33', pins: ['600032', '600058', '600096'] },
+    { d: 'Mysuru', city: 'Mysuru', st: '29', pins: ['570016', '570018'] },
+    { d: 'Hyderabad', city: 'Hyderabad', st: '36', pins: ['500032', '500037', '500081'] },
+    { d: 'Coimbatore', city: 'Coimbatore', st: '33', pins: ['641021', '641035'] }];
+  const PIN2D = {}; DIST.forEach(x => x.pins.forEach(p => PIN2D[p] = x.d));
+  const BUILDS = {
+    drone: { label: 'Drone build', ind: 'Drone manufacturing', words: ['Drones', 'Aerotech', 'UAV Systems'], items: ['Drone frame', 'BLDC motors', 'ESCs', 'Flight controller', 'LiPo battery', 'Propellers', 'GPS module'] },
+    amr: { label: 'Mobile robot (AMR)', ind: 'Mobile robotics', words: ['Robotics', 'Mechatronics', 'Autonomy'], items: ['Robot chassis', 'Motor driver', 'LiDAR', 'SBC controller', 'Li-ion pack', 'Wheel encoders'] },
+    print: { label: '3D-printer farm', ind: '3D printing services', words: ['3D Labs', 'Additive', 'Prototyping'], items: ['FDM printers', 'Filament', 'Hotends', 'Nozzles', 'PEI sheets'] },
+    auto: { label: 'Factory automation', ind: 'Industrial automation', words: ['Automation', 'Controls', 'Engineering Works'], items: ['PLC', 'Servo motors', 'Servo drives', 'Proximity sensors', 'HMI panel'] }};
+  const PRICE = { 'Drone frame': 9, 'BLDC motors': 14, 'ESCs': 11, 'Flight controller': 16, 'LiPo battery': 12, 'Propellers': 3, 'GPS module': 6, 'Robot chassis': 22, 'Motor driver': 7, 'LiDAR': 38, 'SBC controller': 9, 'Li-ion pack': 15, 'Wheel encoders': 5, 'FDM printers': 60, 'Filament': 4, 'Hotends': 6, 'Nozzles': 2, 'PEI sheets': 3, 'PLC': 28, 'Servo motors': 34, 'Servo drives': 26, 'Proximity sensors': 5, 'HMI panel': 18 };
+  const PRE = ['Acme', 'Shree Ganesh', 'Vyom', 'Nexa', 'Tarang', 'Kaveri', 'Sahyadri', 'Arjun', 'Om Sai', 'Pragati', 'Vega', 'Trident', 'Indus', 'Sudarshan', 'Garuda', 'Akash', 'Nilgiri', 'Deccan', 'Saarthi', 'Prithvi', 'Kinetic', 'Shree Lakshmi', 'Orbit', 'Navya', 'Rudra', 'Tejas', 'Anant', 'Kalpa', 'Sankalp', 'Vistar', 'Aadhya', 'Dhruva', 'Ekam', 'Hiranya', 'Jyoti', 'Mitra', 'Param', 'Ravi', 'Swastik', 'Utkarsh', 'Varun', 'Yantra', 'Zenith', 'Bharat', 'Chetak', 'Gagan'];
+  const EDU = ['Institute of Technology', 'College of Engineering'];
+  const FIRST = ['Rahul', 'Priya', 'Arjun', 'Kavya', 'Vikram', 'Sneha', 'Karthik', 'Ananya', 'Rohit', 'Divya', 'Suresh', 'Meera', 'Aditya', 'Pooja', 'Naveen', 'Lakshmi', 'Imran', 'Farah', 'Joseph', 'Harpreet'];
+  const LAST = ['Sharma', 'Rao', 'Iyer', 'Patil', 'Reddy', 'Nair', 'Gowda', 'Kulkarni', 'Menon', 'Shaikh', 'Das', 'Singh', 'Pillai', 'Joshi'];
+  const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const SRC = { order: 'internal', enquiry: 'internal', session: 'web', gst: 'public', udyam: 'public', tender: 'public', job: 'public' };
+  const REL = { order: .95, enquiry: .7, session: .6, gst: .97, udyam: .85, tender: .75, job: .6, derived: .7 };
+  const HALF = { order: 180, enquiry: 120, session: 7, gst: 365, udyam: 365, tender: 30, job: 45 };
+  const VALID = { order: 365, enquiry: 180, session: 14, gst: 730, udyam: 730, tender: 60, job: 90 };
+
+  function generate(o) {
+    const R = rngOf(o.seed), pick = a => a[Math.floor(R() * a.length)], chance = p => R() < p;
+    const n = o.n, noise = o.noise, today = 200;
+    const used = new Set(), comps = [];
+    const mkPan = (base, t) => { let p; do { p = L[Math.floor(R() * 26)] + L[Math.floor(R() * 26)] + L[Math.floor(R() * 26)] + t + base[0].toUpperCase() + String(1000 + Math.floor(R() * 9000)) + L[Math.floor(R() * 26)]; } while (used.has(p)); used.add(p); return p; };
+    const mkGst = (st, pan) => { const s = st + pan + '1Z'; return s + gstCheck(s); };
+    const phone = () => '9' + String(Math.floor(R() * 1e9)).padStart(9, '0');
+    const person = () => pick(FIRST) + ' ' + pick(LAST);
+    const ipOf = () => '49.' + (36 + Math.floor(R() * 8)) + '.' + Math.floor(R() * 255) + '.' + Math.floor(R() * 255);
+    const usedNames = new Set();
+    function company(i, isLead) {
+      const bk = pick(Object.keys(BUILDS)), B = BUILDS[bk], edu = !isLead && chance(.12);
+      let pre; do { pre = pick(PRE); } while (usedNames.has(pre) && usedNames.size < PRE.length - 1); usedNames.add(pre);
+      const base = edu ? pre + ' ' + pick(EDU) : pre + ' ' + pick(B.words);
+      const legal = edu ? '' : pick(['Private Limited', 'Private Limited', 'Private Limited', 'LLP', 'Enterprises']);
+      const dist = pick(DIST), pins = [pick(dist.pins)]; if (chance(.5)) pins.push(pick(dist.pins)); if (chance(.25)) pins.push(pick(dist.pins));
+      const pan = mkPan(pre, legal === 'Private Limited' ? 'C' : legal === 'LLP' ? 'F' : edu ? 'T' : 'P');
+      const gst = [mkGst(dist.st, pan)];
+      if (!edu && chance(.25)) { const o2 = pick(DIST.filter(x => x.st !== dist.st)); gst.push(mkGst(o2.st, pan)); }
+      const items = B.items.slice(); const owned = items.filter(() => chance(.62)); if (owned.length < 2) owned.push(items[0], items[1]);
+      const own = [...new Set(owned)]; if (own.length === items.length) own.pop();
+      return { id: 'C' + i, base, legal, name: base + (legal ? ' ' + legal : ''), dist, pins: [...new Set(pins)], pan, gst, build: bk, owned: own, edu, isLead, phone: phone(), contact: person(), domain: chance(.7) && !edu ? pre.toLowerCase().replace(/[^a-z]/g, '') + pick(['tech', 'robotics', 'labs', 'works']) + '.in' : (edu ? pre.toLowerCase().replace(/[^a-z]/g, '') + '.edu.in' : null), ip: ipOf() };
+    }
+    for (let i = 0; i < n; i++) comps.push(company(i, false));
+    const twins = Math.round(n * (.06 + .14 * noise));
+    for (let t = 0; t < twins; t++) {
+      const src = comps[t * 2 % comps.length];
+      const alt = src.base.replace('Shree', 'Sri').replace(/s$/, '') + (src.base.endsWith('s') ? '' : 's');
+      const c = company(comps.length, false);
+      Object.assign(c, { base: alt, name: alt + (c.legal ? ' ' + c.legal : ''), dist: src.dist, pins: [src.pins[0]], ip: src.ip, twinOf: src.id, build: src.build, phone: chance(.7) ? src.phone : c.phone, contact: chance(.4) ? src.contact : c.contact });
+      c.gst = [mkGst(src.dist.st, c.pan)];
+      comps.push(c);
+    }
+    for (let i = 0; i < n; i++) if (chance(o.sharedIp)) { const other = pick(comps); if (other !== comps[i] && other.dist === comps[i].dist) comps[i].ip = other.ip; }
+    const leads = Math.round(n * .4);
+    for (let i = 0; i < leads; i++) comps.push(company(comps.length, true));
+
+    const SUF = { 'Private Limited': ['Pvt Ltd', 'Private Limited', 'Pvt. Ltd.', 'P Ltd', 'PVT LTD', ''], LLP: ['LLP', ''], Enterprises: ['Enterprises', 'Ent.', ''], '': [''] };
+    const typo = s => { const i = 1 + Math.floor(R() * (s.length - 3)); return s.slice(0, i) + s[i + 1] + s[i] + s.slice(i + 2); };
+    const variant = (c, k) => {
+      let b = c.base; if (chance(.5)) b = b.replace(/^Shree /, pick(['Sri ', 'Shri ', 'Shree ']));
+      if (chance(noise * .45 * k)) b = typo(b);
+      let s = b + ' ' + pick(SUF[c.legal]); s = s.trim();
+      if (chance(noise * .35 * k)) s = 'M/s ' + s; if (chance(noise * .25 * k)) s = s.toUpperCase();
+      return s;
+    };
+    const pinNoise = p => { if (!chance(noise * .3)) return p; const i = 3 + Math.floor(R() * 3); const d = (+p[i] + 1 + Math.floor(R() * 8)) % 10; return p.slice(0, i) + d + p.slice(i + 1); };
+    const recs = []; let rid = 0;
+    const add = (c, type, f) => recs.push(Object.assign({ id: 'R' + (rid++), type, src: SRC[type], truth: c.id, signal: false }, f));
+    for (const c of comps) {
+      if (!c.isLead) {
+        const no = 1 + Math.floor(R() * 3), email = c.domain ? c.contact.split(' ')[0].toLowerCase() + '@' + c.domain : null;
+        for (let k = 0; k < no; k++) {
+          const items = c.owned.filter(() => chance(.7)); if (!items.length) items.push(c.owned[0]);
+          add(c, 'order', { name: variant(c, 1), gstin: chance(.75 - noise * .35) ? pick(c.gst) : null, phone: chance(.85) ? c.phone : null, email: email && chance(.8) ? email : null, pin: pinNoise(pick(c.pins)), items, value: items.reduce((a, x) => a + PRICE[x] * (1 + Math.floor(R() * 3)), 0), person: c.contact, day: today - 5 - Math.floor(R() * 150) });
+        }
+        if (chance(.65)) {
+          const p = chance(.6) ? c.contact : person(), gm = p.toLowerCase().replace(' ', '.') + Math.floor(R() * 90 + 10) + '@gmail.com';
+          add(c, 'enquiry', { name: variant(c, 1.6), email: gm, phone: chance(.7) ? c.phone : phone(), person: p, pin: chance(.5) ? pick(c.pins) : null, day: today - Math.floor(R() * 60), asks: pick(BUILDS[c.build].items) });
+        }
+        const ns = 1 + Math.floor(R() * 2), miss = BUILDS[c.build].items.filter(x => !c.owned.includes(x));
+        for (let k = 0; k < ns; k++) {
+          const login = chance(.35) && c.domain;
+          add(c, 'session', { ip: c.ip, email: login ? c.contact.split(' ')[0].toLowerCase() + '@' + c.domain : null, person: login ? c.contact : null, pages: [pick(miss.length ? miss : c.owned), pick(BUILDS[c.build].items)], cart: chance(.3), day: today - Math.floor(R() * 12), signal: !login });
+        }
+      }
+      add(c, 'gst', { name: c.name, gstin: c.gst[0], pin: c.pins[0], day: today - 20 - Math.floor(R() * 200) });
+      if (c.gst[1]) add(c, 'gst', { name: c.name, gstin: c.gst[1], pin: null, day: today - 20 - Math.floor(R() * 200) });
+      if (chance(.55)) add(c, 'udyam', { name: variant(c, .6), pan: c.pan, pin: c.pins[0], industry: BUILDS[c.build].ind, day: today - 30 - Math.floor(R() * 300) });
+      if (chance(c.edu ? .7 : .3)) { const d = today - Math.floor(R() * 70), it = pick(BUILDS[c.build].items); add(c, 'tender', { name: variant(c, 1.2), portal: 'GeM', origin: 'T' + rid, cat: it, pin: c.pins[0], day: d, signal: true }); if (chance(.5)) add(c, 'tender', { name: variant(c, 1.2), portal: 'CPPP mirror', origin: 'T' + (rid - 1), cat: it, pin: c.pins[0], day: d + 1, signal: true }); }
+      if (chance(.3)) add(c, 'job', { name: variant(c, 1), role: pick(['Robotics engineer', 'Drone pilot', 'Embedded engineer', 'Automation technician']), city: c.dist.city, day: today - Math.floor(R() * 40), signal: true });
+    }
+    return { comps, recs, today };
+  }
+
+  const norm = s => (' ' + s.toLowerCase().replace(/[.,()]/g, ' ').replace(/\bm\/s\b/g, ' ') + ' ').replace(/\b(shree|shri|sri)\b/g, 'sri').replace(/\b(private limited|pvt|private|limited|ltd|p ltd|llp|enterprises|ent)\b/g, ' ').replace(/&/g, ' and ').replace(/\s+/g, ' ').trim();
+  function jw(a, b) {
+    if (a === b) return 1; const la = a.length, lb = b.length; if (!la || !lb) return 0;
+    const md = Math.max(0, Math.floor(Math.max(la, lb) / 2) - 1), ma = new Array(la).fill(false), mb = new Array(lb).fill(false); let m = 0;
+    for (let i = 0; i < la; i++) for (let j = Math.max(0, i - md); j < Math.min(lb, i + md + 1); j++) if (!mb[j] && a[i] === b[j]) { ma[i] = mb[j] = true; m++; break; }
+    if (!m) return 0; let t = 0, k = 0;
+    for (let i = 0; i < la; i++) if (ma[i]) { while (!mb[k]) k++; if (a[i] !== b[k]) t++; k++; }
+    const j = (m / la + m / lb + (m - t / 2) / m) / 3; let p = 0; while (p < 4 && a[p] === b[p]) p++;
+    return j + p * .1 * (1 - j);
+  }
+  const pinD = (p, tol) => { if (!p) return null; if (PIN2D[p]) return PIN2D[p]; if (!tol) return null; for (const k in PIN2D) { let d = 0; for (let i = 0; i < 6; i++) if (k[i] !== p[i]) d++; if (d === 1) return PIN2D[k]; } return null; };
+  const panOf = r => r.pan || (r.gstin ? r.gstin.slice(2, 12) : null);
+
+  function evid(a, b, cfg) {
+    let s = -6; const strong = [], weak = [], neg = []; let conflict = false, exact = false, area = false, auth = false;
+    if (a.gstin && b.gstin) {
+      if (a.gstin === b.gstin) { s += 9; strong.push('same GSTIN'); }
+      else if (cfg.pan && panOf(a) === panOf(b)) { s += 7; strong.push('same PAN inside both GSTINs (branch)'); }
+      else { s -= cfg.pan ? 12 : 3; neg.push('different GSTIN'); if (cfg.pan) conflict = true; }
+    } else {
+      const pa = cfg.pan ? panOf(a) : a.pan, pb = cfg.pan ? panOf(b) : b.pan;
+      if (pa && pb) { if (pa === pb) { s += 7; strong.push('same PAN'); } else { s -= 12; neg.push('different PAN'); conflict = true; } }
+    }
+    if (a.phone && b.phone) { if (a.phone === b.phone) { s += 6; strong.push('same phone'); } else s -= .5; }
+    if (a.email && b.email) {
+      if (a.email === b.email) { if ((a.type === 'session' || b.type === 'session') && !a.email.endsWith('gmail.com')) { s += 9; auth = true; strong.push('logged in as the same account'); } else { s += 5; strong.push('same email'); } }
+      else { const da = a.email.split('@')[1], db = b.email.split('@')[1]; if (da === db && da !== 'gmail.com') { s += 5; strong.push('same company domain'); } }
+    }
+    if (a.name && b.name) {
+      const na = cfg.norm ? norm(a.name) : a.name.toLowerCase(), nb = cfg.norm ? norm(b.name) : b.name.toLowerCase(), sim = jw(na, nb);
+      if (na === nb) { s += 8; strong.push('exact name' + (cfg.norm ? ' after Indian normalisation' : '')); exact = true; }
+      else if (sim >= .96) { s += 5; strong.push('name match ' + sim.toFixed(2)); }
+      else if (sim >= .9) { s += 3; weak.push('similar name ' + sim.toFixed(2)); }
+      else if (sim >= .8) { s += 1; weak.push('loose name ' + sim.toFixed(2)); }
+      else if (sim < .7) { s -= 4; neg.push('different name'); }
+    }
+    if (a.pin && b.pin) {
+      if (a.pin === b.pin) { s += 1.5; weak.push('same PIN'); area = true; }
+      else { const da = pinD(a.pin, cfg.pin), db = pinD(b.pin, cfg.pin); if (da && da === db) { s += 1; area = true; weak.push(PIN2D[a.pin] && PIN2D[b.pin] ? 'same district' : 'PIN typo, same district'); } else if (da && db) s -= 1; }
+    }
+    if (a.person && b.person && a.person === b.person) { s += 2; weak.push('same contact person'); }
+    if (a.ip && b.ip && a.ip === b.ip) { s += 2; weak.push('shared IP'); }
+    const pts = strong.length + (exact ? .5 : 0) + (area ? .5 : 0) + (weak.some(w => w.startsWith('similar')) ? .5 : 0) + (weak.includes('same contact person') ? .5 : 0) + (auth ? 1 : 0);
+    return { s, p: 1 / (1 + Math.exp(-s)), strong, weak, neg, conflict, exact, area, pts };
+  }
+
+  function resolve(recs, cfg, labels) {
+    const live = recs.filter(r => !r.gone), idx = new Map(live.map((r, i) => [r.id, i])), par = live.map((_, i) => i);
+    const find = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+    const pans = live.map(r => { const p = cfg.pan ? panOf(r) : (r.gstin || r.pan); return p ? new Set([p]) : new Set(); });
+    const edges = [], prob = [], pairs = [];
+    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+      const a = live[i], b = live[j], key = a.id + '|' + b.id, lab = labels[key];
+      const e = evid(a, b, cfg); if (e.p >= .2 || lab) pairs.push({ i, j, e, lab });
+    }
+    const stage = e => cfg.guard ? (e.strong.some(x => /GSTIN|PAN|logged/.test(x)) ? 0 : e.exact ? 1 : 2) : 0;
+    pairs.forEach(pr => pr.st = stage(pr.e));
+    pairs.sort((x, y) => (y.lab === 'yes') - (x.lab === 'yes') || x.st - y.st || y.e.p - x.e.p);
+    const cannot = Object.keys(labels).filter(k => labels[k] === 'no').map(k => k.split('|').map(id => idx.get(id))).filter(x => x[0] != null && x[1] != null);
+    const blocked = (ra, rb) => cannot.some(([x, y]) => { const fx = find(x), fy = find(y); return (fx === ra && fy === rb) || (fx === rb && fy === ra); });
+    const panClash = (ra, rb) => cfg.guard && pans[ra].size && pans[rb].size && ![...pans[ra]].some(p => pans[rb].has(p));
+    const union = (ra, rb, pr) => { par[rb] = ra; pans[rb].forEach(p => pans[ra].add(p)); edges.push(pr); };
+    for (const pr of pairs) {
+      const a = live[pr.i], b = live[pr.j], ra = find(pr.i), rb = find(pr.j); if (ra === rb) continue;
+      if (pr.lab === 'yes') { union(ra, rb, pr); continue; }
+      if (pr.lab === 'no' || blocked(ra, rb)) continue;
+      if (cfg.guard) {
+        if (a.signal || b.signal || pr.e.conflict || panClash(ra, rb)) continue;
+        if (pr.e.p >= cfg.T && pr.e.pts >= 2) union(ra, rb, pr);
+      } else if (pr.e.p >= cfg.T) union(ra, rb, pr);
+    }
+    const attach = {}, seen = new Set();
+    for (const pr of pairs) {
+      const a = live[pr.i], b = live[pr.j], ra = find(pr.i), rb = find(pr.j); if (ra === rb || pr.e.p < cfg.P || pr.lab === 'no') continue;
+      if (a.signal !== b.signal) { const sg = a.signal ? pr.i : pr.j, other = a.signal ? rb : ra; if (!attach[live[sg].id] || attach[live[sg].id].p < pr.e.p) attach[live[sg].id] = { root: other, p: pr.e.p, e: pr.e, to: a.signal ? b.id : a.id }; continue; }
+      if (a.signal || b.signal) continue;
+      const k = Math.min(ra, rb) + '-' + Math.max(ra, rb); if (seen.has(k)) continue; seen.add(k);
+      prob.push(pr);
+    }
+    const clusters = new Map(); live.forEach((r, i) => { const f = find(i); if (!clusters.has(f)) clusters.set(f, []); clusters.get(f).push(r); });
+    return { live, find, clusters, edges, prob, attach, root: id => find(idx.get(id)) };
+  }
+
+  function naive(recs) {
+    const live = recs.filter(r => !r.gone), par = live.map((_, i) => i), find = i => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; };
+    const keys = {};
+    live.forEach((r, i) => ['gstin', 'phone', 'email', 'ip'].forEach(k => { if (r[k]) { const kk = k + ':' + r[k]; if (kk in keys) par[find(i)] = find(keys[kk]); else keys[kk] = i; } }));
+    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) if (live[i].name && live[j].name && jw(live[i].name.toLowerCase(), live[j].name.toLowerCase()) >= .9) par[find(j)] = find(i);
+    return { live, find };
+  }
+
+  function metrics(res) {
+    const el = res.live.map((r, i) => [r, i]).filter(([r]) => !r.signal);
+    let tp = 0, fp = 0, fn = 0; const wrong = [], missed = [];
+    for (let x = 0; x < el.length; x++) for (let y = x + 1; y < el.length; y++) {
+      const [a, i] = el[x], [b, j] = el[y], same = a.truth === b.truth, merged = res.find(i) === res.find(j);
+      if (same && merged) tp++; else if (merged) { fp++; wrong.push([a, b]); } else if (same) { fn++; missed.push([a, b]); }
+    }
+    return { tp, fp, fn, match: tp + fn ? tp / (tp + fn) : 1, fmr: tp + fp ? fp / (tp + fp) : 0, wrong, missed };
+  }
+
+  function claims(cluster, res, data, today) {
+    const recs = cluster.slice(), root = res.root(cluster[0].id);
+    for (const id in res.attach) if (res.attach[id].root === root) { const r = res.live.find(x => x.id === id); if (r) recs.push(Object.assign({ _att: res.attach[id].p }, r)); }
+    const fresh = r => Math.pow(.5, Math.max(0, today - r.day) / HALF[r.type]);
+    const C = [];
+    const claim = (fact, value, srcs, pii) => {
+      if (!value || !srcs.length) return;
+      const by = {}; srcs.forEach(r => { const k = r.origin || r.id; const c = REL[r.type] * fresh(r) * (r._att || 1); if (!by[k] || by[k].c < c) by[k] = { c, r }; });
+      const o = Object.values(by), conf = 1 - o.reduce((a, x) => a * (1 - x.c), 1), last = Math.max(...srcs.map(r => r.day));
+      const stale = srcs.every(r => today - r.day > VALID[r.type]);
+      C.push({ fact, value, conf, state: stale ? 'Stale' : conf >= .85 ? 'Confirmed' : conf >= .5 ? 'Probable' : 'Unknown', last, srcs, origins: o.length, pii });
+    };
+    const g = recs.filter(r => r.type === 'gst'), orders = recs.filter(r => r.type === 'order');
+    const legal = (g[0] || orders[0] || recs.find(r => r.name) || {}).name;
+    claim('Legal name', legal, recs.filter(r => r.name && norm(r.name) === norm(legal || '')));
+    const gsts = [...new Set(recs.filter(r => r.gstin).map(r => r.gstin))];
+    gsts.forEach(x => claim('GSTIN', x + ' (' + ({ 29: 'Karnataka', 27: 'Maharashtra', 33: 'Tamil Nadu', 36: 'Telangana' }[x.slice(0, 2)] || 'state ' + x.slice(0, 2)) + ')', recs.filter(r => r.gstin === x)));
+    const pans = [...new Set(recs.map(panOf).filter(Boolean))]; if (pans.length) claim('PAN (derived)', pans.join(', '), recs.filter(r => panOf(r)));
+    const pins = [...new Set(recs.filter(r => r.pin).map(r => r.pin))];
+    if (pins.length) claim('Location', [...new Set(pins.map(p => pinD(p, true)).filter(Boolean))].join(', ') + ' · PIN ' + pins.join(', '), recs.filter(r => r.pin));
+    const ind = recs.find(r => r.type === 'udyam');
+    const items = [...new Set(orders.flatMap(r => r.items))];
+    let build = null, best = 0; for (const k in BUILDS) { const ov = items.filter(x => BUILDS[k].items.includes(x)).length; if (ov > best) { best = ov; build = k; } }
+    if (ind) claim('Industry', ind.industry, recs.filter(r => r.type === 'udyam' || r.type === 'job'));
+    else if (build) claim('Industry (inferred)', BUILDS[build].ind, orders.map(r => Object.assign({}, r, { type: 'order' })).slice(0, 1).map(r => Object.assign(r, { origin: 'derived' })));
+    if (items.length) claim('Buys', items.join(', '), orders);
+    const sess = recs.filter(r => r.type === 'session');
+    if (sess.length) claim('Browsing now', [...new Set(sess.flatMap(r => r.pages))].join(', '), sess);
+    const tend = recs.filter(r => r.type === 'tender'); if (tend.length) claim('Tender signal', tend[0].cat + ' on ' + [...new Set(tend.map(r => r.portal))].join(' + '), tend);
+    const jobs = recs.filter(r => r.type === 'job'); if (jobs.length) claim('Hiring', jobs.map(r => r.role).join(', ') + ' in ' + jobs[0].city, jobs);
+    const ppl = recs.filter(r => r.person && (r.phone || r.email));
+    if (ppl.length) claim('Contact', ppl[0].person + (ppl[0].phone ? ' · ' + ppl[0].phone.replace(/(\d{5})(\d{5})/, '$1 $2') : ''), ppl, true);
+    const value = orders.reduce((a, r) => a + r.value, 0), lastOrder = orders.length ? Math.max(...orders.map(r => r.day)) : null;
+    const miss = build ? BUILDS[build].items.filter(x => !items.includes(x)) : [];
+    const browsed = sess.filter(r => today - r.day <= 14).flatMap(r => r.pages);
+    miss.sort((a, b) => browsed.includes(b) - browsed.includes(a));
+    const edu = /Institute|College/.test(legal || '');
+    const stage = tend.length && today - tend[0].day < 45 ? 'Tendering' : sess.some(r => r.cart && today - r.day < 10) ? 'Evaluating (cart activity)' : lastOrder != null && today - lastOrder < 40 ? 'Active buyer' : lastOrder != null ? 'Repeat due' : 'Prospect';
+    let pitch = null;
+    if (build && miss.length) pitch = 'Bought ' + items.slice(0, 3).join(', ') + ' for a ' + BUILDS[build].label.toLowerCase() + ' but no ' + miss[0].toLowerCase() + (browsed.includes(miss[0]) ? ', and browsed it this fortnight' : '') + '.';
+    const idc = res.edges.filter(e => cluster.includes(res.live[e.i]) || cluster.includes(res.live[e.j]));
+    const conf = idc.length ? idc.reduce((a, e) => a + (e.lab === 'yes' ? .99 : e.e.p), 0) / idc.length : null;
+    return { recs, claims: C, legal, value, lastOrder, build, miss, items, pitch, edu, stage, conf, orders: orders.length, district: pins.length ? pinD(pins[0], true) : null, pins };
+  }
+
+  return { generate, resolve, naive, metrics, claims, evid, norm, jw, pinD, panOf, gstCheck, BUILDS, DIST, REL, HALF, VALID };
+})();
+</script><script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ico = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
+const COL = { order: '#ed2024', enquiry: '#ff7a59', session: '#8ab4ff', gst: '#6fd08c', udyam: '#3fb6a8', tender: '#e8c547', job: '#c792ea' };
+const TL = { order: 'Order', enquiry: 'Gmail enquiry', session: 'Web session', gst: 'GST record', udyam: 'Udyam record', tender: 'Tender', job: 'Job post' };
+const PURPOSE = { order: 'Fulfilment and invoicing', enquiry: 'Sales follow-up', session: 'Product analytics' };
+
+/* ---------- static content ---------- */
+const FLOWS = [
+  ['user', 'Field rep', 'Who am I meeting and what do I pitch?', 'A one-screen brief with a “pitch this because” line, offline and as voice.'],
+  ['head', 'Telecaller', 'Who should I call today in 5600xx?', 'PIN or district + category gives a call list ranked by value and recency.'],
+  ['mega', 'Marketer', 'Which drone builders lack a flight controller?', 'Need-based segments from build gaps, not just city or industry.'],
+  ['chart', 'Sales leader', 'Where is the next revenue coming from?', 'Territory heat, buying stages and look-alike leads from public records.']];
+const REQS = [
+  ['One connected, extensible model', 'Account, person, location, order, SKU, session, external record, claim and source live in one graph. A new data type is a new node or edge; all four workflows read the same graph.', 'architecture', 'See the model'],
+  ['Account brief', 'Search by company name, GSTIN, email domain or phone. One phone screen: identity confidence, purchases, browsing, tenders, hiring and a “pitch this because” line.', 'brief', 'Open a brief'],
+  ['Territory and segment queries', 'Filter by district, PIN, industry or build type. Accounts ranked by value × recency, with each one’s buying stage.', 'territory', 'Filter a territory'],
+  ['Lead discovery', 'Companies in public records that never ordered, ranked by how closely they resemble nearby paying customers, with the evidence for each.', 'leads', 'See leads'],
+  ['Next-need signals', 'Build-gap prediction from a SKU-to-build map, buying stage, tenders, hiring and budget-cycle timing for schools and colleges.', 'brief', 'See a build gap'],
+  ['Confidence for every identity merge', 'Evidence points plus a probability threshold, PAN cannot-link and staged resolution. Shared IPs and Gmail never merge alone; every merge can be undone.', 'review', 'Review merges'],
+  ['Enrichment, corroboration, provenance', 'Every fact is a claim with its sources, last-seen date and confidence. Copies of one origin count once; conflicts stay visible.', 'brief', 'Tap a claim'],
+  ['Fresh and resilient updates', 'A new event re-scores only its account. Missing sources lower confidence through half-life decay, and stale facts are flagged, not shown as current.', 'fresh', 'Move time forward'],
+  ['Usable without training', 'Phone-first brief, one search box, simple filters, a voice brief and offline caching. Natural-language search is optional.', 'brief', 'Try the search']];
+const CRIT = [
+  ['res', 'Resolution quality', 'Match rate and false-merge rate on a labelled messy set.', 'Run the benchmark, or switch the false-merge guard off and watch false merges jump.'],
+  ['prov', 'Corroboration and provenance', 'Sources and defensible confidence for every external fact, with conflicts visible.', 'Tap any claim in a brief to see its sources and the confidence maths, or move time forward in Freshness.'],
+  ['sales', 'Sales usefulness', 'How the brief changes what a salesperson does in a meeting.', 'Click a cluster in the graph: the brief names the missing part to pitch and why. Also check Leads.'],
+  ['query', 'Query experience', 'Speed, clarity, how little a user must know.', 'Search by name, GSTIN, phone or domain, or filter Territory by district and build.'],
+  ['data', 'Data handling', 'Personal data rules and private deployment.', 'In Privacy, find a person and erase their data. The graph re-resolves and you get a receipt.'],
+  ['prod', 'Path to production', 'How real systems connect and how the graph stays current.', 'Fire a live event, or confirm a pair in the Review queue. Only that account is re-scored.']];
+const CONS = [
+  ['lock', 'DPDP Act, 2023', 'Contact names, emails, phones and IPs are personal data. We collect only what each workflow needs, tag a purpose on every field, and can find and erase a person on request.'],
+  ['server', 'Private deployment', 'Open-source components on a private server or cloud. Any hosted LLM is optional and swappable; customer data never has to leave.'],
+  ['globe', 'Source permissions', 'Public sources within their terms and rate limits. No profiling from personal social-media accounts.'],
+  ['shield', 'Combining records carefully', 'Business identifiers (GSTIN, PAN, registered office) are kept apart from personal data. No scraped page or model output is trusted automatically.']];
+const ROUNDS = [
+  ['Round 1 · online', 'PPT and video: graph model, sources, corroboration, one workflow end to end on synthetic data.', 'Deck plus a recorded walk through the account brief in this simulator.'],
+  ['Round 2 · live pitch', 'Panelists give a company name or PIN code; the team answers with sources and confidence.', 'Search and Territory answer in under a second, every fact with its sources.'],
+  ['On-campus sprint', 'All four workflows on a conflicting dataset; explain what went wrong; report match and false-merge rates.', 'Benchmark, error panel and review queue shown here, built out over 24 hours.']];
+const FEATS = [
+  ['Resolution you can trust', [
+    ['shield', 'False-merge guard', 'A merge needs 2+ evidence points and must clear the threshold. Shared IPs and Gmail count zero.'],
+    ['id', 'GSTIN → PAN linking', 'Characters 3–12 of a GSTIN are the PAN, so branches in different states join one legal company.', 1],
+    ['type', 'Indian name normalisation', 'Pvt Ltd = Private Limited, Shree = Shri = Sri, M/s dropped, ampersands and caps handled.', 1],
+    ['pin', 'PIN typo tolerance', 'A PIN one digit off is checked against the district before it counts as evidence.', 1],
+    ['layers', 'Staged resolution', 'Hard identifiers first, exact names second, everything else last, so a PAN clash blocks bad merges early.', 1],
+    ['link', 'Cannot-link and undo', 'Different PANs never merge; every merge keeps its evidence and can be reversed.'],
+    ['target', 'Measured benchmark', 'Match rate and false-merge rate on a labelled messy set, reported every run.']]],
+  ['Trust and provenance', [
+    ['file', 'Claims, not columns', 'Each fact keeps its value, sources, last-seen date and confidence.'],
+    ['check', 'Independence-aware corroboration', 'A GeM tender and its CPPP mirror count as one origin, not two.'],
+    ['clock', 'Freshness decay', 'Each source type has a half-life; old evidence fades instead of lingering.'],
+    ['scale', 'Three honest states', 'Confirmed, Probable or Unknown, plus a Stale flag. We say when we don’t know.'],
+    ['eye', 'Explain every number', 'Tap a claim to see each source’s reliability × freshness and how they combine.', 1]]],
+  ['Sales intelligence', [
+    ['file2', 'One-screen account brief', 'Identity, purchases, browsing, tenders, hiring and a “pitch this because” line.'],
+    ['box', 'Build-gap prediction', 'Bought frame, motors and ESCs but no flight controller? That is the pitch.', 1],
+    ['trend', 'Buying stage', 'Tendering, evaluating, active or repeat due, from orders, carts and tenders.', 1],
+    ['cal', 'Budget-cycle timing', 'Schools, colleges and government labs buy before March; the brief says when to call.', 1],
+    ['map', 'Territory and segments', 'District, PIN, industry or build type, ranked by value × recency.'],
+    ['search', 'Look-alike leads', 'Public-record companies that resemble paying customers nearby but never ordered.']]],
+  ['Built for the field', [
+    ['wifi', 'Offline briefs', 'Tomorrow’s visit briefs are cached on the phone and open with no signal.', 1],
+    ['mic', 'Voice brief in Indian languages', 'A 30-second spoken brief in Kannada, Hindi or Tamil via open AI4Bharat models.', 1],
+    ['thumb', 'One-tap “same company?”', 'Reps confirm or reject Probable merges; each tap becomes a training label.', 1],
+    ['note', 'Visit notes become claims', '“Starting an AMR line in January” is stored as a claim with the rep as source.', 1],
+    ['phone', 'No training needed', 'One search box, plain filters, large type. Natural-language search is optional.']]],
+  ['Privacy, deployment and operations', [
+    ['lock', 'DPDP by design', 'PII vault, purpose tags, find-and-erase with a deletion receipt.'],
+    ['server', 'Runs privately', 'Open source, Docker today, Kubernetes later. Hosted LLMs optional.'],
+    ['zap', 'Incremental updates', 'A new order re-scores only the account it touches.'],
+    ['refresh', 'Active learning', 'Rep labels feed the resolver, so accuracy improves after launch.', 1],
+    ['plug', 'Connector path', 'CSV today; CRM and ERP change-data-capture next.']]]];
+const STACK = [['Interface', ['React PWA', 'Offline cache', 'Leaflet + OSM', 'AI4Bharat voice'], []], ['Services', ['FastAPI', 'Cached brief API'], ['Celery + Redis']], ['Intelligence', ['Splink', 'RapidFuzz', 'GSTIN → PAN rules', 'XGBoost'], ['Active learning']], ['Graph & claims', ['PostgreSQL claims', 'pgvector'], ['Apache AGE']], ['Ingestion', ['Synthetic data', 'GST · Udyam · GeM · PIN · HSN'], ['CRM / ERP sync']], ['Platform', ['Docker Compose'], ['Kubernetes', 'Keycloak', 'Ollama']]];
+const TEAM = [['Milind Kaithwas', 'Team leader'], ['Riddhima Utreja', 'Team member'], ['Shreya Upadhyay', 'Team member'], ['Zayd Anees', 'Team member']];
+const CAGR = [['Intelligent robotics', 30.2], ['Drones', 24.4], ['B2B e-commerce', 16.9]];
+const TRENDS = [['~9 crore', 'MSMEs registered on Udyam (July 2026)'], ['+50,000', 'new Atal Tinkering Labs planned, on top of 10,000'], ['61.5%', 'of MSMEs plan to buy more through digital channels'], ['64.5%', 'of buying decisions are made by owners, so reps must reach them']];
+const PEERS = [['ZoomInfo · Apollo', 1.8, 4.8, 'r'], ['Probe42 · Tofler', 7.4, 3.6, 'l'], ['Zoho · LeadSquared', 4.2, 1.5, 'r'], ['Senzing (entity resolution)', 1.6, 7.2, 'r'], ['ProofGraph', 9, 9, 'l']];
+
+/* ---------- render static pages ---------- */
+$('#ovflows').innerHTML = FLOWS.map(([i, t, q, a]) => `<div class="card"><div class="ico">${ico(i)}</div><h3 style="margin-top:14px">${t}</h3><p style="font-weight:600;margin-bottom:6px">“${q}”</p><p class="mute" style="margin:0;font-size:15px">${a}</p></div>`).join('');
+$('#reqs').innerHTML = REQS.map(([t, a, go, gl], i) => `<div class="req"><div class="n">${i + 1}</div><div><b>${t}</b></div><div class="ans">${a}</div><a class="btn sm go" href="#${go === 'architecture' ? 'architecture' : 'simulator'}" data-go="${go}">${gl} →</a></div>`).join('');
+$('#critlist').innerHTML = CRIT.map(([k, t, d], i) => `<div class="crit"><div class="w">${i + 1}</div><div><b>${t}</b><div class="mute" style="font-size:14.5px">${d}</div></div></div>`).join('');
+$('#cons').innerHTML = CONS.map(([i, t, d]) => `<div class="crit"><div class="ico" style="width:36px;height:36px">${ico(i)}</div><div><b>${t}</b><div class="mute" style="font-size:14.5px">${d}</div></div></div>`).join('');
+$('#rounds').innerHTML = ROUNDS.map(([t, d, o]) => `<div class="card"><span class="pill r">${t}</span><p style="margin:14px 0 10px">${d}</p><p class="mute" style="margin:0;font-size:15px"><b style="color:var(--ink)">Ours:</b> ${o}</p></div>`).join('');
+$('#featlist').innerHTML = FEATS.map(([g, it]) => `<div class="fgroup"><h2 style="font-size:26px">${g}</h2><div class="grid g3" style="margin-top:14px">${it.map(([i, t, d, n]) => `<div class="card feat"><div class="ico">${ico(i)}</div><div><h3>${t}${n ? '<span class="new">Beyond the deck</span>' : ''}</h3><p>${d}</p></div></div>`).join('')}</div></div>`).join('');
+$('#stack').innerHTML = STACK.map(([l, now, later]) => `<div class="layer"><b>${l}</b><div class="chips">${now.map(c => `<span class="chip">${c}</span>`).join('')}${later.map(c => `<span class="chip later">${c}</span>`).join('')}</div></div>`).join('');
+$('#reltable').innerHTML = ['order', 'enquiry', 'session', 'gst', 'udyam', 'tender', 'job'].map(t => `<tr><td><span style="color:${COL[t]}">●</span> ${TL[t]}</td><td class="n">${ENG.REL[t].toFixed(2)}</td><td class="n">${ENG.HALF[t]} days</td><td class="n">${ENG.VALID[t]} days</td></tr>`).join('');
+$('#teamgrid').innerHTML = TEAM.map(([n, r]) => `<div class="card mem"><div class="av">${n.split(' ').map(w => w[0]).join('')}</div><h3>${n}</h3><p class="mute" style="margin:0">${r}</p></div>`).join('');
+$('#cagr').innerHTML = CAGR.map(([l, v]) => `<div class="hbar"><span>${l}</span><div class="bar"><i style="width:${v / 32 * 100}%"></i></div><b class="n" style="text-align:right">${v}%</b></div>`).join('');
+$('#trends').innerHTML = TRENDS.map(([n, l]) => `<div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)"><b style="font:800 22px 'Inter Tight',Inter,sans-serif;color:var(--red);white-space:nowrap">${n}</b><span style="font-size:14px">${l}</span></div>`).join('');
+$('#peerdots').innerHTML = PEERS.map(([n, x, y, s]) => { const px = 60 + x * 44, py = 285 - y * 26, me = n === 'ProofGraph'; return `<circle cx="${px}" cy="${py}" r="${me ? 11 : 7}" fill="${me ? '#ed2024' : '#8a8a96'}"><animate attributeName="r" values="0;${me ? 11 : 7}" dur=".8s"/></circle><text x="${s === 'r' ? px + 14 : px - 14}" y="${py + 5}" text-anchor="${s === 'r' ? 'start' : 'end'}" ${me ? 'fill="#ed2024" font-weight="800"' : ''}>${n}</text>`; }).join('');
+
+/* ---------- router ---------- */
+const VIEWS = ['overview', 'problem', 'solution', 'features', 'architecture', 'simulator', 'market', 'team'];
+let cur = null, pendingTab = null;
+function route() {
+  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'overview';
+  if (v === cur) return;
+  $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
+  $$('.nav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+  $('#dock').classList.toggle('on', v === 'simulator');
+  if (v === 'simulator') { initSim(); if (pendingTab) { setTab(pendingTab); pendingTab = null; } openCrit(); }
+  cur = v;
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a && a.dataset.go !== 'architecture') pendingTab = a.dataset.go; });
+
+/* ---------- criteria ---------- */
+const done = {};
+function openCrit() {
+  $('#critmodalist').innerHTML = CRIT.map(([k, t, d, tr], i) => `<div class="mcrit" style="animation-delay:${i * .08}s"><div class="w">${done[k] ? '✓' : i + 1}</div><div><b>${t}</b><small>${d}</small><small style="color:var(--ink);margin-top:3px">Try: ${tr}</small></div></div>`).join('');
+  $('#critmodal').classList.add('on'); $('#critgo').focus();
+}
+const closeCrit = () => { $('#critmodal').classList.remove('on'); $('#dock').classList.add('min'); };
+$('#critgo').onclick = closeCrit; $('#showcrit').onclick = openCrit;
+$('#critmodal').onclick = e => { if (e.target.id === 'critmodal') closeCrit(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCrit(); $('#benchmodal').classList.remove('on'); } });
+function dock() {
+  $('#docklist').innerHTML = CRIT.map(([k, t]) => `<li class="${done[k] ? 'done' : ''}"><i>${done[k] ? '✓' : ''}</i>${t}</li>`).join('');
+  $('#dockc').textContent = Object.keys(done).length + '/6';
+}
+$('#dockh').onclick = () => $('#dock').classList.toggle('min');
+function toast(msg, info) {
+  const t = document.createElement('div'); t.className = 'toast' + (info ? ' info' : ''); t.innerHTML = msg; $('#toasts').appendChild(t); while ($('#toasts').children.length > 3) $('#toasts').firstChild.remove();
+  setTimeout(() => t.remove(), 4200);
+}
+let dockT;
+function tick(k, why) {
+  if (done[k]) return; done[k] = 1; dock();
+  const d = $('#dock'); d.classList.remove('min'); clearTimeout(dockT); dockT = setTimeout(() => d.classList.add('min'), 3500);
+  const c = CRIT.find(x => x[0] === k);
+  toast(`<b>✓ ${c[1]}</b><br><span class="mute">${why}</span>`);
+  if (Object.keys(done).length === 6) setTimeout(() => toast('<b>All six judging criteria demonstrated.</b>'), 900);
+}
+dock();
+
+/* ---------- overview live stats ---------- */
+setTimeout(() => {
+  const full = { guard: true, pan: true, norm: true, pin: true, T: .9, P: .5 };
+  let m = 0, f = 0, nf = 0, recs = 0; const K = 4;
+  for (let i = 0; i < K; i++) { const d = ENG.generate({ seed: 300 + i, n: 24, noise: .35, sharedIp: .3 }); const a = ENG.metrics(ENG.resolve(d.recs, full, {})), b = ENG.metrics(ENG.naive(d.recs)); m += a.match; f += a.fmr; nf += b.fmr; recs += d.recs.length; }
+  const st = [[m / K * 100, 1, '%', 'match rate'], [f / K * 100, 1, '%', 'false merges'], [nf / K * 100, 0, '%', 'false merges with naive key-matching'], [recs / K, 0, '', 'messy records per dataset']];
+  $('#ovstats').innerHTML = st.map(([v, d, u, l]) => `<div><b data-v="${v}" data-d="${d}" data-u="${u}">0${u}</b><span class="mute" style="font-size:14px">${l}</span></div>`).join('');
+  const t0 = performance.now(), els = $$('#ovstats b');
+  const step = t => { const k = Math.min(1, (t - t0) / 1200), e = 1 - (1 - k) ** 3; els.forEach(b => b.textContent = (b.dataset.v * e).toFixed(b.dataset.d) + b.dataset.u); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}, 60);
+
+/* ---------- simulator ---------- */
+const S = { p: { seed: 7, n: 24, noise: .35, sharedIp: .3 }, cfg: { guard: true, pan: true, norm: true, pin: true, T: .9, P: .5 }, labels: {}, sel: null, tab: 'brief', off: 0, nodes: new Map(), groups: [], erased: [], q: '', terr: { d: '', b: '' }, pq: '' };
+let inited = false;
+const today = () => S.data.today + S.off;
+const recOf = id => S.res.live.find(r => r.id === id);
+const clusterOf = id => S.res.clusters.get(S.res.root(id));
+const groupsAll = () => [...S.res.clusters.entries()].map(([root, m]) => ({ root, m }));
+const isCust = g => g.m.some(r => r.type === 'order');
+const nameOf = m => { const g = m.find(r => r.type === 'gst') || m.find(r => r.type === 'order') || m.find(r => r.name); return g ? g.name : (m[0].email || m[0].ip || m[0].id); };
+
+function initSim() {
+  if (inited) return; inited = true;
+  const bind = (id, obj, key, fmt, after) => { const el = $('#' + id), o = $('#o-' + id.slice(2)); const show = () => o.textContent = fmt(+el.value); show(); let tm; el.oninput = () => { obj[key] = +el.value; show(); clearTimeout(tm); tm = setTimeout(after, 120); }; };
+  bind('s-n', S.p, 'n', v => v, regen); bind('s-noise', S.p, 'noise', v => Math.round(v * 100) + '%', regen); bind('s-ip', S.p, 'sharedIp', v => Math.round(v * 100) + '%', regen);
+  bind('s-T', S.cfg, 'T', v => v.toFixed(2), () => { run(); tick('res', 'Merge threshold changed: match and false-merge rates re-measured.'); });
+  bind('s-P', S.cfg, 'P', v => v.toFixed(2), () => { run(); tick('res', 'Probable threshold changed: the review queue re-sized.'); });
+  [['c-guard', 'guard'], ['c-pan', 'pan'], ['c-norm', 'norm'], ['c-pin', 'pin']].forEach(([id, k]) => $('#' + id).onchange = e => {
+    const before = S.met; S.cfg[k] = e.target.checked; run();
+    toast(`${e.target.parentNode.querySelector('span').firstChild.textContent} <b>${e.target.checked ? 'on' : 'off'}</b>: match ${pct(before.match)} → ${pct(S.met.match)}, false merges ${pct(before.fmr)} → ${pct(S.met.fmr)}`, 1);
+    tick('res', 'Feature toggled and both rates re-measured on the labelled set.');
+  });
+  $('#regen').onclick = () => { S.p.seed = 1 + Math.floor(Math.random() * 9999); regen(); tick('res', 'A brand-new messy dataset was generated and resolved.'); };
+  $$('[data-ev]').forEach(b => b.onclick = () => liveEvent(b.dataset.ev));
+  $$('#wftabs button').forEach(b => b.onclick = () => setTab(b.dataset.t));
+  $('#bench').onclick = bench; $('#benchclose').onclick = () => $('#benchmodal').classList.remove('on');
+  $('#legend').innerHTML = Object.keys(COL).map(t => `<span><i style="background:${COL[t]}"></i>${TL[t]}</span>`).join('') + '<span><i style="background:none;border:2px solid #ed2024"></i>false merge</span>';
+  const cv = $('#graph'); new ResizeObserver(() => { sizeCanvas(); layout(); }).observe($('#gwrap'));
+  cv.onclick = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 1e9; for (const g of S.groups) { const d = Math.hypot(g.x - x, g.y - y); if (d < g.r + 8 && d < bd) { bd = d; best = g; } } if (best) { S.sel = best.m[0].id; setTab('brief'); drawWf(); draw(); tick('sales', 'Brief opened from the graph: identity, build gap and the reason to pitch.'); } };
+  regen();
+}
+function regen() { S.data = ENG.generate(S.p); S.labels = {}; S.sel = null; S.erased = []; $('#evlog').innerHTML = ''; run(); }
+function run() {
+  S.res = ENG.resolve(S.data.recs, S.cfg, S.labels); S.met = ENG.metrics(S.res); S.nv = ENG.metrics(ENG.naive(S.data.recs));
+  if (!S.sel || !recOf(S.sel)) { const c = groupsAll().filter(isCust).sort((a, b) => b.m.length - a.m.length)[0]; S.sel = c ? c.m[0].id : null; }
+  kpis(); errs(); layout(); drawWf();
+}
+function kpis() {
+  const M = S.met, N = S.nv, gs = groupsAll().filter(g => g.m.some(r => !r.signal)).length, truth = new Set(S.res.live.filter(r => !r.signal).map(r => r.truth)).size;
+  const k = [
+    [pct(M.match), 'Match rate', M.match >= .95 ? 'ok' : 'warn', 'Target ≥ 95%'],
+    [pct(M.fmr), 'False-merge rate', M.fmr <= .01 ? 'ok' : 'warn', 'Target ≤ 1%'],
+    [gs + ' / ' + truth, 'Accounts resolved', 'mute', 'answer key: ' + truth + ' companies'],
+    [S.res.prob.length, 'In review queue', 'mute', 'Probable pairs for a rep'],
+    [pct(N.fmr), 'Naive false merges', N.fmr > .01 ? 'warn' : 'ok', 'key-matching, match ' + pct(N.match, 0)]];
+  $('#kpis').innerHTML = k.map(([v, l, c, t]) => `<div class="kpi"><small>${l}</small><b style="color:${c === 'ok' ? 'var(--ok)' : c === 'warn' ? 'var(--warn)' : 'var(--ink)'}">${v}</b><div class="tgt mute">${t}</div></div>`).join('');
+}
+function evChips(e) { return e.strong.map(x => `<span class="ev-chip s">${esc(x)}</span>`).join('') + e.weak.map(x => `<span class="ev-chip">${esc(x)}</span>`).join('') + e.neg.map(x => `<span class="ev-chip n">${esc(x)}</span>`).join(''); }
+const recLine = r => `<b style="color:${COL[r.type]}">${TL[r.type]}</b> ${esc(r.name || r.email || r.ip || '')}${r.gstin ? ' · ' + esc(r.gstin) : ''}${r.phone ? ' · ☎ ' + esc(r.phone) : ''}${r.pin ? ' · ' + esc(r.pin) : ''}`;
+function errs() {
+  const M = S.met, w = M.wrong.slice(0, 4), m = M.missed.filter(([a, b]) => true).slice(0, 4);
+  const why = (a, b) => { const e = ENG.evid(a, b, S.cfg); return `${evChips(e)} <span class="mute">· p ${e.p.toFixed(2)} · ${e.pts} pts</span>`; };
+  $('#errs').innerHTML = `<h3>What it got wrong, and how it knows</h3>
+  <p class="mute" style="font-size:13.5px;margin-bottom:6px">Scored against the answer key on ${S.res.live.filter(r => !r.signal).length} identity records. Signals (tenders, job posts, anonymous sessions) attach as Probable evidence and never merge, by design.</p>
+  <div class="grid g2" style="gap:14px"><div><b style="color:${M.fp ? '#ff8a8c' : 'var(--ok)'}">${M.fp} wrong merged pairs</b>${w.length ? w.map(([a, b]) => `<div class="e">${recLine(a)}<br>${recLine(b)}<br>${why(a, b)}</div>`).join('') : '<div class="e mute">None. In production a PAN conflict or a rep’s “different company” tap flags these.</div>'}</div>
+  <div><b style="color:var(--warn)">${M.fn} missed pairs</b>${m.length ? m.map(([a, b]) => `<div class="e">${recLine(a)}<br>${recLine(b)}<br>${why(a, b)}</div>`).join('') : '<div class="e mute">None missed.</div>'}<div class="e mute">Missed pairs above the Probable threshold wait in the review queue for one tap.</div></div></div>`;
+}
+
+/* graph */
+let ctx, W = 0, H = 0, anim = 0;
+function sizeCanvas() { const cv = $('#graph'), r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0); }
+function layout() {
+  if (!S.res || !W) return;
+  const att = S.res.attach, gl = [];
+  for (const g of groupsAll()) {
+    const own = g.m.filter(r => !(r.signal && att[r.id])); if (!own.length) continue;
+    const sig = []; for (const id in att) if (att[id].root === g.root) { const r = recOf(id); if (r) sig.push(r); }
+    gl.push({ root: g.root, m: own, sig, truths: new Set(own.filter(r => !r.signal).map(r => r.truth)).size });
+  }
+  gl.sort((a, b) => (b.m.length + b.sig.length) - (a.m.length + a.sig.length));
+  const rad = g => 9 + 7.5 * Math.sqrt(g.m.length) + (g.sig.length ? 10 : 0);
+  let sc = 1;
+  for (let it = 0; it < 12; it++) {
+    let x = 14, y = 30, rowH = 0, ok = true;
+    for (const g of gl) { const r = rad(g) * sc, d = 2 * r + 12; if (x + d > W - 10) { x = 14; y += rowH; rowH = 0; } g.x = x + r; g.y = y + r; g.r = r; x += d; rowH = Math.max(rowH, d); }
+    if (y + rowH > H - 34) { sc *= .9; ok = false; } if (ok) break;
+  }
+  const maxY = Math.max(...gl.map(g => g.y + g.r)), dy = Math.max(0, (H - 34 - maxY) / 2); gl.forEach(g => g.y += dy);
+  S.groups = gl; const tgt = new Map();
+  for (const g of gl) {
+    const k = g.m.length; g.m.forEach((r, i) => { const a = i / k * Math.PI * 2, rr = k === 1 ? 0 : (g.r - (g.sig.length ? 10 * sc : 0)) * .62; tgt.set(r.id, [g.x + Math.cos(a) * rr, g.y + Math.sin(a) * rr]); });
+    g.sig.forEach((r, i) => { const a = i / g.sig.length * Math.PI * 2 + .4; tgt.set(r.id, [g.x + Math.cos(a) * (g.r + 2), g.y + Math.sin(a) * (g.r + 2)]); });
+  }
+  for (const [id, t] of tgt) { const n = S.nodes.get(id); if (n) { n.tx = t[0]; n.ty = t[1]; } else S.nodes.set(id, { x: W / 2 + (Math.random() - .5) * 40, y: H / 2 + (Math.random() - .5) * 40, tx: t[0], ty: t[1] }); }
+  for (const id of [...S.nodes.keys()]) if (!tgt.has(id)) S.nodes.delete(id);
+  if (!anim) anim = requestAnimationFrame(frame);
+}
+function frame() {
+  let moving = false; const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const n of S.nodes.values()) { if (red) { n.x = n.tx; n.y = n.ty; continue; } n.x += (n.tx - n.x) * .14; n.y += (n.ty - n.y) * .14; if (Math.abs(n.tx - n.x) + Math.abs(n.ty - n.y) > .3) moving = true; }
+  draw(); anim = moving || (S.flash && performance.now() - S.flash.t < 2500) ? requestAnimationFrame(frame) : 0;
+}
+function draw() {
+  if (!ctx) return; ctx.clearRect(0, 0, W, H);
+  const selRoot = S.sel && recOf(S.sel) ? S.res.root(S.sel) : null, P = id => S.nodes.get(id);
+  for (const g of S.groups) {
+    const bad = g.truths > 1;
+    ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, 7); ctx.fillStyle = g.root === selRoot ? 'rgba(237,32,36,.16)' : 'rgba(255,255,255,.035)'; ctx.fill();
+    ctx.lineWidth = bad ? 2.5 : g.root === selRoot ? 2 : 1; ctx.strokeStyle = bad ? '#ed2024' : g.root === selRoot ? '#f4f4f7' : 'rgba(255,255,255,.12)'; ctx.stroke();
+  }
+  ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(240,184,74,.35)'; ctx.lineWidth = 1;
+  S.res.prob.slice(0, 60).forEach(pr => { const a = P(S.res.live[pr.i].id), b = P(S.res.live[pr.j].id); if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } });
+  for (const id in S.res.attach) { const a = P(id), b = P(S.res.attach[id].to); if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+  ctx.setLineDash([]); ctx.strokeStyle = 'rgba(244,244,247,.45)'; ctx.lineWidth = 1.2;
+  S.res.edges.forEach(e => { const a = P(S.res.live[e.i].id), b = P(S.res.live[e.j].id); if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } });
+  for (const r of S.res.live) { const n = P(r.id); if (!n) continue; ctx.beginPath(); ctx.arc(n.x, n.y, r.type === 'gst' ? 5.5 : 4.5, 0, 7); ctx.fillStyle = COL[r.type]; ctx.fill(); if (r.signal) { ctx.strokeStyle = '#0b0b10'; ctx.lineWidth = 1.5; ctx.stroke(); } }
+  if (S.flash) { const n = P(S.flash.id), k = (performance.now() - S.flash.t) / 2500; if (n && k < 1) { ctx.beginPath(); ctx.arc(n.x, n.y, 6 + k * 30, 0, 7); ctx.strokeStyle = `rgba(237,32,36,${1 - k})`; ctx.lineWidth = 2; ctx.stroke(); } }
+  ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#0d0d13';
+  const placed = [];
+  S.groups.slice(0, 16).forEach(g => {
+    if (g.m.length < 3 || g.r < 20) return;
+    let s = nameOf(g.m).replace(/ (Private Limited|Pvt Ltd|LLP|Enterprises)$/i, ''); const maxW = 2 * g.r + 8;
+    while (s.length > 4 && ctx.measureText(s).width > maxW) s = s.slice(0, -2).trim() + '…';
+    const w = ctx.measureText(s).width, box = [g.x - w / 2, g.y + g.r + 3, g.x + w / 2, g.y + g.r + 17];
+    if (placed.some(b => b[0] < box[2] + 4 && box[0] < b[2] + 4 && b[1] < box[3] && box[1] < b[3])) return; placed.push(box);
+    ctx.strokeText(s, g.x, g.y + g.r + 13); ctx.fillStyle = g.truths > 1 ? '#ff8a8c' : '#c9c9d4'; ctx.fillText(s, g.x, g.y + g.r + 13);
+  });
+}
+
+/* workflows */
+function setTab(t) { S.tab = t; $$('#wftabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); drawWf(); if (t === 'leads') tick('sales', 'Look-alike leads ranked with evidence from public records.'); if (t === 'fresh') tick('prov', 'Freshness view: confidence decays with time and stale facts are flagged.'); }
+function drawWf() { if (!S.res) return; ({ brief, territory, leads, review, fresh, privacy })[S.tab](); }
+const money = v => '₹' + (v >= 100 ? (v / 100).toFixed(1) + ' L' : v + 'K');
+function search(q) {
+  q = q.trim().toLowerCase(); if (q.length < 2) return [];
+  const nq = ENG.norm(q), hits = [];
+  for (const g of groupsAll()) {
+    if (!g.m.some(r => !r.signal)) continue;
+    const hit = g.m.find(r => (r.name && (ENG.norm(r.name).includes(nq) || r.name.toLowerCase().includes(q))) || (r.gstin && r.gstin.toLowerCase().includes(q)) || (r.phone && r.phone.includes(q.replace(/\s/g, ''))) || (r.email && r.email.split('@')[1].includes(q)));
+    if (hit) hits.push({ g, hit });
+  }
+  return hits.slice(0, 6);
+}
+function brief() {
+  const cl = S.sel && recOf(S.sel) ? clusterOf(S.sel) : null;
+  let h = `<label for="bq" class="mute" style="font-size:13.5px">Search by company, GSTIN, phone or email domain</label><input type="search" id="bq" placeholder="e.g. robotics, 29AA…, 98…, labs.in" value="${esc(S.q)}" autocomplete="off"><div class="res" id="bres"></div>`;
+  if (cl) {
+    const B = ENG.claims(cl, S.res, S.data, today()), cnt = {};
+    B.recs.forEach(r => cnt[r.type] = (cnt[r.type] || 0) + 1);
+    const idState = B.conf == null ? 'Unknown' : B.conf >= .9 ? 'Confirmed' : 'Probable';
+    h += `<div class="brief"><div class="mute" style="font-size:12.5px">Account brief · ${B.district ? esc(B.district) : 'location unknown'}</div><h4>${esc(B.legal)}</h4>
+    <span class="badge b-${idState}">${idState}${B.conf != null ? ' · ' + B.conf.toFixed(2) : ' · single record'}</span> <span class="pill" style="margin-left:4px">${esc(B.stage)}</span>
+    <div style="margin:8px 0;font-size:13px" class="mute">Merged: ${Object.entries(cnt).map(([t, n]) => `<span style="color:${COL[t]}">${n} ${TL[t].toLowerCase()}${n > 1 ? 's' : ''}</span>`).join(' · ')}</div>
+    ${B.pitch ? `<div class="pitch"><b>Pitch: ${esc(B.miss.slice(0, 2).join(' + '))}</b><br>${esc(B.pitch)}${B.edu ? '<br><b>Timing:</b> institutional buyer, budget cycle peaks Feb–Mar.' : ''}</div>` : `<div class="pitch mute">No purchase history yet: treat as a lead.</div>`}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn sm" id="speak" type="button">${ico('play')} Voice brief</button><button class="btn sm" id="copyb" type="button">Copy brief</button><span class="mute" style="font-size:13px;align-self:center">Lifetime value ${money(B.value)}</span></div>
+    <div class="claims">${B.claims.map((c, i) => `<div class="row" data-i="${i}"><div class="top1"><span class="f">${esc(c.fact)}</span><span>${esc(c.value)}${c.pii ? ' <span class="ev-chip">PII · purpose: field visit</span>' : ''}</span><span class="badge b-${c.state}">${c.state}</span></div>
+      <div class="cbar"><i style="width:${c.conf * 100}%;background:${c.state === 'Confirmed' ? 'var(--ok)' : c.state === 'Probable' ? 'var(--warn)' : '#666'}"></i></div>
+      <div class="ev"><b style="color:var(--ink)">confidence ${c.conf.toFixed(2)}</b> from ${c.origins} independent origin${c.origins > 1 ? 's' : ''}, last seen ${today() - c.last} days ago<br>${c.srcs.slice(0, 6).map(r => { const fr = Math.pow(.5, Math.max(0, today() - r.day) / ENG.HALF[r.type]); return `<span style="color:${COL[r.type]}">●</span> ${TL[r.type]}${r.portal ? ' (' + esc(r.portal) + ')' : ''}: reliability ${ENG.REL[r.type]} × freshness ${fr.toFixed(2)}${r._att ? ' × link ' + r._att.toFixed(2) : ''}, ${today() - r.day} days ago`; }).join('<br>')}</div></div>`).join('')}</div></div>`;
+    S._brief = B;
+  }
+  $('#wfbody').innerHTML = h;
+  const inp = $('#bq'), showRes = () => { const hs = search(inp.value); $('#bres').innerHTML = hs.map(({ g, hit }) => `<button type="button" data-id="${g.m[0].id}"><b>${esc(nameOf(g.m))}</b><br><span class="mute" style="font-size:12.5px">matched ${TL[hit.type].toLowerCase()} · ${g.m.length} records</span></button>`).join('') || (inp.value.trim().length > 1 ? '<span class="mute" style="font-size:13.5px">No account matches. Try a GSTIN starting 29, 27, 33 or 36.</span>' : ''); };
+  let qt; inp.oninput = () => { S.q = inp.value; showRes(); clearTimeout(qt); qt = setTimeout(() => { if (inp.value.trim().length > 1) tick('query', 'Plain search across names, GSTINs, phones and domains.'); }, 500); };
+  showRes();
+  $('#bres').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.sel = b.dataset.id; S.q = ''; brief(); draw(); tick('sales', 'Brief opened: identity, what they bought, the gap and the reason to pitch.'); };
+  $$('.claims .row').forEach(r => r.onclick = () => { r.classList.toggle('open'); tick('prov', 'Claim expanded: each source, its reliability × freshness and the combined confidence.'); });
+  const sp = $('#speak'); if (sp) sp.onclick = () => { const B = S._brief, txt = `${B.legal}. ${B.stage}. ${B.pitch || ''} ${B.claims.filter(c => c.fact === 'Tender signal' || c.fact === 'Browsing now').map(c => c.fact + ': ' + c.value).join('. ')}`; try { const u = new SpeechSynthesisUtterance(txt); u.lang = 'en-IN'; speechSynthesis.cancel(); speechSynthesis.speak(u); toast('Playing the brief in Indian English. Production adds Kannada, Hindi and Tamil voices.', 1); } catch (e) { toast('Voice is not available in this browser.', 1); } };
+  const cp = $('#copyb'); if (cp) cp.onclick = () => { const B = S._brief, txt = [B.legal, B.stage, B.pitch || '', ...B.claims.map(c => `${c.fact}: ${c.value} (${c.state} ${c.conf.toFixed(2)})`)].join('\n'); navigator.clipboard.writeText(txt).then(() => toast('Brief copied.', 1), () => toast('Copy was blocked by the browser.', 1)); };
+}
+function accounts() {
+  return groupsAll().filter(isCust).map(g => { const B = ENG.claims(g.m, S.res, S.data, today()); const ago = B.lastOrder == null ? 999 : today() - B.lastOrder; return { g, B, ago, score: B.value * Math.pow(.5, ago / 60) }; });
+}
+function territory() {
+  const D = ENG.DIST.map(d => d.d), Bk = Object.keys(ENG.BUILDS);
+  let rows = accounts().filter(a => (!S.terr.d || a.B.district === S.terr.d) && (!S.terr.b || a.B.build === S.terr.b)).sort((a, b) => b.score - a.score);
+  const mx = Math.max(1, ...rows.map(r => r.score));
+  $('#wfbody').innerHTML = `<div class="grid g2" style="gap:8px"><div><label for="td" class="mute" style="font-size:13px">District</label><select id="td"><option value="">All districts</option>${D.map(d => `<option ${S.terr.d === d ? 'selected' : ''}>${d}</option>`).join('')}</select></div><div><label for="tb" class="mute" style="font-size:13px">Build type</label><select id="tb"><option value="">All builds</option>${Bk.map(b => `<option value="${b}" ${S.terr.b === b ? 'selected' : ''}>${ENG.BUILDS[b].label}</option>`).join('')}</select></div></div>
+  <p class="mute" style="font-size:13px;margin:10px 0 4px">${rows.length} accounts, ranked by value × recency (60-day half-life)</p>
+  <div class="list">${rows.slice(0, 14).map(a => `<div class="it" data-id="${a.g.m[0].id}" style="cursor:pointer"><div><b>${esc(a.B.legal)}</b><small>${esc(a.B.district || '')} · ${esc(a.B.stage)} · ${a.ago === 999 ? 'no orders' : 'last order ' + a.ago + ' days ago'}${a.B.miss.length ? ' · gap: ' + esc(a.B.miss[0]) : ''}</small><div class="bar" style="height:6px;margin-top:5px"><i style="width:${a.score / mx * 100}%"></i></div></div><b class="n" style="white-space:nowrap">${money(a.B.value)}</b></div>`).join('') || '<p class="mute">No accounts in this filter.</p>'}</div>`;
+  const ch = () => { S.terr = { d: $('#td').value, b: $('#tb').value }; territory(); tick('query', 'Territory filtered by district and build type, ranked instantly.'); };
+  $('#td').onchange = ch; $('#tb').onchange = ch;
+  $$('#wfbody .it').forEach(r => r.onclick = () => { S.sel = r.dataset.id; setTab('brief'); draw(); tick('sales', 'Opened a ranked account’s brief from the territory list.'); });
+}
+function leads() {
+  const cust = accounts();
+  const L = groupsAll().filter(g => !g.m.some(r => ['order', 'enquiry', 'session'].includes(r.type)) && g.m.some(r => r.type === 'gst' || r.type === 'udyam')).map(g => {
+    const B = ENG.claims(g.m, S.res, S.data, today()), ind = B.claims.find(c => c.fact === 'Industry'), ev = []; let sc = 0;
+    if (ind) { const same = cust.filter(a => a.B.build && ENG.BUILDS[a.B.build].ind === ind.value); const near = same.filter(a => a.B.district === B.district); sc += same.length * .5 + near.length * 2; if (same.length) ev.push(`${ind.value}, like ${same.length} paying customer${same.length > 1 ? 's' : ''}${near.length ? ', ' + near.length + ' in ' + B.district : ''}`); }
+    else ev.push('Industry unknown: no Udyam record yet');
+    const t = B.claims.find(c => c.fact === 'Tender signal'), j = B.claims.find(c => c.fact === 'Hiring');
+    if (t) { sc += 3; ev.push('Tender: ' + t.value + ' (' + t.state + ')'); } if (j) { sc += 2; ev.push('Hiring: ' + j.value); }
+    return { g, B, sc, ev };
+  }).sort((a, b) => b.sc - a.sc);
+  $('#wfbody').innerHTML = `<p class="mute" style="font-size:13.5px">${L.length} companies appear only in public records (GST, Udyam, tenders, job posts) and have never ordered. Ranked by resemblance to paying customers.</p><div class="list">${L.slice(0, 10).map(l => `<div class="it" data-id="${l.g.m[0].id}" style="cursor:pointer"><div><b>${esc(l.B.legal)}</b><small>${esc(l.B.district || '')}</small>${l.ev.map(e => `<small>• ${esc(e)}</small>`).join('')}</div><b class="n red">${l.sc.toFixed(1)}</b></div>`).join('')}</div>`;
+  $$('#wfbody .it').forEach(r => r.onclick = () => { S.sel = r.dataset.id; setTab('brief'); draw(); });
+}
+function review() {
+  const ps = S.res.prob.slice(0, 12);
+  $('#wfbody').innerHTML = `<p class="mute" style="font-size:13.5px">${S.res.prob.length} Probable pairs. They are never merged silently. A rep answers with one tap, the answer becomes a label, and the graph re-resolves.</p>` + (ps.map((pr, i) => { const a = S.res.live[pr.i], b = S.res.live[pr.j]; return `<div class="pair">${recLine(a)}<br>${recLine(b)}<div style="margin-top:6px">${evChips(pr.e)} <span class="mute">p ${pr.e.p.toFixed(2)} · ${pr.e.pts} pts</span></div><div class="acts"><button class="btn sm pri" data-k="${a.id}|${b.id}" data-v="yes" type="button">${ico('check')} Same company</button><button class="btn sm" data-k="${a.id}|${b.id}" data-v="no" type="button">Different</button></div></div>`; }).join('') || '<p class="mute">Queue is empty.</p>');
+  $$('#wfbody [data-k]').forEach(b => b.onclick = () => {
+    const before = S.met; S.labels[b.dataset.k] = b.dataset.v; run(); setTab('review');
+    toast(`Label saved: <b>${b.dataset.v === 'yes' ? 'same company' : 'different'}</b>. Match ${pct(before.match)} → ${pct(S.met.match)}, false merges ${pct(before.fmr)} → ${pct(S.met.fmr)}`, 1);
+    tick('prod', 'A rep’s one-tap answer became a training label and the graph re-resolved.'); tick('res', 'Rep feedback moved the measured match rate.');
+  });
+}
+function fresh() {
+  const cl = S.sel && recOf(S.sel) ? clusterOf(S.sel) : null, B = cl ? ENG.claims(cl, S.res, S.data, today()) : null;
+  const tally = { Confirmed: 0, Probable: 0, Unknown: 0, Stale: 0 };
+  accounts().forEach(a => a.B.claims.forEach(c => tally[c.state]++)); const tot = Object.values(tally).reduce((a, b) => a + b, 0) || 1;
+  $('#wfbody').innerHTML = `<div class="ctl"><label for="s-off">Look at the graph <output>${S.off ? S.off + ' days from now' : 'today'}</output></label><input type="range" id="s-off" min="0" max="365" step="5" value="${S.off}"></div>
+  <p class="mute" style="font-size:13.5px">No new data arrives as you slide. Confidence decays by each source’s half-life, and facts past their validity are flagged Stale instead of being shown as current.</p>
+  <div style="display:flex;height:16px;border-radius:8px;overflow:hidden;margin:8px 0">${Object.entries(tally).map(([k, v]) => `<i title="${k}" style="width:${v / tot * 100}%;background:${{ Confirmed: 'var(--ok)', Probable: 'var(--warn)', Unknown: '#555', Stale: 'var(--red)' }[k]};transition:width .4s"></i>`).join('')}</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px">${Object.entries(tally).map(([k, v]) => `<span><span class="badge b-${k}">${k}</span> ${v}</span>`).join('')}</div>
+  ${B ? `<h3 style="margin-top:16px">${esc(B.legal)}</h3><div class="claims">${B.claims.map(c => `<div class="row"><div class="top1"><span class="f">${esc(c.fact)}</span><span>${(c.conf).toFixed(2)} · seen ${today() - c.last} days ago</span><span class="badge b-${c.state}">${c.state}</span></div><div class="cbar"><i style="width:${c.conf * 100}%;background:${c.state === 'Confirmed' ? 'var(--ok)' : c.state === 'Probable' ? 'var(--warn)' : '#666'}"></i></div></div>`).join('')}</div>` : ''}`;
+  $('#s-off').oninput = e => { S.off = +e.target.value; fresh(); tick('prov', 'Time moved forward: confidence decayed and stale facts were flagged.'); $('#s-off').focus(); };
+}
+function privacy() {
+  const ppl = new Map();
+  S.data.recs.filter(r => !r.gone && r.person).forEach(r => { const k = r.person; if (!ppl.has(k)) ppl.set(k, []); ppl.get(k).push(r); });
+  const q = S.pq.trim().toLowerCase();
+  const hits = q.length < 2 ? [] : [...ppl.entries()].filter(([p, rs]) => p.toLowerCase().includes(q) || rs.some(r => (r.email || '').includes(q) || (r.phone || '').includes(q))).slice(0, 4);
+  $('#wfbody').innerHTML = `<label for="pq" class="mute" style="font-size:13.5px">Data-principal request: find a person by name, email or phone</label><input type="search" id="pq" value="${esc(S.pq)}" placeholder="e.g. ${esc([...ppl.keys()][0] || 'Rahul')}" autocomplete="off">
+  <div id="pres">${hits.map(([p, rs]) => `<div class="pair"><b>${esc(p)}</b> · ${rs.length} records hold personal data<br>${rs.map(r => `<span class="ev-chip">${TL[r.type]} · ${[r.email, r.phone, r.ip && r.type === 'session' ? 'IP' : null].filter(Boolean).map(esc).join(', ')} · purpose: ${PURPOSE[r.type] || 'Sales'}</span>`).join(' ')}<div class="acts"><button class="btn sm pri" type="button" data-p="${esc(p)}">${ico('trash')} Erase this person’s data</button></div></div>`).join('') || (q.length > 1 ? '<p class="mute">No person found.</p>' : '<p class="mute" style="font-size:13.5px">Business identifiers (GSTIN, PAN, company name) are not personal data and stay. Names, emails, phones and IPs are erased.</p>')}</div>
+  ${S.erased.length ? `<h3 style="margin-top:14px">Deletion receipts</h3>${S.erased.map(e => `<div class="pair"><b>Receipt ${esc(e.id)}</b> · ${esc(e.when)}<br>${esc(e.who)}: ${e.n} records, fields erased: ${esc(e.fields)}. Graph re-resolved; ${e.after}</div>`).join('')}` : ''}`;
+  const inp = $('#pq'); inp.oninput = () => { S.pq = inp.value; const pos = inp.selectionStart; privacy(); const n = $('#pq'); n.focus(); n.setSelectionRange(pos, pos); };
+  $$('#pres [data-p]').forEach(b => b.onclick = () => {
+    const p = b.dataset.p, rs = ppl.get(p) || [], fields = new Set();
+    rs.forEach(r => { ['person', 'email', 'phone'].forEach(f => { if (r[f]) { fields.add(f); r[f] = null; } }); if (r.type === 'session' && r.ip) { fields.add('ip'); r.ip = null; } r.erased = true; });
+    const before = S.res.clusters.size; run();
+    S.erased.unshift({ id: 'DPDP-' + String(Date.now()).slice(-6), when: new Date().toLocaleString('en-IN'), who: p, n: rs.length, fields: [...fields].join(', '), after: `${S.res.clusters.size - before >= 0 ? '+' : ''}${S.res.clusters.size - before} clusters as links that relied on this person’s data were re-checked.` });
+    S.pq = ''; privacy(); tick('data', 'Person found across records, erased with a receipt, and the graph re-resolved.');
+  });
+}
+function liveEvent(kind) {
+  const cs = S.data.comps.filter(c => !c.isLead), c = cs[Math.floor(Math.random() * cs.length)], B = ENG.BUILDS[c.build];
+  const miss = B.items.filter(x => !c.owned.includes(x)), it = miss.length ? miss[Math.floor(Math.random() * miss.length)] : B.items[0], id = 'N' + (S.data.recs.length + 1);
+  const nm = c.base + (c.legal === 'Private Limited' ? ' Pvt Ltd' : c.legal ? ' ' + c.legal : '');
+  const r = kind === 'order' ? { id, type: 'order', src: 'internal', truth: c.id, signal: false, name: nm, gstin: Math.random() < .6 ? c.gst[0] : null, phone: c.phone, email: null, pin: c.pins[0], items: [it], value: 12, person: c.contact, day: today() }
+    : kind === 'session' ? { id, type: 'session', src: 'web', truth: c.id, signal: true, ip: c.ip, email: null, person: null, pages: [it, it], cart: true, day: today() }
+      : { id, type: 'tender', src: 'public', truth: c.id, signal: true, name: nm, portal: 'GeM', origin: 'T' + id, cat: it, pin: c.pins[0], day: today() };
+  if (kind === 'order') c.owned.push(it);
+  S.data.recs.push(r); const n0 = S.res.live.length; run();
+  const at = S.res.attach[id], cl = clusterOf(id), joined = cl.length > 1 ? nameOf(cl) : at ? nameOf(clusterOf(at.to)) : null;
+  S.sel = cl.length > 1 ? id : at ? at.to : id; S.flash = { id, t: performance.now() }; if (!anim) anim = requestAnimationFrame(frame);
+  const line = `<div style="padding:4px 0;border-bottom:1px solid var(--line)"><b style="color:${COL[kind]}">${TL[kind]}</b> → ${joined ? esc(joined) + (cl.length > 1 ? ' (merged)' : ' (attached as Probable)') : 'new unlinked record'} · re-scored ${n0} pairs for 1 record</div>`;
+  $('#evlog').insertAdjacentHTML('afterbegin', line); setTab('brief');
+  tick('prod', 'A live event was scored against the graph and only its account changed.');
+}
+function bench() {
+  $('#benchbody').innerHTML = '<p class="mute">Running 15 fresh datasets…</p>'; $('#benchmodal').classList.add('on');
+  setTimeout(() => {
+    const rows = []; for (let i = 0; i < 15; i++) { const d = ENG.generate({ seed: 5000 + i, n: S.p.n, noise: S.p.noise, sharedIp: S.p.sharedIp }); const a = ENG.metrics(ENG.resolve(d.recs, S.cfg, {})), b = ENG.metrics(ENG.naive(d.recs)); rows.push([a.match, a.fmr, b.match, b.fmr, d.recs.length]); }
+    const av = k => rows.reduce((s, r) => s + r[k], 0) / rows.length, mn = k => Math.min(...rows.map(r => r[k])), mxx = k => Math.max(...rows.map(r => r[k]));
+    $('#benchbody').innerHTML = `<p class="mute">Current settings: ${S.p.n} companies, mess ${Math.round(S.p.noise * 100)}%, shared IPs ${Math.round(S.p.sharedIp * 100)}%, threshold ${S.cfg.T.toFixed(2)}, guard ${S.cfg.guard ? 'on' : 'off'}, PAN ${S.cfg.pan ? 'on' : 'off'}, normalisation ${S.cfg.norm ? 'on' : 'off'}.</p>
+    <div class="scroll"><table><thead><tr><th>Method</th><th class="n">Match (avg)</th><th class="n">Match range</th><th class="n">False merges (avg)</th><th class="n">Worst</th></tr></thead><tbody>
+    <tr><td><b>ProofGraph</b></td><td class="n" style="color:${av(0) >= .95 ? 'var(--ok)' : 'var(--warn)'}">${pct(av(0))}</td><td class="n">${pct(mn(0), 0)}–${pct(mxx(0), 0)}</td><td class="n" style="color:${av(1) <= .01 ? 'var(--ok)' : 'var(--warn)'}">${pct(av(1))}</td><td class="n">${pct(mxx(1))}</td></tr>
+    <tr><td>Naive key-matching</td><td class="n">${pct(av(2))}</td><td class="n">${pct(mn(2), 0)}–${pct(mxx(2), 0)}</td><td class="n" style="color:var(--warn)">${pct(av(3))}</td><td class="n">${pct(mxx(3))}</td></tr></tbody></table></div>
+    <p class="mute" style="font-size:13.5px;margin-top:10px">${Math.round(av(4))} records per dataset on average. Naive key-matching merges any shared GSTIN, phone, email, IP or similar name, which is how one shared office IP fuses two companies.</p>`;
+    tick('res', 'Benchmark on 15 fresh labelled datasets: match and false-merge rates reported.');
+  }, 50);
+}
+
+addEventListener('hashchange', route); route();
+}
+</script></body></html>
