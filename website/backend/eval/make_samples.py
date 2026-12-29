@@ -8,8 +8,27 @@ from pathlib import Path
 
 from openpyxl import Workbook
 
+from generator import _full_gstin
+
 BACKEND = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent / "samples"
+
+
+def _order(company, gstin="", mobile="", email="", pin="", item="", date="2026-12-10"):
+    return {"Company": company, "GSTIN": gstin, "Mobile": mobile, "Email": email, "PIN": pin, "Item": item, "Order Date": date}
+
+
+# For the Live Upload page with DATASET=demo600. Two rows match quietly, two are new, two raise an alert.
+LIVE_DEMO = [
+    _order("M/s TRIDENTRA AUTOMATION PVT LTD", _full_gstin("29", "AAHCT2093K"), "+91 98800 33441", "", "560058", "HMI"),
+    _order("Shaktivel Robotics Pvt. Ltd.", _full_gstin("27", "AAMCS7710H"), "098900-44552", "", "411 001", "LiDAR"),
+    _order("Palmyra Dronetech LLP", "", "9791100227", "buy@palmyradrone.in", "600058", "frame"),
+    _order("Palmyra Drone Tech LLP", "", "97911 00227", "buy@palmyradrone.in", "600058", "ESC"),
+    # A sister firm answering Kaverina Engineering's phone, with its own mail domain and no GSTIN.
+    _order("Kaverina Engineering Exports LLP", "", "9900055663", "sales@kaverinaexports.in", "560073", "stepper motor"),
+    # A reseller typed one company's name and phone next to another company's GSTIN and mail.
+    _order("Nilgiri Conveyors Pvt Ltd", _full_gstin("27", "AAMCS7710H"), "9442066774", "accounts@shaktivel.in", "411001", "PLC"),
+]
 
 
 def _write(path: Path, rows: list[dict]) -> None:
@@ -40,6 +59,7 @@ def main(limit: int = 100) -> None:
     for r in of("gst"):
         sheet.append([r[k] for k in ("company_name", "gstin", "pan", "phone", "email", "pin", "district", "state")])
     book.save(OUT / "customers.xlsx")
+    _write(OUT / "live_demo_orders.csv", LIVE_DEMO)
     print("Wrote samples to", OUT)
 
 

@@ -31,6 +31,7 @@ const type = (label, value) => fireEvent.change(screen.getByLabelText(label), { 
 const BOX = /Company name, GSTIN/;
 
 beforeEach(() => {
+  window.HTMLCanvasElement.prototype.getContext = () => null; // jsdom cannot paint
   window.localStorage.clear();
   resetMocks();
   window.scrollTo = () => {};
@@ -49,17 +50,17 @@ afterEach(() => {
 
 describe('search', () => {
   it('shows results for a name and opens the brief', async () => {
-    open('/');
+    open('/search');
     type(BOX, 'utkarsh');
     fireEvent.click(await screen.findByRole('link', { name: /Utkarsh Additive Private Limited/ }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Utkarsh Additive Private Limited' })).toBeTruthy();
   });
 
   it('sends a 6-digit PIN to Territory on submit, not while typing', async () => {
-    open('/');
+    open('/search');
     type(BOX, '560 058');
     await act(() => new Promise((r) => setTimeout(r, 350)));
-    expect(location.pathname).toBe('/');
+    expect(location.pathname).toBe('/search');
     expect(location.search).toBe('');
     click('Search');
     expect(location.pathname + location.search).toBe('/territory?pin=560058');
@@ -67,7 +68,7 @@ describe('search', () => {
   });
 
   it('offers real names when nothing matches', async () => {
-    open('/?q=Tata%20Motors');
+    open('/search?q=Tata%20Motors');
     expect(await screen.findByText('No account matches')).toBeTruthy();
     expect(await screen.findByRole('link', { name: 'Garuda UAV Systems LLP' })).toBeTruthy();
     expect(screen.getByText(/GSTIN such as/)).toBeTruthy();
@@ -363,7 +364,7 @@ describe('demo helpers', () => {
   it('"/" jumps to search from another screen, but types normally inside a field', () => {
     open('/leads');
     fireEvent.keyDown(document.body, { key: '/' });
-    expect(location.pathname).toBe('/');
+    expect(location.pathname).toBe('/search');
     const box = screen.getByLabelText(BOX);
     box.blur();
     fireEvent.keyDown(document.body, { key: '/' });

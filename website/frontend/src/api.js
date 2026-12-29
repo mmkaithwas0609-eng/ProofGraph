@@ -7,13 +7,16 @@
 // Reads fall back to demo data if the backend fails. Writes never do: they either
 // reach the backend or report that nothing changed.
 import { mockApi, MockNotFound } from './mocks/mockApi.js';
+import { getToken } from './lib/session.js';
+import { noteDataset, wantedDataset } from './lib/dataset.js';
 
 export const USE_MOCKS = true;
 
 const STORAGE_KEY = 'proofgraph.useMocks';
 const env = import.meta.env || {};
 export const API_URL = env.VITE_API_URL || '';
-export const TIMEOUTS = { read: 1800, write: 20000, regenerate: 90000 };
+// A hosted backend can need several seconds to wake up, so .env.production allows it longer.
+export const TIMEOUTS = { read: Number(env.VITE_READ_TIMEOUT_MS) || 1800, write: 20000, regenerate: 90000 };
 
 export function usingMocks() {
   try {
@@ -78,7 +81,13 @@ const record = (r) => ({ record_id: str(obj(r).record_id, '?'), type: str(obj(r)
 export const shape = {
   health(d) {
     need(d && typeof d === 'object' && 'db' in d);
-    return { db: Boolean(d.db), records: num(d.records), accounts: num(d.accounts), dataset_seed: num(d.dataset_seed) };
+    return {
+      db: Boolean(d.db),
+      records: num(d.records),
+      accounts: num(d.accounts),
+      dataset_seed: num(d.dataset_seed),
+      dataset: str(d.dataset, 'synthetic'),
+    };
   },
   search(d) {
     need(Array.isArray(obj(d).results));
@@ -160,6 +169,7 @@ export const shape = {
     return {
       identity_records: num(d.identity_records),
       true_pairs: num(d.true_pairs),
+      measured_on: str(d.measured_on),
       proofgraph: side(d.proofgraph),
       naive: side(d.naive),
       errors: arr(d.errors)
@@ -237,7 +247,30 @@ export const shape = {
 };
 
 // ---- Transport ----
-async function http(path, { method = 'GET', body, signal, timeout = TIMEOUTS.read } = {}) {
+// Ask for the dataset this viewer picked. With no pick, the backend uses its own default (real data).
+function withDataset(headers = {}, dataset = wantedDataset()) {
+  const all = dataset ? { ...headers, 'X-Dataset': dataset } : headers;
+  return Object.keys(all).length ? all : undefined;
+}
+
+function noteReply(response) {
+  noteDataset(response.headers?.get?.('X-Dataset-Used'), response.headers?.get?.('X-Dataset-Fallback') || '');
+}
+
+// If the real data breaks inside a running backend, ask the same backend for its synthetic data
+// before giving up on it. Resolves to null when that does not work either.
+async function trySynthetic(error, ask) {
+  if (error.kind !== 'server' || wantedDataset() === 'synthetic') return null;
+  try {
+    const data = await ask('synthetic');
+    noteDataset('synthetic', 'The real data had a problem.');
+    return { data, source: 'live' };
+  } catch {
+    return null;
+  }
+}
+
+async function http(path, { method = 'GET', body, signal, timeout = TIMEOUTS.read, dataset } = {}) {
   const controller = new AbortController();
   const cancel = () => controller.abort();
   if (signal?.aborted) cancel();
@@ -247,9 +280,10 @@ async function http(path, { method = 'GET', body, signal, timeout = TIMEOUTS.rea
     const response = await fetch(`${API_URL}${path}`, {
       method,
       signal: controller.signal,
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      headers: withDataset(body ? { 'Content-Type': 'application/json' } : {}, dataset),
       body: body ? JSON.stringify(body) : undefined,
     });
+    noteReply(response);
     if (response.status === 404) throw new ApiError('notFound', 'Not found.');
     if (response.status >= 500) throw new ApiError('server', `The backend failed (error ${response.status}).`);
     if (!response.ok) throw new ApiError('rejected', `The backend rejected the request (error ${response.status}).`);
@@ -285,7 +319,10 @@ async function read(path, mock, check, signal) {
     return { data: check(await http(path, { signal })), source: 'live' };
   } catch (error) {
     if (signal?.aborted || !['offline', 'server', 'badShape'].includes(error.kind)) throw error;
+    const synthetic = await trySynthetic(error, async (dataset) => check(await http(path, { signal, dataset })));
+    if (synthetic) return synthetic;
     console.warn(`[api] ${path}: ${error.message} Showing demo data.`);
+    noteDataset('saved');
     try {
       return { data: fromMock(mock, check), source: 'fallback', reason: error.message };
     } catch {
@@ -376,3 +413,294 @@ export const api = {
       TIMEOUTS.regenerate,
     ),
 };
+
+TIMEOUTS.explain = 12000;
+
+async function extendedHttp(path, { method = 'GET', body, signal, timeout = TIMEOUTS.read, dataset } = {}) {
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  if (signal?.aborted) cancel();
+  signal?.addEventListener('abort', cancel);
+  const timer = setTimeout(cancel, timeout);
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
+  const headers = {};
+  if (body && !isForm) headers['Content-Type'] = 'application/json';
+  const token = getToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  try {
+    const response = await fetch(`${API_URL}${path}`, {
+      method,
+      signal: controller.signal,
+      headers: withDataset(headers, dataset),
+      body: isForm ? body : body ? JSON.stringify(body) : undefined,
+    });
+    noteReply(response);
+    if (!response.ok) {
+      const reply = await response.json().catch(() => null);
+      const detail = typeof reply?.detail === 'string' ? reply.detail : '';
+      const kind =
+        response.status === 401 ? 'signIn' : response.status === 404 ? 'notFound' : response.status >= 500 ? 'server' : 'rejected';
+      const message = detail || (response.status === 404 ? 'Not found.' : `The backend returned error ${response.status}.`);
+      const error = new ApiError(kind, message);
+      error.detail = detail;
+      throw error;
+    }
+    return await response.json();
+  } catch (error) {
+    if (signal?.aborted || error instanceof ApiError) throw error;
+    throw new ApiError('offline', controller.signal.aborted ? 'The backend took too long to answer.' : 'The backend is not reachable.');
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', cancel);
+  }
+}
+
+async function savedExplainReply(key) {
+  const { default: replies } = await import('./mocks/explain.json');
+  const reply = replies[key] ?? (key.startsWith('fact:') ? replies[key.replace(/[^:]*$/, '')] : undefined);
+  if (reply === undefined) throw new ApiError('notFound', 'Not found.');
+  return structuredClone(reply);
+}
+
+async function savedExplain(path, key, signal) {
+  if (usingMocks()) return { data: await savedExplainReply(key), source: 'demo' };
+  try {
+    return { data: await extendedHttp(path, { signal, timeout: TIMEOUTS.explain }), source: 'live' };
+  } catch (error) {
+    if (signal?.aborted || !['offline', 'server', 'badShape'].includes(error.kind)) throw error;
+    const synthetic = await trySynthetic(error, (dataset) => extendedHttp(path, { signal, timeout: TIMEOUTS.explain, dataset }));
+    if (synthetic) return synthetic;
+    console.warn(`[api] ${path}: ${error.message} Showing demo data.`);
+    noteDataset('saved');
+    return { data: await savedExplainReply(key), source: 'fallback', reason: error.message };
+  }
+}
+
+async function writeWithSession(path, body, mock, check, timeout = TIMEOUTS.write) {
+  if (usingMocks()) return { data: fromMock(mock, check), source: 'demo' };
+  return { data: check(await extendedHttp(path, { method: 'POST', body, timeout })), source: 'live' };
+}
+
+async function liveWithSession(path, body, timeout = TIMEOUTS.write) {
+  if (usingMocks()) throw new ApiError('rejected', 'This needs the backend. Nothing was changed.');
+  return { data: await extendedHttp(path, { method: 'POST', body, timeout }), source: 'live' };
+}
+
+Object.assign(api, {
+  model: async ({ signal } = {}) => {
+    const d = obj((await optional('/api/v1/model', { signal })) || {});
+    const versions = Array.isArray(d.versions) ? d.versions : [];
+    const active = obj(versions.find((v) => obj(v).active) || versions.find((v) => obj(v).version === d.in_use));
+    const learned = obj(obj(active.metrics).learned);
+    const result =
+      num(learned.match_rate) === null
+        ? null
+        : { version: str(active.version), match_rate: learned.match_rate, false_merge_rate: num(learned.false_merge_rate) };
+    return { data: result, source: 'live' };
+  },
+  importFile: async (file, mapping, recordType) => {
+    if (usingMocks()) throw new ApiError('rejected', 'Importing needs the backend.');
+    const chosen = Object.fromEntries(Object.entries(mapping || {}).filter(([, header]) => header));
+    const body = new FormData();
+    body.append('file', file);
+    if (Object.keys(chosen).length) body.append('mapping', JSON.stringify(chosen));
+    if (recordType) body.append('record_type', recordType);
+    const data = obj(await extendedHttp('/api/v1/import', { method: 'POST', body, timeout: TIMEOUTS.regenerate }));
+    return {
+      data: {
+        imported: num(data.rows_added),
+        skipped: num(data.rows_skipped),
+        skippedRows: Array.isArray(data.skipped) ? data.skipped : [],
+        importId: str(data.import_id),
+      },
+      source: 'live',
+    };
+  },
+  pipeline: (accountId = '', { signal } = {}) =>
+    savedExplain(`/api/v1/pipeline${query({ account_id: accountId })}`, accountId ? `pipeline:${accountId}` : 'pipeline', signal),
+  graph: (accountId, { signal } = {}) => savedExplain(`/api/v1/graph/${encodeURIComponent(accountId)}`, `graph:${accountId}`, signal),
+  network: ({ signal } = {}) => savedExplain('/api/v1/network', 'network', signal),
+  presets: ({ signal } = {}) => savedExplain('/api/v1/explain/presets', 'presets', signal),
+  pair: (a, b, { signal } = {}) => savedExplain(`/api/v1/explain/pair${query({ a, b })}`, `pair:${a}|${b}`, signal),
+  records: (q, { signal } = {}) => savedExplain(`/api/v1/explain/records${query({ q })}`, 'records', signal),
+  fact: (accountId, { index, daysAhead } = {}, { signal } = {}) =>
+    savedExplain(
+      `/api/v1/explain/fact${query({ account_id: accountId, index, days_ahead: daysAhead || '' })}`,
+      `fact:${accountId}:${index ?? ''}`,
+      signal,
+    ),
+  segments: (by, { signal } = {}) => savedExplain(`/api/v1/segments${query({ by })}`, `segments:${by}`, signal),
+  alerts: ({ signal } = {}) => savedExplain('/api/v1/alerts', 'alerts', signal),
+  resolveAlert: (id, action) => liveWithSession(`/api/v1/alerts/${encodeURIComponent(id)}/resolve`, { action }),
+  samples: ({ signal } = {}) => savedExplain('/api/v1/upload/samples', 'samples', signal),
+  sampleFile: async (name) => {
+    const response = await fetch(`${API_URL}/api/v1/upload/samples/${encodeURIComponent(name)}`).catch(() => null);
+    if (!response?.ok) throw new ApiError('offline', 'The sample file could not be loaded.');
+    return new File([await response.blob()], name);
+  },
+  uploadLive: (file, recordType) => {
+    const body = new FormData();
+    body.append('file', file);
+    if (recordType) body.append('record_type', recordType);
+    return liveWithSession('/api/v1/upload/live', body, TIMEOUTS.regenerate);
+  },
+  reloadDemo: () => liveWithSession('/api/v1/dataset/demo600', {}, TIMEOUTS.regenerate),
+  simulate: async (settings, { signal } = {}) => {
+    if (!usingMocks()) {
+      return {
+        data: await extendedHttp('/api/v1/simulate', { method: 'POST', body: settings, signal, timeout: TIMEOUTS.explain }),
+        source: 'live',
+      };
+    }
+    return { data: await savedExplainReply('simulate'), source: 'demo' };
+  },
+  benchmark: (settings) => liveWithSession('/api/v1/simulate/benchmark', settings, TIMEOUTS.regenerate),
+  authConfig: async ({ signal } = {}) => ({ data: (await optional('/api/v1/auth/config', { signal })) || {}, source: 'live' }),
+  signUp: (details) => liveWithSession('/api/v1/auth/signup', details),
+  signIn: (details) => liveWithSession('/api/v1/auth/signin', details),
+  signOut: () => liveWithSession('/api/v1/auth/signout', {}),
+  me: async () => ({ data: await extendedHttp('/api/v1/auth/me', { timeout: TIMEOUTS.explain }), source: 'live' }),
+  findPerson: (q, { signal } = {}) => read(`/api/privacy/person${query({ q })}`, () => mockApi.findPerson(q), shape.people, signal),
+  labelPair: (aId, bId, label) =>
+    writeWithSession('/api/review/label', { a_id: aId, b_id: bId, label }, () => mockApi.labelPair(aId, bId, label), shape.metrics),
+  erasePerson: (personKey) =>
+    writeWithSession('/api/privacy/erase', { person_key: personKey }, () => mockApi.erasePerson(personKey), shape.receipt),
+  regenerate: ({ seed, companies, noise }) =>
+    writeWithSession(
+      '/api/dataset/regenerate',
+      { seed, companies, noise },
+      () => ({}),
+      (data) => data,
+      TIMEOUTS.regenerate,
+    ),
+});
+
+function askHitShape(item) {
+  const hit = obj(item);
+  need(
+    typeof hit.fact_id === 'string' &&
+      typeof hit.text === 'string' &&
+      typeof hit.confidence === 'number' &&
+      ['Confirmed', 'Probable', 'Unknown', 'Stale'].includes(hit.state),
+  );
+  return {
+    fact_id: str(hit.fact_id),
+    text: str(hit.text),
+    confidence: num(hit.confidence),
+    state: str(hit.state, 'Unknown'),
+    bm25_raw: num(hit.bm25_raw),
+    bm25_scaled: num(hit.bm25_scaled),
+    cosine_raw: num(hit.cosine_raw),
+    cosine_scaled: num(hit.cosine_scaled),
+    fused_raw: num(hit.fused_raw),
+    fused_scaled: num(hit.fused_scaled),
+    matched_terms: strings(hit.matched_terms),
+    source_url: /^https:\/\//.test(hit.source_url) ? hit.source_url : '',
+  };
+}
+
+function askResponseShape(data) {
+  need(data && typeof data === 'object' && typeof data.question === 'string');
+  need(
+    ['hybrid', 'keyword_only', 'demo_data'].includes(data.mode) &&
+      typeof data.vector_model === 'string' &&
+      Array.isArray(data.keyword_hits) &&
+      Array.isArray(data.vector_hits) &&
+      Array.isArray(data.fused_top8),
+  );
+  return {
+    question: data.question,
+    mode: str(data.mode, 'keyword_only'),
+    vector_model: str(data.vector_model),
+    keyword_hits: data.keyword_hits.map(askHitShape),
+    vector_hits: data.vector_hits.map(askHitShape),
+    fused_top8: data.fused_top8.map(askHitShape),
+  };
+}
+
+function groundedAskResponseShape(data) {
+  const base = askResponseShape(data);
+  need(
+    Array.isArray(data.answer_sentences) &&
+      typeof data.final_answer === 'string' &&
+      typeof data.groundedness === 'number' &&
+      typeof data.faithfulness === 'number' &&
+      typeof data.assurance === 'number' &&
+      typeof data.seconds === 'number' &&
+      typeof data.llm === 'string' &&
+      ['online', 'offline', 'demo'].includes(data.llm_status),
+  );
+  return {
+    ...base,
+    answer_sentences: data.answer_sentences.map((item) => {
+      const sentence = obj(item);
+      need(
+        typeof sentence.text === 'string' &&
+          Array.isArray(sentence.fact_ids) &&
+          typeof sentence.kept === 'boolean' &&
+          typeof sentence.reason === 'string',
+      );
+      return {
+        text: sentence.text,
+        fact_ids: strings(sentence.fact_ids),
+        kept: sentence.kept,
+        reason: sentence.reason,
+        cosine: num(sentence.cosine),
+      };
+    }),
+    direct_facts: arr(data.direct_facts).map(askHitShape),
+    final_answer: data.final_answer,
+    groundedness: data.groundedness,
+    faithfulness: data.faithfulness,
+    assurance: data.assurance,
+    seconds: data.seconds,
+    llm: data.llm,
+    llm_status: data.llm_status,
+    fallback_used: typeof data.fallback_used === 'string' ? data.fallback_used : 'none',
+  };
+}
+
+export async function askWithDemoOnApiFailure({ question, vectorModel, llm, demoResponse, signal }) {
+  const demo = () => groundedAskResponseShape(typeof demoResponse === 'function' ? demoResponse() : demoResponse);
+  if (usingMocks()) return { data: demo(), source: 'demo' };
+  try {
+    const data = await http('/api/v1/ask', {
+      method: 'POST',
+      body: { question, vector_model: vectorModel, llm },
+      signal,
+    });
+    return { data: groundedAskResponseShape(data), source: 'live' };
+  } catch (error) {
+    if (signal?.aborted || !(error instanceof ApiError)) throw error;
+    console.warn(`[api] /api/v1/ask: ${error.message} Showing demo data.`);
+    return { data: demo(), source: 'fallback', reason: error.message };
+  }
+}
+
+export async function getModelBenchmarks({ signal } = {}) {
+  if (usingMocks()) return { machines: {}, current_run: { running: false, progress: 0 } };
+  return http('/api/v1/models/benchmark', { signal });
+}
+
+export async function startModelBenchmark({ signal } = {}) {
+  if (usingMocks()) throw new ApiError('rejected', 'Turn off useMocks to run a benchmark on this laptop.');
+  return http('/api/v1/models/benchmark', { method: 'POST', signal, timeout: TIMEOUTS.write });
+}
+
+export async function askWithDemoOnApiFailureWithTimeout({ question, vectorModel, llm, demoResponse, signal }) {
+  const demo = () => groundedAskResponseShape(typeof demoResponse === 'function' ? demoResponse() : demoResponse);
+  if (usingMocks()) return { data: demo(), source: 'demo' };
+  try {
+    const data = await http('/api/v1/ask', {
+      method: 'POST',
+      body: { question, vector_model: vectorModel, llm },
+      signal,
+      timeout: TIMEOUTS.regenerate,
+    });
+    return { data: groundedAskResponseShape(data), source: 'live' };
+  } catch (error) {
+    if (signal?.aborted || !(error instanceof ApiError)) throw error;
+    console.warn(`[api] /api/v1/ask: ${error.message} Showing demo data.`);
+    return { data: demo(), source: 'fallback', reason: error.message };
+  }
+}

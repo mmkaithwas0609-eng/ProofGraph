@@ -1,6 +1,6 @@
 const COMING = [
   ['Offline briefs', 'Save today’s accounts to the phone and read them with no signal.'],
-  ['Voice brief', 'Hear the brief in Kannada, Hindi or Tamil on the way to a visit.'],
+  ['More spoken languages', 'The brief speaks English and Hindi today. Kannada and Tamil come next.'],
   ['Natural-language search', 'Ask “drone makers in Pune who stopped ordering” instead of filtering.'],
   ['Live connectors', 'CRM and ERP records, and real GST, GeM and Udyam feeds, flowing in on their own.'],
   ['Production platform', 'Sign-in with Keycloak, a personal-data vault, Kubernetes and automatic retraining.'],

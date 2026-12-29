@@ -152,3 +152,18 @@ def test_m1_sample_files_import_without_mapping():
         assert found == preset, name
         records, _ = apply_mapping(rows, mapping, suggested or rtype)
         assert len(records) == len(rows) > 0, name
+
+
+def test_cors_allows_the_website_from_devices_on_the_wifi(small_client):
+    for origin in ("http://localhost:5173", "http://192.168.1.20:5173", "http://10.0.0.7:4173"):
+        r = small_client.get("/api/health", headers={"Origin": origin})
+        assert r.headers.get("access-control-allow-origin") == origin, origin
+    for origin in ("http://evil.example.com", "http://192.168.1.20:9999", "http://192.168.1.20:5174"):
+        r = small_client.get("/api/health", headers={"Origin": origin})
+        assert "access-control-allow-origin" not in r.headers, origin
+
+
+def test_core_routes_also_answer_under_api_v1(small_client):
+    for path in ("/health", "/territory", "/leads", "/review", "/search?q=a"):
+        old, new = small_client.get("/api" + path), small_client.get("/api/v1" + path)
+        assert new.status_code == old.status_code == 200, path

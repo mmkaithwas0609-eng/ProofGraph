@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { TIMEOUTS, USE_MOCKS, api, setUseMocks, shape, usingMocks } from '../src/api.js';
+import { TIMEOUTS, USE_MOCKS, api, askWithDemoOnApiFailureWithTimeout, setUseMocks, shape, usingMocks } from '../src/api.js';
 import { mockApi, normaliseName, resetMocks, scoreClaim } from '../src/mocks/mockApi.js';
 import { ago, inr, isPin, mergeGates, pct, typeName } from '../src/format.js';
 import { addRecent, getRecents } from '../src/recents.js';
@@ -68,6 +68,43 @@ describe('USE_MOCKS switch', () => {
 
 describe('live mode', () => {
   beforeEach(() => setUseMocks(false));
+
+  it('lets Ask complete after the general read timeout instead of showing the saved demo', async () => {
+    vi.useFakeTimers();
+    const response = {
+      question: 'Who bought a flight controller?',
+      mode: 'keyword_only',
+      vector_model: 'nomic-embed-text',
+      keyword_hits: [],
+      vector_hits: [],
+      fused_top8: [],
+      answer_sentences: [],
+      final_answer: "I can't answer this from the records.",
+      groundedness: 0,
+      faithfulness: 0,
+      assurance: 0,
+      seconds: 2,
+      llm: 'qwen2.5:3b',
+      llm_status: 'offline',
+      fallback_used: 'keyword_only',
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        () =>
+          new Promise((resolve) => {
+            setTimeout(() => resolve(new Response(JSON.stringify(response))), TIMEOUTS.read + 500);
+          }),
+      ),
+    );
+    const pending = askWithDemoOnApiFailureWithTimeout({
+      question: response.question,
+      vectorModel: response.vector_model,
+      demoResponse: { ...response, mode: 'demo_data', llm_status: 'demo' },
+    });
+    await vi.advanceTimersByTimeAsync(TIMEOUTS.read + 500);
+    await expect(pending).resolves.toMatchObject({ source: 'live', data: { mode: 'keyword_only' } });
+  });
 
   it('sends the section 6 paths, queries and bodies', async () => {
     const fetch = vi.fn((url) => {

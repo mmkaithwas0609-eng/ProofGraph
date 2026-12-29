@@ -10,7 +10,7 @@ import claims
 from common import normalise_name
 from db import Store, pin_area, round_floats
 
-FACT_ORDER = ["GSTIN", "PAN", "PIN/district", "Bought", "Browsing now", "Tender", "Hiring",
+FACT_ORDER = ["GSTIN", "PAN", "PIN/district", "Registered for", "Bought", "Browsing now", "Tender", "Hiring",
               "Contact person", "Phone", "Email"]
 INDUSTRY_WORDS = ["robotics", "automation", "aerospace", "electronics", "manufacturing", "engineering", "uav"]
 
@@ -93,8 +93,18 @@ def _extra_claims(acc: dict) -> list[dict]:
     if sessions:
         recent = sorted(sessions, key=lambda r: r["days_ago"])[:3]
         out.append(claims._claim("Browsing now", ", ".join(sorted({i for r in recent for i in r["items"]})), False, recent))
+    by_activity: dict[str, list[dict]] = {}
+    for r in acc["records"]:
+        if r["type"] == "udyam" and r.get("detail"):
+            by_activity.setdefault(r["detail"], []).append(r)
+    for detail, sources in sorted(by_activity.items()):
+        out.append(claims._claim("Registered for", detail, False, sources))
     tenders = [r for r in acc["signals"] if r["type"] == "tender"]
-    if tenders:
+    detailed = [r for r in tenders if r.get("detail") and "bid GEM/" in r["detail"]]
+    if detailed:   # real GeM bids are worth naming one by one, newest first
+        for r in sorted(detailed, key=lambda r: (r["days_ago"], r["record_id"])):
+            out.append(claims._claim("Tender", r["detail"], False, [r]))
+    elif tenders:
         out.append(claims._claim("Tender", f"Public tender ({len({r['origin_id'] for r in tenders})} notice, "
                                  f"{len(tenders)} listing{'s' if len(tenders) > 1 else ''})", False, tenders))
     jobs = [r for r in acc["signals"] if r["type"] == "job"]
@@ -177,6 +187,14 @@ def _industry(name: str) -> str | None:
     return None
 
 
+def _activity_fit(detail: str) -> tuple[float, str]:
+    """How close a registered activity (NIC code) is to buying drone parts."""
+    for prefix, points in (("NIC 3030", 2.0), ("NIC 2651", 1.0), ("NIC 2610", 1.0), ("NIC 2710", 1.0), ("NIC 2720", 1.0)):
+        if prefix in detail:
+            return points, f"Registered for: {detail.split(' (NIC')[0].lower()}"
+    return 0.0, ""
+
+
 def leads(store: Store) -> list[dict]:
     with store.lock:
         customers = [(store.info[a["account_id"]]["district"], _industry(a["legal_name"]))
@@ -197,12 +215,20 @@ def leads(store: Store) -> list[dict]:
                 evidence.append(f"{industry}: no paying customer in this industry yet")
             tenders = [r for r in acc["signals"] if r["type"] == "tender" and r["days_ago"] <= 60]
             if tenders:
-                score += 3
-                evidence.append(f"Public tender {min(r['days_ago'] for r in tenders)} days ago")
+                score += 3 + (0.1 * min(len(tenders), 20) if store.is_real else 0)
+                newest = min(r["days_ago"] for r in tenders)
+                evidence.append(f"{len(tenders)} drone bids on GeM, newest {newest} day{'' if newest == 1 else 's'} ago" if store.is_real and len(tenders) > 1
+                                else f"Public tender {newest} days ago")
             jobs = [r for r in acc["signals"] if r["type"] == "job" and r["days_ago"] <= 90]
             if jobs:
                 score += 2
                 evidence.append("Hiring in the last 90 days")
+            for r in acc["records"]:
+                points, words = _activity_fit(r.get("detail") or "")
+                if points:
+                    score += points
+                    evidence.append(words)
+                    break
             if any(r["type"] == "udyam" for r in acc["records"]):
                 evidence.append("Udyam-registered MSME")
             out.append({"account_id": acc["account_id"], "name": acc["legal_name"], "district": district,

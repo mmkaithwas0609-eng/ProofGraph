@@ -1,32 +1,39 @@
-/* Theme: red and black. Green and amber are kept only to show how sure a fact is. */
+/* Theme: near-black, white and one red. Yellow, orange, pink and purple are source colours
+   (see components/SourceTag.jsx). Teal means Confirmed and nothing else. */
 :root {
   color-scheme: dark;
-  --night: #121214;
-  --ink: #f5f2f2;
-  --soft: #aea7a9;
-  --paper: #09090a;
-  --card: #161618;
-  --line: #322b2d;
-  --indigo: #d7192a; /* primary red fill */
-  --indigo-deep: #b01020;
-  --indigo-wash: #2b1216;
-  --accent: #ff6b76; /* red for text on black */
-  --rani: #cf1626;
-  --rani-deep: #8e0b17;
+  --night: #101827;
+  --ink: #ffffff;
+  --soft: #a1a1aa;
+  --paper: #08090d;
+  --card: #0e1018;
+  --line: rgb(255 255 255 / 0.1);
+  --indigo: #e5182d; /* primary red fill */
+  --indigo-deep: #b80f22;
+  --indigo-wash: rgb(255 45 70 / 0.12);
+  --accent: #ff6675; /* red for text on black */
+  --rani: #e5182d;
+  --rani-deep: #8f0b1b;
   --marigold: #ff5a66; /* highlight and focus */
-  --ok: #4fd6a6;
-  --ok-wash: #0f2a21;
-  --warn: #ffbf4d;
-  --warn-wash: #2d2109;
-  --bad: #ff8a92;
-  --bad-wash: #35121a;
-  --off-wash: #262326;
-  --display: 'Bricolage Grotesque Variable', 'Public Sans Variable', system-ui, sans-serif;
-  --body: 'Public Sans Variable', system-ui, sans-serif;
+  --yellow: #ffd166;
+  --orange: #ff9142;
+  --pink: #ff86be;
+  --purple: #ae7bff;
+  --violet: #9333ea;
+  --ok: #14f1c7;
+  --ok-wash: rgb(20 241 199 / 0.1);
+  --warn: #ffd166;
+  --warn-wash: rgb(255 209 102 / 0.1);
+  --bad: #ff8a95;
+  --bad-wash: rgb(255 45 70 / 0.12);
+  --off-wash: rgb(255 255 255 / 0.07);
+  --display: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Anek Kannada Variable', system-ui, sans-serif;
+  --body: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Anek Kannada Variable', system-ui, sans-serif;
   --tabs: 62px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: cubic-bezier(0.34, 1.45, 0.5, 1);
-  --lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 10px 28px -12px rgb(215 25 42 / 0.28);
+  --lift: none;
+  --thread: linear-gradient(90deg, #ff4655, #ff9142, #ffd166, #ff86be, #ae7bff);
 }
 * {
   box-sizing: border-box;

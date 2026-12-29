@@ -14,6 +14,7 @@ import json
 import math
 import os
 import sqlite3
+import tempfile
 import threading
 from collections import Counter
 from pathlib import Path
@@ -26,6 +27,7 @@ import resolver
 from common import pin_district
 
 BASE = Path(__file__).resolve().parent
+REAL = "real"   # public Udyam and GeM records, built by build_real.py. No answer key exists for them.
 STATIC = BASE / "data"  # lookup tables that ship with the code (aliases, prices)
 
 
@@ -39,12 +41,33 @@ def data_dir() -> Path:
     return Path(os.environ.get("PROOFGRAPH_DATA", BASE / "data"))
 
 
-def dataset_files() -> tuple[Path, Path]:
+def dataset_name() -> str:
+    return os.environ.get("DATASET", "full").strip().lower()
+
+
+def on_vercel() -> bool:
+    return os.environ.get("VERCEL") == "1"
+
+
+def database_dir() -> Path:
+    """Where SQLite files go. Vercel only lets a function write to /tmp, and forgets it between instances."""
+    if on_vercel():
+        return Path(tempfile.gettempdir()) / "proofgraph"
+    return data_dir()
+
+
+def sqlite_file(dataset: str | None = None) -> Path:
+    """demo600 and real keep their own database files, so switching never erases other local data."""
+    name = dataset or dataset_name()
+    return database_dir() / (f"proofgraph_{name}.db" if name in ("demo600", REAL) else "proofgraph.db")
+
+
+def dataset_files(dataset: str | None = None) -> tuple[Path, Path]:
     """records + truth CSVs. DATASET=demo picks the small demo set (used on Vercel),
     falling back to the full set when the demo files are missing."""
-    folder = data_dir()
-    if os.environ.get("DATASET", "full").lower() == "demo":
-        demo = (folder / "records_demo.csv", folder / "truth_demo.csv")
+    folder, name = data_dir(), dataset or dataset_name()
+    if name in ("demo", "demo600"):
+        demo = (folder / f"records_{name}.csv", folder / f"truth_{name}.csv")
         if demo[0].exists() and demo[1].exists():
             return demo
     return folder / "records.csv", folder / "truth.csv"
@@ -117,8 +140,13 @@ class PostgresConnection:
             self._lock.release()
 
 
-def connect() -> sqlite3.Connection | PostgresConnection:
-    database_url = os.environ.get("DATABASE_URL")
+class RealDataError(RuntimeError):
+    """The real public dataset is missing or unusable; callers fall back to synthetic data."""
+
+
+def connect(dataset: str | None = None) -> sqlite3.Connection | PostgresConnection:
+    # The real set is public and rebuilt from its CSV, so it always has its own SQLite file.
+    database_url = "" if (dataset or dataset_name()) == REAL else os.environ.get("DATABASE_URL")
     if database_url:
         import psycopg
         from psycopg.rows import dict_row
@@ -137,12 +165,9 @@ def connect() -> sqlite3.Connection | PostgresConnection:
         migrate.run(con, "postgres")
         return con
 
-    if os.environ.get("VERCEL") == "1":
-        raise RuntimeError("DATABASE_URL must be configured for the Vercel deployment.")
-
-    folder = data_dir()
+    folder = database_dir()
     folder.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(folder / "proofgraph.db", check_same_thread=False)
+    con = sqlite3.connect(sqlite_file(dataset), check_same_thread=False)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
     migrate.run(con, "sqlite")
@@ -157,7 +182,7 @@ def _read_csv(path: Path) -> list[dict]:
 def load_dataset(con: sqlite3.Connection | PostgresConnection, records: list[dict], truth: list[dict], info: dict) -> None:
     """Replace the dataset. Labels and receipts belong to the old data, so they go too."""
     with con:
-        for table in ("records", "truth", "labels", "receipts", "accounts"):
+        for table in ("records", "truth", "labels", "receipts", "accounts", "alerts"):
             con.execute(f"DELETE FROM {table}")
         insert_records(con, records)
         con.executemany("INSERT INTO truth (record_id, company_id) VALUES (?, ?)",
@@ -176,13 +201,34 @@ def insert_records(con, records: list[dict]) -> None:
     )
 
 
-def load_csv_if_empty(con: sqlite3.Connection | PostgresConnection) -> None:
+def read_real() -> tuple[list[dict], str]:
+    """The real records and a fingerprint of the file, or RealDataError."""
+    path = data_dir() / "records_real.csv"
+    try:
+        raw = path.read_bytes()
+        rows = _read_csv(path)
+    except (OSError, UnicodeDecodeError, csv.Error) as error:
+        raise RealDataError(f"The real dataset file could not be read ({type(error).__name__}).") from error
+    if not rows or not set(RECORD_COLUMNS) <= set(rows[0]):
+        raise RealDataError("The real dataset file is empty or has the wrong columns.")
+    return rows, hashlib.sha256(raw).hexdigest()
+
+
+def load_real(con, force: bool = False) -> None:
+    """Load the real records on first use, and again whenever build_real.py has made a new file."""
+    rows, fingerprint = read_real()
+    if not force and meta(con, "fingerprint") == fingerprint:
+        return
+    load_dataset(con, rows, [], {"records": len(rows), "fingerprint": fingerprint})
+
+
+def load_csv_if_empty(con: sqlite3.Connection | PostgresConnection, dataset: str | None = None) -> None:
     with con:
         if isinstance(con, PostgresConnection):
             con.execute("LOCK TABLE records IN EXCLUSIVE MODE")
         count = con.execute("SELECT COUNT(*) AS record_count FROM records").fetchone()["record_count"]
         if count == 0:
-            records_csv, truth_csv = dataset_files()
+            records_csv, truth_csv = dataset_files(dataset)
             records = _read_csv(records_csv)
             info = DEFAULT_DATASET if records_csv.name == "records.csv" else {**DEFAULT_DATASET, "records": len(records)}
             load_dataset(con, records, _read_csv(truth_csv), info)
@@ -225,6 +271,7 @@ def adapt(row: dict, as_of: dt.date) -> dict:
         "days_ago": days_ago,
         "origin_id": row.get("source_id") or row["record_id"],
         "items": [ALIASES.get(product, product)] if product and rtype in ("order", "session") else [],
+        "detail": product if rtype in ("udyam", "tender") else "",
         "district": row.get("district") or "",
         "state": row.get("state") or "",
     }
@@ -384,16 +431,36 @@ def review_queue(recs: list[dict], labels: dict, account_of: dict) -> list[dict]
     return queue
 
 
+def benchmark() -> dict:
+    """Accuracy and learned weights measured on demo600, saved by eval/save_benchmark.py."""
+    return json.loads((STATIC / "benchmark_demo600.json").read_text(encoding="utf-8"))
+
+
 # ------------------------------------------------------------------ cached state
 
 class Store:
     """Everything the API reads, rebuilt in one place so every screen agrees."""
 
-    def __init__(self) -> None:
+    def __init__(self, dataset: str | None = None) -> None:
         self.lock = threading.RLock()
-        self.con = connect()
-        load_csv_if_empty(self.con)
+        self.dataset = dataset or dataset_name()
+        self.con = connect(self.dataset)
+        self.revision = 0   # goes up on every rebuild; ai/ modules cache their results against it
+        if self.dataset == REAL:
+            load_real(self.con)
+        else:
+            load_csv_if_empty(self.con, self.dataset)
         self.rebuild()
+
+    @property
+    def is_real(self) -> bool:
+        return self.dataset == REAL
+
+    def reset_real(self) -> None:
+        """Put the public records back; uploads, labels and receipts are removed."""
+        with self.lock:
+            load_real(self.con, force=True)
+            self.rebuild()
 
     # -- rebuild ---------------------------------------------------------
     def rebuild(self) -> None:
@@ -429,8 +496,11 @@ class Store:
             self.review = review_queue(self.recs, self.labels, self.account_of)
             self.metrics = self._metrics()
             self._save_accounts()
+            self.revision += 1
 
     def _metrics(self) -> dict:
+        if self.is_real:   # no answer key exists for real companies, so never invent a score for them
+            return {**benchmark()["metrics"], "errors": [], "measured_on": "demo600"}
         prediction = {rid: aid for rid, aid in self.account_of.items()}
         for r in self.rows:  # anything the resolver left out stands alone
             prediction.setdefault(r["record_id"], "solo-" + r["record_id"])
@@ -487,13 +557,18 @@ class Store:
 
     # -- writes ------------------------------------------------------------
     def add_label(self, a_id: str, b_id: str, label: str) -> None:
+        self.add_labels([((a_id, b_id), label)])
+
+    def add_labels(self, pairs: list[tuple[tuple[str, str], str]]) -> None:
+        """Save several rep labels, then rebuild once."""
         with self.lock:
-            self.labels = resolver.review_label(self.labels, a_id, b_id, label)
-            key = tuple(sorted((a_id, b_id)))
             with self.con:
-                self.con.execute("DELETE FROM labels WHERE (a_id=? AND b_id=?) OR (a_id=? AND b_id=?)", (a_id, b_id, b_id, a_id))
-                self.con.execute("INSERT INTO labels (a_id, b_id, label, created_at) VALUES (?, ?, ?, ?)",
-                                 (*key, label, dt.datetime.now(IST).isoformat()))
+                for (a_id, b_id), label in pairs:
+                    self.labels = resolver.review_label(self.labels, a_id, b_id, label)
+                    key = tuple(sorted((a_id, b_id)))
+                    self.con.execute("DELETE FROM labels WHERE (a_id=? AND b_id=?) OR (a_id=? AND b_id=?)", (a_id, b_id, b_id, a_id))
+                    self.con.execute("INSERT INTO labels (a_id, b_id, label, created_at) VALUES (?, ?, ?, ?)",
+                                     (*key, label, dt.datetime.now(IST).isoformat()))
             self.rebuild()
 
     def regenerate(self, seed: int, companies: int, noise: float, records_wanted: int | None = None) -> dict:

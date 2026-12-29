@@ -4,24 +4,28 @@ Response shapes live in schemas.py and are frozen: the frontend depends on them.
 """
 from __future__ import annotations
 
+import os
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 import privacy
 import schemas
 import search
 from api.deps import get_store
-from db import Store, meta, round_floats
+from db import Store, meta, on_vercel, round_floats
 
 router = APIRouter()
 
 
 @router.get("/health", response_model=schemas.Health)
-def health(store: Store = Depends(get_store)):
+def health(request: Request, store: Store = Depends(get_store)):
     seed = meta(store.con, "seed")
     return {"db": True, "records": len(store.rows), "accounts": len(store.accounts),
-            "dataset_seed": int(seed) if seed is not None else None}
+            "dataset_seed": int(seed) if seed is not None else None,
+            "dataset": "real" if store.is_real else "synthetic",
+            "fallback_reason": request.state.dataset_fallback,
+            "storage": "temporary" if on_vercel() and not (store.is_real is False and os.environ.get("DATABASE_URL")) else "kept"}
 
 
 @router.get("/search", response_model=schemas.SearchResult)
@@ -81,5 +85,7 @@ def erase(body: schemas.EraseIn, store: Store = Depends(get_store)):
 
 @router.post("/dataset/regenerate", response_model=schemas.RegenerateOut)
 def regenerate(body: schemas.RegenerateIn, store: Store = Depends(get_store)):
+    if store.is_real:
+        raise HTTPException(status_code=409, detail="Real records cannot be generated. Switch to the synthetic test data first.")
     noise = min(body.noise, 0.8)  # M1's generator accepts 0 to 0.8
     return round_floats(store.regenerate(body.seed, body.companies, noise, body.records), 4)

@@ -2,3 +2,4 @@ dist
 coverage
 test-results
 package-lock.json
+src/mocks/explain.json

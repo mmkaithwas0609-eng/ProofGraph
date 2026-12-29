@@ -11,45 +11,145 @@ import Privacy from './pages/Privacy.jsx';
 import Leads from './pages/Leads.jsx';
 import Import from './pages/Import.jsx';
 import Roadmap from './pages/Roadmap.jsx';
+import { AlertsProvider, useAlerts } from './lib/alertsFeed.jsx';
+import Backdrop from './fx/Backdrop.jsx';
+import BrandMark from './fx/BrandMark.jsx';
+import MotionSwitch from './fx/MotionSwitch.jsx';
+import { startPointerLight } from './fx/pointerLight.js';
+import { useSession } from './lib/useSession.js';
+import DataBanner from './components/DataBanner.jsx';
 
 // The chart library is the heaviest part, so it loads only when Accuracy is opened.
 const Accuracy = lazy(() => import('./pages/Accuracy.jsx'));
+const Landing = lazy(() => import('./pages/Landing.jsx'));
+const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
+const Simulator = lazy(() => import('./pages/Simulator.jsx'));
+const SignIn = lazy(() => import('./pages/SignIn.jsx'));
+const Pipeline = lazy(() => import('./explain/Pipeline.jsx'));
+const GraphView = lazy(() => import('./explain/GraphView.jsx'));
+const ScoringLab = lazy(() => import('./explain/ScoringLab.jsx'));
+const ConfidenceLab = lazy(() => import('./explain/ConfidenceLab.jsx'));
+const Segments = lazy(() => import('./explain/Segments.jsx'));
+const Alerts = lazy(() => import('./explain/Alerts.jsx'));
+const LiveUpload = lazy(() => import('./explain/LiveUpload.jsx'));
+const Ask = lazy(() => import('./explain/Ask.jsx'));
+const ModelCompare = lazy(() => import('./explain/ModelCompare.jsx'));
 
 const MAIN = [
-  ['/', 'Search', 'search'],
+  ['/dashboard', 'Dashboard', 'dashboard'],
+  ['/search', 'Search', 'search'],
   ['/territory', 'Territory', 'territory'],
   ['/leads', 'Leads', 'leads'],
-  ['/accuracy', 'Accuracy', 'accuracy'],
+];
+const HOW = [
+  ['/how/ask', 'Ask', 'ask'],
+  ['/how/models', 'Model comparison', 'models'],
+  ['/how/pipeline', 'Pipeline', 'pipeline'],
+  ['/how/scoring', 'Scoring Lab', 'scoring'],
+  ['/how/confidence', 'Confidence Lab', 'confidence'],
+  ['/how/graph', 'Knowledge graph', 'graph'],
+  ['/how/segments', 'Segments', 'segments'],
+  ['/how/alerts', 'Alerts', 'alerts'],
+  ['/how/upload', 'Live upload', 'import'],
+  ['/simulator', 'Simulator', 'simulator'],
 ];
 const MORE = [
-  ['/import', 'Import', 'import'],
+  ['/accuracy', 'Accuracy', 'accuracy'],
   ['/review', 'Review queue', 'review'],
+  ['/import', 'Import', 'import'],
   ['/privacy', 'Privacy', 'privacy'],
   ['/roadmap', 'Roadmap', 'roadmap'],
 ];
+const GROUPS = [
+  ['Work', MAIN],
+  ['How it works', HOW],
+  ['Data', MORE],
+];
 
 function Links({ items }) {
+  const { alerts } = useAlerts();
   return items.map(([to, label, icon]) => (
-    <NavLink key={to} to={to} end={to === '/'}>
+    <NavLink key={to} to={to}>
       <Icon name={icon} />
       <span>{label}</span>
+      {to === '/how/alerts' && alerts.length > 0 && (
+        <b className="nav-count" aria-label={`${alerts.length} open`}>
+          {alerts.length}
+        </b>
+      )}
     </NavLink>
   ));
 }
 
+// Pops up on any screen the moment a new false merge is suspected.
+function AlertToast() {
+  const { fresh, dismiss } = useAlerts();
+  const { pathname } = useLocation();
+  const quiet = pathname === '/how/alerts' || pathname === '/how/upload'; // those screens already show it
+  useEffect(() => {
+    if (!fresh) return undefined;
+    if (quiet) dismiss();
+    const timer = setTimeout(dismiss, 9000);
+    return () => clearTimeout(timer);
+  }, [fresh, dismiss, quiet]);
+  if (!fresh || quiet) return null;
+  return (
+    <div className="toast" role="alert">
+      <div>
+        <strong>{fresh.alert.title}</strong>
+        <p>
+          {fresh.alert.account_name}
+          {fresh.more > 0 && ` and ${fresh.more} more`}
+        </p>
+      </div>
+      <Link className="btn btn-small" to="/how/alerts" onClick={dismiss}>
+        Decide
+      </Link>
+      <button type="button" className="toast-x" aria-label="Dismiss" onClick={dismiss}>
+        ×
+      </button>
+    </div>
+  );
+}
+
 export default function App() {
+  const { pathname } = useLocation();
+  useEffect(startPointerLight, []);
+  return (
+    <AlertsProvider>
+      <Backdrop />
+      {pathname === '/' ? (
+        <ErrorBoundary>
+          <Suspense fallback={<Loading />}>
+            <Landing />
+          </Suspense>
+        </ErrorBoundary>
+      ) : (
+        <Shell />
+      )}
+      <AlertToast />
+    </AlertsProvider>
+  );
+}
+
+function Shell() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [more, setMore] = useState(false);
   const [health, setHealth] = useState(null);
+  const session = useSession();
+  const { revision } = useAlerts();
 
   useEffect(() => {
     setMore(false);
     window.scrollTo?.(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
     const controller = new AbortController();
     api.health({ signal: controller.signal }).then(setHealth, () => !controller.signal.aborted && setHealth(null));
     return () => controller.abort();
-  }, [pathname]);
+  }, [pathname, revision]);
 
   // "/" jumps to the search box from any screen, for the live query.
   useEffect(() => {
@@ -57,11 +157,11 @@ export default function App() {
       if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.target.closest?.('input, textarea, select')) return;
       event.preventDefault();
-      const box = pathname === '/' && document.getElementById('q');
+      const box = pathname === '/search' && document.getElementById('q');
       if (box) {
         box.focus();
         box.select();
-      } else navigate('/');
+      } else navigate('/search');
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -71,8 +171,7 @@ export default function App() {
   const live = health?.source === 'live';
   let status = 'Connecting to the backend';
   if (demo) status = 'Demo data, no backend';
-  else if (live)
-    status = `Live: ${health.data.records ?? '?'} records, ${health.data.accounts ?? '?'} accounts, seed ${health.data.dataset_seed ?? '?'}`;
+  else if (live) status = `Live: ${health.data.records ?? '?'} records, ${health.data.accounts ?? '?'} accounts`;
   else if (health) status = 'Backend not reachable';
 
   return (
@@ -82,28 +181,47 @@ export default function App() {
       </a>
       <header className="top">
         <Link to="/" className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            ✓
-          </span>
+          <BrandMark />
           ProofGraph
         </Link>
         <p className={`status ${live ? 'is-live' : ''}`}>{status}</p>
+        <Link className="who-link" to="/signin">
+          {session ? session.user.name.split(' ')[0] : 'Sign in'}
+        </Link>
       </header>
 
       <nav className="side" aria-label="Main">
-        <Links items={MAIN} />
-        <Links items={MORE} />
+        {GROUPS.map(([title, items]) => (
+          <div key={title} className="side-group">
+            <p>{title}</p>
+            <Links items={items} />
+          </div>
+        ))}
+        <MotionSwitch />
         <p className="hint">
           Press <kbd>/</kbd> to search
         </p>
       </nav>
 
       <main id="main">
+        <DataBanner />
         <ErrorBoundary key={pathname}>
           <Suspense fallback={<Loading />}>
-            <div className="page">
+            <div className="page" key={pathname}>
               <Routes>
-                <Route path="/" element={<Search />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/search" element={<Search />} />
+                <Route path="/how/ask" element={<Ask />} />
+                <Route path="/how/models" element={<ModelCompare />} />
+                <Route path="/how/pipeline" element={<Pipeline />} />
+                <Route path="/how/scoring" element={<ScoringLab />} />
+                <Route path="/how/confidence" element={<ConfidenceLab />} />
+                <Route path="/how/graph" element={<GraphView />} />
+                <Route path="/how/segments" element={<Segments />} />
+                <Route path="/how/alerts" element={<Alerts />} />
+                <Route path="/how/upload" element={<LiveUpload />} />
+                <Route path="/simulator" element={<Simulator />} />
+                <Route path="/signin" element={<SignIn />} />
                 <Route path="/account" element={<Brief />} />
                 <Route path="/account/:id" element={<Brief />} />
                 <Route path="/territory" element={<Territory />} />
@@ -117,7 +235,7 @@ export default function App() {
                   path="*"
                   element={
                     <Empty title="Page not found">
-                      <Link className="btn" to="/">
+                      <Link className="btn" to="/search">
                         Go to search
                       </Link>
                     </Empty>
@@ -134,7 +252,7 @@ export default function App() {
         <button
           type="button"
           aria-expanded={more}
-          className={MORE.some(([to]) => to === pathname) ? 'active' : ''}
+          className={[...HOW, ...MORE].some(([to]) => to === pathname) ? 'active' : ''}
           onClick={() => setMore(!more)}
         >
           <Icon name="more" />
@@ -143,7 +261,13 @@ export default function App() {
       </nav>
       {more && (
         <nav className="sheet" aria-label="More screens" onKeyDown={(e) => e.key === 'Escape' && setMore(false)}>
-          <Links items={MORE} />
+          {GROUPS.slice(1).map(([title, items]) => (
+            <div key={title} className="side-group">
+              <p>{title}</p>
+              <Links items={items} />
+            </div>
+          ))}
+          <MotionSwitch />
         </nav>
       )}
     </div>

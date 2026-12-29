@@ -8,7 +8,13 @@ The routes live in api/, the app is built in app_factory.py, settings in setting
 """
 from __future__ import annotations
 
-from app_factory import create_app
+import os
 
-app = create_app()   # loads data/records.csv into data/proofgraph.db on first run, then resolves everything
+import settings  # noqa: F401  (reads backend/.env first, so it can choose another dataset)
+
+os.environ.setdefault("DATASET", "real")
+
+from app_factory import create_app  # noqa: E402
+
+app = create_app()   # loads the dataset into SQLite on first run, then resolves everything
 store = app.state.store

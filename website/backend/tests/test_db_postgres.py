@@ -1,4 +1,3 @@
-import pytest
 
 from db import PostgresConnection, connect, set_meta
 
@@ -58,9 +57,10 @@ def test_postgres_connection_translates_sqlite_placeholders_and_upserts_meta():
     assert raw.events == ["begin", "begin", "commit", "commit"]
 
 
-def test_vercel_requires_database_url(monkeypatch):
+def test_vercel_without_a_database_uses_the_temp_folder(monkeypatch, tmp_path):
     monkeypatch.setenv("VERCEL", "1")
     monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setattr("db.tempfile.gettempdir", lambda: str(tmp_path))
 
-    with pytest.raises(RuntimeError, match="DATABASE_URL"):
-        connect()
+    connect("demo600").close()
+    assert (tmp_path / "proofgraph" / "proofgraph_demo600.db").exists()

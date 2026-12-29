@@ -1,8 +1,33 @@
 import { useEffect, useState } from 'react';
 
-// False when the person asked their device for less motion, or there is no browser.
+// The "Pause motion" switch, remembered on this device.
+const PAUSE = 'proofgraph.motion';
+const CHANGED = 'proofgraph:motion';
+export const motionPaused = () => typeof document !== 'undefined' && document.documentElement.dataset.motion === 'off';
+export function setMotionPaused(paused) {
+  document.documentElement.dataset.motion = paused ? 'off' : 'on';
+  try {
+    window.localStorage.setItem(PAUSE, paused ? 'off' : 'on');
+  } catch {
+    /* storage blocked */
+  }
+  window.dispatchEvent(new Event(CHANGED));
+}
+export function onMotionChange(tell) {
+  window.addEventListener(CHANGED, tell);
+  return () => window.removeEventListener(CHANGED, tell);
+}
+if (typeof document !== 'undefined') {
+  try {
+    if (window.localStorage.getItem(PAUSE) === 'off') document.documentElement.dataset.motion = 'off';
+  } catch {
+    /* storage blocked */
+  }
+}
+
+// False when the person asked their device, or this site, for less motion, or there is no browser.
 export const motionOK = () =>
-  typeof window !== 'undefined' && !!window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  typeof window !== 'undefined' && !!window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !motionPaused();
 
 // Counts up to `value` once it arrives. Without motion it returns the value at once.
 export function useCountUp(value, duration = 800) {

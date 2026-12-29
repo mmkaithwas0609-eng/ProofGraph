@@ -6,10 +6,11 @@ tests can change them with monkeypatch.
 
 | Name                 | Default                 | Meaning                                          |
 | -------------------- | ----------------------- | ------------------------------------------------ |
-| DATASET              | full                    | full = 3,000 records, demo = small demo set      |
+| DATASET              | real (from main.py)     | real, demo600, full (3,000 records) or demo      |
 | PROOFGRAPH_DATA      | backend/data            | folder for CSVs and the SQLite file              |
 | DATABASE_URL         | (empty)                 | PostgreSQL URL; empty = SQLite                   |
 | ALLOWED_ORIGINS      | localhost:5173 + app    | comma-separated browser origins allowed by CORS  |
+| ALLOW_LAN            | 1                       | 1 = devices on the same Wi-Fi may call the API   |
 | DEFAULT_TENANT       | default                 | tenant used when a request names none            |
 | MAX_UPLOAD_MB        | 10                      | largest import file                              |
 | MAX_IMPORT_ROWS      | 20000                   | most rows in one import                          |
@@ -59,6 +60,14 @@ def _list(name: str, default: tuple[str, ...]) -> tuple[str, ...]:
     return tuple(x.strip() for x in raw.split(",") if x.strip())
 
 
+# Pages opened from a laptop on the local network (192.168.x.x, 10.x.x.x, 172.16-31.x.x)
+# on the website ports: lets another laptop or a phone on the same Wi-Fi open the site during a demo.
+LAN_ORIGIN_REGEX = (
+    r"^http://(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}"
+    r"|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}):(5173|4173)$"
+)
+
+
 @dataclass(frozen=True)
 class Settings:
     dataset: str
@@ -67,6 +76,7 @@ class Settings:
     default_tenant: str
     max_upload_mb: int
     max_import_rows: int
+    allow_lan: bool
 
 
 def get_settings() -> Settings:
@@ -77,4 +87,5 @@ def get_settings() -> Settings:
         default_tenant=os.environ.get("DEFAULT_TENANT", "default"),
         max_upload_mb=_int("MAX_UPLOAD_MB", 10),
         max_import_rows=_int("MAX_IMPORT_ROWS", 20000),
+        allow_lan=os.environ.get("ALLOW_LAN", "1") != "0",
     )

@@ -17,6 +17,7 @@ _TABLE = {
     "order": (0.95, 180.0, 365.0),
     "udyam": (0.85, 365.0, 730.0),
     "tender": (0.75, 30.0, 60.0),
+    "buyer": (0.75, 30.0, 60.0),   # a department named on GeM: same source and rules as its tenders
     "enquiry": (0.70, 120.0, 180.0),
     "session": (0.60, 7.0, 14.0),
     "job": (0.60, 45.0, 90.0),

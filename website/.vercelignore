@@ -1,0 +1,13 @@
+# Not needed by the hosted site
+.git
+.venv
+venv
+node_modules
+dist
+__pycache__
+.pytest_cache
+.ruff_cache
+*.db
+.env
+backend/tests
+docs

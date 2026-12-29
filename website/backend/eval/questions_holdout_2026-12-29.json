@@ -1,0 +1,184 @@
+[
+  {
+    "question": "Which company purchased stepper motor in Noida?",
+    "type": "purchase_city",
+    "expected_terms": [
+      "Shree Lakshmi Manufacturing Private Limited",
+      "stepper motor"
+    ],
+    "id": "H-001",
+    "gold_fact_ids": [
+      "F-001ae7e0"
+    ]
+  },
+  {
+    "question": "Which company purchased frame in Belagavi?",
+    "type": "purchase_city",
+    "expected_terms": [
+      "Ravi Automation Pvt Ltd",
+      "frame"
+    ],
+    "id": "H-002",
+    "gold_fact_ids": [
+      "F-00f7042b"
+    ]
+  },
+  {
+    "question": "Which company purchased proximity sensor in Ahmedabad?",
+    "type": "purchase_city",
+    "expected_terms": [
+      "Eagle Engineering Private Limited",
+      "proximity sensor"
+    ],
+    "id": "H-003",
+    "gold_fact_ids": [
+      "F-05e5322a"
+    ]
+  },
+  {
+    "question": "Give the GST registration number listed for Helios Robotics LLP.",
+    "type": "gstin",
+    "expected_terms": [
+      "Helios Robotics LLP",
+      "29JFVCP2596Z1ZZ"
+    ],
+    "id": "H-004",
+    "gold_fact_ids": [
+      "F-06cc5acf"
+    ]
+  },
+  {
+    "question": "Give the GST registration number listed for Orion Electronics Pvt Ltd.",
+    "type": "gstin",
+    "expected_terms": [
+      "Orion Electronics Pvt Ltd",
+      "27LDLCW5645Y1ZE"
+    ],
+    "id": "H-005",
+    "gold_fact_ids": [
+      "F-07036497"
+    ]
+  },
+  {
+    "question": "Give the GST registration number listed for Zenith UAV Systems LLP.",
+    "type": "gstin",
+    "expected_terms": [
+      "Zenith UAV Systems LLP",
+      "36MQQCR1673Y1ZR"
+    ],
+    "id": "H-006",
+    "gold_fact_ids": [
+      "F-075229ef"
+    ]
+  },
+  {
+    "question": "Which product did Kailash Manufacturing Pvt Ltd enquire about?",
+    "type": "enquiry",
+    "expected_terms": [
+      "Kailash Manufacturing Pvt Ltd",
+      "stepper motor"
+    ],
+    "id": "H-007",
+    "gold_fact_ids": [
+      "F-01532707"
+    ]
+  },
+  {
+    "question": "Which product did Narmada Automation Private Limited enquire about?",
+    "type": "enquiry",
+    "expected_terms": [
+      "Narmada Automation Private Limited",
+      "motor driver"
+    ],
+    "id": "H-008",
+    "gold_fact_ids": [
+      "F-08f83e9e"
+    ]
+  },
+  {
+    "question": "Name the tendered product for Aadhya Manufacturing Pvt Ltd.",
+    "type": "tender",
+    "expected_terms": [
+      "Aadhya Manufacturing Pvt Ltd",
+      "motor driver"
+    ],
+    "id": "H-009",
+    "gold_fact_ids": [
+      "F-06ce55d0"
+    ]
+  },
+  {
+    "question": "Name the tendered product for Zenith Robotics Limited.",
+    "type": "tender",
+    "expected_terms": [
+      "Zenith Robotics Limited",
+      "wheel encoder"
+    ],
+    "id": "H-010",
+    "gold_fact_ids": [
+      "F-16f32a6a"
+    ]
+  },
+  {
+    "question": "What role is listed for Kinetic Robotics Limited?",
+    "type": "hiring",
+    "expected_terms": [
+      "Kinetic Robotics Limited",
+      "wheel encoder"
+    ],
+    "id": "H-011",
+    "gold_fact_ids": [
+      "F-02bb5b0f"
+    ]
+  },
+  {
+    "question": "What role is listed for Madhav Electronics Private Limited?",
+    "type": "hiring",
+    "expected_terms": [
+      "Madhav Electronics Private Limited",
+      "ESC"
+    ],
+    "id": "H-012",
+    "gold_fact_ids": [
+      "F-1fb071e9"
+    ]
+  },
+  {
+    "question": "Which product listing did Sagar Manufacturing LLP view online?",
+    "type": "website_activity",
+    "expected_terms": [
+      "Sagar Manufacturing LLP",
+      "controller board"
+    ],
+    "id": "H-013",
+    "gold_fact_ids": [
+      "F-01462da7"
+    ]
+  },
+  {
+    "question": "What phone number is on file for Ira UAV Systems Pvt Ltd?",
+    "type": "phone",
+    "expected_terms": [
+      "Ira UAV Systems Pvt Ltd",
+      "6322768363"
+    ],
+    "id": "H-014",
+    "gold_fact_ids": [
+      "F-0130600a"
+    ]
+  },
+  {
+    "question": "How many days ago did Amrit Aerospace Pvt Ltd buy controller board?",
+    "type": "purchase_age",
+    "expected_terms": [
+      "Amrit Aerospace Pvt Ltd",
+      "controller board",
+      "308",
+      "days ago"
+    ],
+    "id": "H-015",
+    "gold_fact_ids": [
+      "F-07bbe02b"
+    ]
+  }
+]

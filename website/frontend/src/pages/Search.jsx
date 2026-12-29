@@ -4,6 +4,7 @@ import { api, usingMocks } from '../api.js';
 import { useRequest } from '../useRequest.js';
 import { cleanPin, isPin } from '../format.js';
 import { getRecents } from '../recents.js';
+import { useDataset } from '../lib/dataset.js';
 import StateBadge from '../components/StateBadge.jsx';
 import Converge from '../components/Converge.jsx';
 import { Empty, ErrorState, Loading, SourceNotice } from '../components/States.jsx';
@@ -21,7 +22,7 @@ function Suggestions() {
     <p className="chips">
       Try{' '}
       {two.map((name) => (
-        <Link key={name} className="chip" to={`/?q=${encodeURIComponent(name)}`}>
+        <Link key={name} className="chip" to={`/search?q=${encodeURIComponent(name)}`}>
           {name}
         </Link>
       ))}
@@ -58,6 +59,7 @@ export default function Search() {
   }
 
   const recents = getRecents();
+  const real = useDataset().used === 'real';
   return (
     <div className={`search-page ${q ? 'has-query' : ''}`}>
       <div className={q ? 'search-top' : 'hero'}>
@@ -85,13 +87,13 @@ export default function Search() {
         {!q && usingMocks() && (
           <p className="chips start">
             Try
-            <Link className="chip" to="/?q=Acme%20Robotics">
+            <Link className="chip" to="/search?q=Acme%20Robotics">
               Acme Robotics
             </Link>
             <Link className="chip" to="/territory?pin=560058">
               560058
             </Link>
-            <Link className="chip" to="/?q=29AAACA">
+            <Link className="chip" to="/search?q=29AAACA">
               29AAACA
             </Link>
           </p>
@@ -127,7 +129,11 @@ export default function Search() {
             <Empty title="No account matches">
               <p>Nothing matches “{data.query || q}”. Try fewer letters, or the first characters of a GSTIN such as 29AAACA.</p>
               <Suggestions />
-              <p className="muted small">All demo data is synthetic.</p>
+              <p className="muted small">
+                {real
+                  ? 'Real data covers drone, electronics, motor and battery companies in Bengaluru, and GeM buyers.'
+                  : 'This is synthetic test data.'}
+              </p>
             </Empty>
           )}
           {data && data.results.length > 0 && !error && (

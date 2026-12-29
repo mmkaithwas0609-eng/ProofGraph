@@ -21,4 +21,5 @@ export const RECORD_TYPES = {
   udyam: ['Udyam record', 'Udyam records'],
   tender: ['tender', 'tenders'],
   job: ['job post', 'job posts'],
+  buyer: ['government buyer', 'government buyers'],
 };

@@ -158,6 +158,12 @@ export default function Accuracy() {
               <strong>Example numbers, not measured results.</strong> Connect the backend to measure the real dataset.
             </p>
           )}
+          {data.measured_on && (
+            <p className="notice example">
+              <strong>Measured on the synthetic test set, not on the real companies.</strong> Accuracy needs an answer key, and no public
+              source says which real records belong together.
+            </p>
+          )}
           <p className="lead">{summarise(data)}</p>
           <div className="tiles">
             <MetricTile
@@ -215,7 +221,7 @@ export default function Accuracy() {
                     </>
                   ) : (
                     <td colSpan={2} className="muted">
-                      Not trained yet
+                      Not in use: see Learned in the Scoring Lab
                     </td>
                   )}
                 </tr>
@@ -235,7 +241,11 @@ export default function Accuracy() {
           <h2 className="section-title">Where it goes wrong</h2>
           {data.errors.length === 0 ? (
             <Empty title="No mistakes listed">
-              <p>The backend returned an empty error list for this dataset.</p>
+              <p>
+                {data.measured_on
+                  ? 'Switch to the synthetic test data to see each mistake.'
+                  : 'The backend returned an empty error list for this dataset.'}
+              </p>
             </Empty>
           ) : (
             <ul className="cards">
@@ -244,7 +254,7 @@ export default function Accuracy() {
               ))}
             </ul>
           )}
-          <Regenerate onDone={reload} />
+          {!data.measured_on && <Regenerate onDone={reload} />}
         </>
       )}
     </div>

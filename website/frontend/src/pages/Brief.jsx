@@ -8,6 +8,7 @@ import { useCountUp } from '../motion.js';
 import ClaimRow from '../components/ClaimRow.jsx';
 import Ring from '../components/Ring.jsx';
 import PitchCard from '../components/PitchCard.jsx';
+import VoiceBrief from '../components/VoiceBrief.jsx';
 import RecordStrip from '../components/RecordStrip.jsx';
 import StateBadge from '../components/StateBadge.jsx';
 import { Empty, ErrorState, Loading, SourceNotice } from '../components/States.jsx';
@@ -46,7 +47,7 @@ function NoAccount() {
   return (
     <Empty title="No account open">
       <p>Search for a company to open its brief.</p>
-      <Link className="btn" to="/">
+      <Link className="btn" to="/search">
         Go to search
       </Link>
       {recents.length > 0 && (
@@ -77,7 +78,7 @@ function BriefFor({ id }) {
     return (
       <Empty title="No account matches">
         <p>There is no account with the ID “{id}” in this dataset.</p>
-        <Link className="btn" to="/">
+        <Link className="btn" to="/search">
           Search again
         </Link>
       </Empty>
@@ -116,7 +117,12 @@ function BriefFor({ id }) {
       <div className="brief-grid">
         <aside className="brief-side">
           <PitchCard key={data.account_id} pitch={data.pitch} />
+          <VoiceBrief brief={data} />
           <RecordStrip merged={identity.merged} />
+          <p className="brief-more">
+            <Link to={`/how/graph?account=${data.account_id}`}>See the graph</Link>
+            <Link to={`/how/confidence?account=${data.account_id}`}>Check the confidence</Link>
+          </p>
         </aside>
         <div className="brief-main">
           <div className="ahead">

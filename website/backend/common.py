@@ -1,6 +1,16 @@
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
+
+
+@lru_cache(maxsize=1)
+def _real_pins():
+    """PINs that occur in the official Udyam download, written by build_real.py."""
+    try:
+        return json.loads((Path(__file__).resolve().parent / "data" / "real" / "pins.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 
 
 def normalise_name(name):
@@ -31,6 +41,9 @@ def pin_district(pin, allow_typo=True):
         return None
     if pin in data:
         return data[pin]
+    seen = _real_pins().get(pin)      # a genuine PIN is never "corrected" to a neighbour
+    if seen:
+        return seen
     if allow_typo:
         matches = [
             info

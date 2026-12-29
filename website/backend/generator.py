@@ -310,6 +310,8 @@ RECORDS_PER_COMPANY = 7.6  # average records per customer company, leads include
 DATASETS = {
     "full": {"seed": 10, "records": 3000, "noise": 0.35},
     "demo": {"seed": 10, "records": 300, "noise": 0.35},
+    # The finale demo: 600 records with planted cases (see PLANTED_CASES) for the "How it works" pages.
+    "demo600": {"seed": 10, "records": 600, "noise": 0.35, "companies": 82},
 }
 
 
@@ -419,15 +421,115 @@ def make_dataset(seed: int = 7, companies: int = 60, noise: float = 0.25,
     return records, truth
 
 
+# ------------------------------------------------------------------ planted demo cases
+
+def _planted(name: str, pan: str = "", phone: str = "", email: str = "", pin: str = "", place: tuple = ("", ""),
+             gstin: str = "", kind: str = "order", product: str = "motors", days: int = 30, ip: str = "") -> dict[str, Any]:
+    return {"record_type": kind, "company_name": name, "gstin": gstin, "pan": pan, "phone": phone, "email": email,
+            "email_domain": email.split("@")[-1] if "@" in email else "", "pin": pin, "district": place[0],
+            "state": place[1], "ip_address": ip, "product": product,
+            "interaction_date": (BASE_DATE - timedelta(days=days)).isoformat()}
+
+
+def _full_gstin(state_code: str, pan: str, entity: int = 1) -> str:
+    first_14 = f"{state_code}{pan}{entity}Z"
+    return first_14 + gstin_checksum(first_14)
+
+
+PUNE, KOCHI, CHENNAI = ("Pune", "Maharashtra"), ("Ernakulam", "Kerala"), ("Chennai", "Tamil Nadu")
+BENGALURU, HYDERABAD, MADURAI = ("Bengaluru Urban", "Karnataka"), ("Hyderabad", "Telangana"), ("Madurai", "Tamil Nadu")
+
+# case name -> (does it create a false merge?, [(true company id, record)])
+PLANTED_CASES: dict[str, tuple[bool, list[tuple[str, dict[str, Any]]]]] = {
+    # Three sister companies answer one family phone. Two of them never gave a GSTIN, so no PAN can block the join.
+    "sister_companies": (True, [
+        ("P01", _planted("Meridian Robotics Private Limited", "", "9820011223", "accounts@meridianrobotics.in", "411026",
+                         PUNE, _full_gstin("27", "AAKCM4471Q"), "gst", days=60)),
+        ("P02", _planted("Meridian Robotics Exports LLP", "", "9820011223", "sales@meridianexports.in", "411026", PUNE,
+                         product="LiDAR", days=35)),
+        ("P03", _planted("Meridian Robotics Spares Pvt Ltd", "", "9820011223", "sales@meridianspares.in", "411026", PUNE,
+                         product="battery pack", days=12)),
+    ]),
+    # A mobile number moved to a new firm in the same shared office, which also gives every tenant the same mail domain.
+    "reassigned_mobile_1": (True, [
+        ("P04", _planted("Coral Packaging Works", "", "9847055310", "coral@backwaterdesk.in", "682030", KOCHI,
+                         product="conveyor belt", days=340)),
+        ("P05", _planted("Hyderon Flight Labs", "", "9847055310", "hyderon@backwaterdesk.in", "682030", KOCHI,
+                         product="flight controller", days=9)),
+    ]),
+    "reassigned_mobile_2": (True, [
+        ("P06", _planted("Monsoon Fabrics", "", "9444071829", "monsoon@marinadesk.in", "600032", CHENNAI,
+                         product="proximity sensor", days=310)),
+        ("P07", _planted("Quadrix Avionics", "", "9444071829", "quadrix@marinadesk.in", "600032", CHENNAI,
+                         product="GPS module", days=15)),
+    ]),
+    # One legal company registered in three states: one PAN, three GSTINs. This merge is correct.
+    "three_states": (False, [
+        ("P08", _planted("Tridentra Automation Private Limited", "", "9880033441", "accounts@tridentra.in", "560058",
+                         BENGALURU, _full_gstin("29", "AAHCT2093K"), "gst", days=80)),
+        ("P08", _planted("Tridentra Automation Private Limited", "", "", "accounts@tridentra.in", "411057", PUNE,
+                         _full_gstin("27", "AAHCT2093K"), "gst", days=75)),
+        ("P08", _planted("Tridentra Automation Private Limited", "", "", "", "500081", HYDERABAD,
+                         _full_gstin("36", "AAHCT2093K"), "order", "PLC", 18)),
+    ]),
+    # The same company written in Hindi and in Kannada. The name cleaner reads neither, so the GSTIN joins them.
+    "hindi_spelling": (False, [
+        ("P09", _planted("Shaktivel Robotics Private Limited", "", "9890044552", "accounts@shaktivel.in", "411001", PUNE,
+                         _full_gstin("27", "AAMCS7710H"), "gst", days=50)),
+        ("P09", _planted("शक्तिवेल रोबोटिक्स", "", "9890044552", "", "411001", PUNE,
+                         _full_gstin("27", "AAMCS7710H"), "order", "wheel encoder", 25)),
+    ]),
+    "kannada_spelling": (False, [
+        ("P10", _planted("Kaverina Engineering LLP", "", "9900055663", "accounts@kaverina.in", "560073", BENGALURU,
+                         _full_gstin("29", "AAJCK5528R"), "gst", days=44)),
+        ("P10", _planted("ಕಾವೇರಿನ ಎಂಜಿನಿಯರಿಂಗ್", "", "9900055663", "", "560073", BENGALURU,
+                         _full_gstin("29", "AAJCK5528R"), "order", "stepper motor", 20)),
+    ]),
+    # The worked example of the Scoring Lab: same phone (+6) and name similarity 0.97 (+5), nothing else. z = 5, p = 0.993.
+    "name_typo": (False, [
+        ("P11", _planted("Nilgiri Conveyors Pvt Ltd", phone="9442066774", product="conveyor belt", days=28)),
+        ("P11", _planted("Nilgri Conveyors Pvt Ltd", phone="9442066774", email="nilgiri.conveyors@gmail.com",
+                         place=("", ""), kind="enquiry", product="HMI", days=6)),
+    ]),
+}
+
+
+def plant_cases(records: list[dict[str, Any]], truth: list[dict[str, str]], total: int) -> dict[str, list[str]]:
+    """Trim the end (public-record lead rows only) and append the planted cases, giving `total` rows.
+    Returns {case name: [record ids]}."""
+    planted = [(case, company, row) for case, (_, rows) in PLANTED_CASES.items() for company, row in rows]
+    keep = total - len(planted)
+    if len(records) < keep or any(t["company_id"].startswith("C") for t in truth[keep:]):
+        raise ValueError("the base dataset does not leave room for the planted cases")
+    del records[keep:], truth[keep:]
+    placed: dict[str, list[str]] = {}
+    for number, (case, company, row) in enumerate(planted, start=keep + 1):
+        rid = f"R{number:05d}"
+        records.append({"record_id": rid, **row, "source_id": f"SRC-{rid}"})
+        truth.append({"record_id": rid, "company_id": company})
+        placed.setdefault(case, []).append(rid)
+    return placed
+
+
+def make_named_dataset(name: str) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    """A preset dataset, planted cases included."""
+    preset = dataset_config(name)
+    if "companies" in preset:
+        records, truth = make_dataset(preset["seed"], preset["companies"], preset["noise"])
+        plant_cases(records, truth, preset["records"])
+        return records, truth
+    return make_dataset(preset["seed"], noise=preset["noise"], records_wanted=preset["records"])
+
+
 def write_csvs(records: list[dict[str, Any]], truth: list[dict[str, str]],
-               output_dir: str | Path) -> None:
+               output_dir: str | Path, suffix: str = "") -> None:
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    with (out / "records.csv").open("w", newline="", encoding="utf-8") as f:
+    with (out / f"records{suffix}.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=RECORD_FIELDS)
         writer.writeheader()
         writer.writerows(records)
-    with (out / "truth.csv").open("w", newline="", encoding="utf-8") as f:
+    with (out / f"truth{suffix}.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=TRUTH_FIELDS)
         writer.writeheader()
         writer.writerows(truth)
@@ -447,7 +549,11 @@ def main() -> None:
     if args.dataset:
         preset = dataset_config(args.dataset)
         args.seed, args.records, args.noise = preset["seed"], preset["records"], preset["noise"]
-    records, truth = make_dataset(args.seed, args.companies, args.noise, args.output, args.records)
+    if args.dataset == "demo600":
+        records, truth = make_named_dataset("demo600")
+        write_csvs(records, truth, args.output, "_demo600")
+    else:
+        records, truth = make_dataset(args.seed, args.companies, args.noise, args.output, args.records)
     valid_gstins = [r["gstin"] for r in records if r["gstin"]]
     invalid = [g for g in valid_gstins if not gst_check(g)]
     customers = len({t["company_id"] for t in truth if t["company_id"].startswith("C")})

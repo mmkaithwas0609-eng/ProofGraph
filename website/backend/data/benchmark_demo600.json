@@ -1,0 +1,59 @@
+{
+ "dataset": "demo600",
+ "metrics": {
+  "identity_records": 415,
+  "true_pairs": 672,
+  "proofgraph": {
+   "match_rate": 0.988095,
+   "false_merge_rate": 0.007474,
+   "tp": 664,
+   "fp": 5,
+   "fn": 8
+  },
+  "naive": {
+   "match_rate": 1.0,
+   "false_merge_rate": 0.571155,
+   "tp": 672,
+   "fp": 895,
+   "fn": 0
+  }
+ },
+ "learned": {
+  "intercept": -6.424219784894277,
+  "weights": {
+   "gstin": 3.8259976064239707,
+   "pan": 3.0467652065291517,
+   "login": 0.4424286586218915,
+   "exact_name": 5.373645145469179,
+   "phone": 1.8026175727550013,
+   "domain": 3.4281009104880296,
+   "name_96": 6.240630063476594,
+   "name_90": 2.8978799032482825,
+   "name_low": -3.5058062074983467,
+   "pin": 3.111579619972943,
+   "district": 2.9687776476640417
+  },
+  "seen": {
+   "gstin": 530,
+   "pan": 82,
+   "login": 4,
+   "exact_name": 579,
+   "phone": 660,
+   "domain": 567,
+   "name_96": 175,
+   "name_90": 70,
+   "name_low": 930,
+   "pin": 435,
+   "district": 687
+  },
+  "train_pairs": 2653,
+  "test": {
+   "pairs": 931,
+   "precision": 0.9976,
+   "recall": 0.9953,
+   "log_loss": 0.0144
+  },
+  "lambda": 0.1,
+  "rep_labels": 0
+ }
+}

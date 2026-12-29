@@ -17,6 +17,9 @@ class Health(BaseModel):
     records: int
     accounts: int
     dataset_seed: Optional[int]
+    dataset: Literal["real", "synthetic"] = "synthetic"
+    fallback_reason: str = ""
+    storage: Literal["kept", "temporary"] = "kept"
 
 
 class SearchHit(BaseModel):
@@ -122,6 +125,7 @@ class Metrics(BaseModel):
     proofgraph: Side
     naive: Side
     errors: list[MetricError]
+    measured_on: Optional[str] = None   # set when the numbers come from another dataset
 
 
 class ReviewRecord(BaseModel):

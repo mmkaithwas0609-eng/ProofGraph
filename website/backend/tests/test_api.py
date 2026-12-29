@@ -14,12 +14,18 @@ sys.path.insert(0, str(BACKEND))
 @pytest.fixture(scope="module")
 def client():
     tmp = Path(tempfile.mkdtemp()) / "data"
-    shutil.copytree(BACKEND / "data", tmp, ignore=shutil.ignore_patterns("proofgraph.db"))
-    os.environ["PROOFGRAPH_DATA"] = str(tmp)
+    shutil.copytree(BACKEND / "data", tmp, ignore=shutil.ignore_patterns("*.db*"))
+    before = {k: os.environ.get(k) for k in ("DATASET", "PROOFGRAPH_DATA")}
+    os.environ.update(DATASET="full", PROOFGRAPH_DATA=str(tmp))
     from fastapi.testclient import TestClient
     import main
     yield TestClient(main.app)
     shutil.rmtree(tmp.parent, ignore_errors=True)
+    for name, value in before.items():   # leave nothing behind for the next test file
+        if value is None:
+            os.environ.pop(name, None)
+        else:
+            os.environ[name] = value
 
 
 def first_account(client, q="nova"):
