@@ -1,5 +1,6 @@
 dist
+dev-dist
 coverage
 test-results
+android
 package-lock.json
-src/mocks/explain.json

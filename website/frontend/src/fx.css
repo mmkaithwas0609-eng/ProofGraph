@@ -1,0 +1,600 @@
+/* Website motion and colour, on top of theme.css. Everything here stops when the system asks
+   to reduce motion. */
+
+/* ---- A little lighter: brighter glows, a lifted base, a clearer grid */
+:root {
+  --paper: #0c0d15;
+  --sheet: rgb(20 22 34 / 0.78);
+  --ink-2: #b9b9c4;
+  --ink-3: #8a8a96;
+  --rule: rgb(255 255 255 / 0.12);
+  --glow-red: 255 70 85;
+}
+body::before {
+  background:
+    radial-gradient(56vw 50vh at 88% -6%, rgb(229 24 45 / 0.3), transparent 70%),
+    radial-gradient(50vw 48vh at 2% 104%, rgb(147 51 234 / 0.26), transparent 70%),
+    radial-gradient(34vw 34vh at 58% 108%, rgb(255 145 66 / 0.14), transparent 70%),
+    radial-gradient(40vw 36vh at 20% 10%, rgb(255 134 190 / 0.07), transparent 70%), linear-gradient(180deg, #11121c, #0b0c13 60%);
+}
+body::after {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+}
+.constellation {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.75;
+}
+.ledger,
+.how-block,
+.alert-card,
+.evidence-card,
+.review-pair,
+.analysis-tiles > div,
+.figures > div,
+.sample-button,
+.upload-history li,
+.evidence-note,
+.empty {
+  backdrop-filter: blur(10px);
+}
+
+/* ---- Colour: headings in a soft white-to-coral gradient; numbers warm */
+h1 {
+  background: linear-gradient(100deg, #ffffff 0%, #ffd6da 45%, #ff8a95 75%, #ffb36b 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heading-sheen 9s ease-in-out infinite alternate;
+}
+@keyframes heading-sheen {
+  to {
+    background-position: 100% 0;
+  }
+}
+.section-heading h2,
+.how-block h2,
+.analysis-h3 {
+  color: #fff;
+}
+.section-heading > span {
+  color: #ff9aa4;
+}
+.priority-score,
+.analysis-tiles dd,
+.figures dd,
+.review-confidence strong {
+  background: linear-gradient(180deg, #ffffff, #ffc2c8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.meta,
+.lede,
+.muted,
+small {
+  color: var(--ink-2);
+}
+.dateline {
+  color: #ff9aa4;
+}
+
+/* ---- Pages slide in; rows arrive one after another */
+.page {
+  animation: page-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+}
+.ledger > *,
+.trace > li,
+.analysis-rows > li,
+.how-block,
+.alert-card,
+.analysis-tiles > div,
+.figures > div {
+  animation: row-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.ledger > :nth-child(2),
+.analysis-tiles > :nth-child(2),
+.figures > :nth-child(2) {
+  animation-delay: 40ms;
+}
+.ledger > :nth-child(3),
+.analysis-tiles > :nth-child(3) {
+  animation-delay: 80ms;
+}
+.ledger > :nth-child(4),
+.analysis-tiles > :nth-child(4) {
+  animation-delay: 120ms;
+}
+.ledger > :nth-child(5) {
+  animation-delay: 160ms;
+}
+.ledger > :nth-child(6) {
+  animation-delay: 200ms;
+}
+.ledger > :nth-child(7) {
+  animation-delay: 240ms;
+}
+.ledger > :nth-child(8) {
+  animation-delay: 280ms;
+}
+.ledger > :nth-child(n + 9) {
+  animation-delay: 320ms;
+}
+.how-block:nth-of-type(2) {
+  animation-delay: 60ms;
+}
+.how-block:nth-of-type(3) {
+  animation-delay: 120ms;
+}
+.how-block:nth-of-type(4) {
+  animation-delay: 180ms;
+}
+.how-block:nth-of-type(n + 5) {
+  animation-delay: 240ms;
+}
+
+/* ---- A glow follows the pointer inside cards */
+.ledger-row,
+.how-block,
+.alert-card,
+.analysis-tiles > div,
+.figures > div,
+.sample-button,
+.evidence-card,
+.review-pair,
+.quiet-row,
+.next-visit {
+  position: relative;
+  isolation: isolate;
+}
+.ledger-row::before,
+.how-block::before,
+.alert-card::before,
+.analysis-tiles > div::before,
+.figures > div::before,
+.sample-button::before,
+.evidence-card::before,
+.quiet-row::before,
+.next-visit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, -500px) var(--my, -500px), rgb(var(--glow-red) / 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.ledger-row:hover::before,
+.how-block:hover::before,
+.alert-card:hover::before,
+.analysis-tiles > div:hover::before,
+.figures > div:hover::before,
+.sample-button:hover::before,
+.evidence-card:hover::before,
+.quiet-row:hover::before,
+.next-visit:hover::before {
+  opacity: 1;
+}
+.next-visit::before {
+  background: radial-gradient(360px circle at var(--mx, -500px) var(--my, -500px), rgb(255 255 255 / 0.22), transparent 55%);
+}
+
+/* ---- Hover: cards lift, rows slide, borders warm up */
+.how-block,
+.alert-card,
+.analysis-tiles > div,
+.figures > div,
+.sample-button,
+.quiet-row {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.how-block:hover,
+.alert-card:hover,
+.analysis-tiles > div:hover,
+.figures > div:hover,
+.sample-button:hover,
+.quiet-row:hover {
+  transform: translateY(-3px);
+  border-color: rgb(255 120 130 / 0.4);
+  box-shadow: 0 18px 40px -24px rgb(229 24 45 / 0.7);
+}
+.ledger-row {
+  transition:
+    background-color 0.2s,
+    padding-left 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ledger-row:hover {
+  padding-left: 22px;
+}
+.ledger-row:hover .row-chevron {
+  color: #ff8a95;
+  transform: translateX(3px);
+}
+.row-chevron {
+  transition:
+    transform 0.25s,
+    color 0.25s;
+}
+.ledger-row:hover .priority-score {
+  transform: scale(1.12);
+}
+.priority-score {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+/* ---- The red tile: tilts with the pointer, with a light sweep across it */
+.next-visit {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  background: linear-gradient(140deg, #e01a2e, #8d0a18 70%, #5a0712);
+  box-shadow:
+    0 24px 60px -26px rgb(229 24 45 / 0.95),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+.next-visit::after {
+  content: '';
+  position: absolute;
+  inset: -50% auto -50% -40%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.16), transparent);
+  transform: skewX(-18deg);
+  animation: sweep 5.5s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+@keyframes sweep {
+  0%,
+  70% {
+    left: -40%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+.next-visit .next-name {
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
+}
+.next-visit .next-open {
+  transition: transform 0.2s;
+}
+.next-visit:hover .next-open {
+  transform: translateX(4px);
+}
+
+/* ---- Alerts: the count breathes until it is dealt with */
+.tab-count,
+.alert-strip-count {
+  animation: breathe 2.2s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(229 24 45 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgb(229 24 45 / 0);
+  }
+}
+.alert-strip {
+  transition: transform 0.25s;
+}
+.alert-strip:hover {
+  transform: translateY(-2px);
+}
+
+/* ---- Sidebar: items slide, the active one glows */
+@media (min-width: 960px) {
+  .tabbar a {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      padding-left 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tabbar a:hover {
+    color: #fff;
+    padding-left: 18px;
+    background: rgb(255 255 255 / 0.05);
+  }
+  .tabbar a.active {
+    background: linear-gradient(90deg, rgb(229 24 45 / 0.28), rgb(229 24 45 / 0.06));
+    box-shadow:
+      inset 3px 0 0 #ff4655,
+      0 10px 30px -18px rgb(229 24 45 / 0.9);
+  }
+  .tabbar a .tab-icon {
+    transition: transform 0.25s cubic-bezier(0.34, 1.45, 0.5, 1);
+  }
+  .tabbar a:hover .tab-icon {
+    transform: scale(1.15) rotate(-6deg);
+  }
+}
+
+/* ---- Search: the box glows while you type; signal bars fill in */
+.search-form input:focus {
+  box-shadow:
+    0 0 0 4px rgb(229 24 45 / 0.2),
+    0 0 40px -8px rgb(229 24 45 / 0.6);
+}
+.signal-track > span {
+  animation: bar-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: left;
+}
+@keyframes bar-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+.btn,
+.search-form button {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after,
+.search-form button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.25), transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+.btn:hover::after,
+.search-form button:hover::after {
+  transform: translateX(120%);
+}
+
+/* ---- Merged rows: the joining line draws down the steps */
+.trace {
+  position: relative;
+}
+.trace-step {
+  background: linear-gradient(140deg, #e5182d, #8d0a18);
+  border-color: transparent;
+  box-shadow: 0 0 0 4px rgb(229 24 45 / 0.15);
+}
+.trace-how {
+  animation: row-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
+/* ---- Header: the colour thread runs a little brighter */
+.app-header::after {
+  opacity: 1;
+  height: 2px;
+}
+.logo-mark {
+  animation: seal-glow 3.5s ease-in-out infinite;
+}
+@keyframes seal-glow {
+  0%,
+  100% {
+    box-shadow: 0 6px 18px -8px rgb(200 16 46 / 0.8);
+  }
+  50% {
+    box-shadow: 0 0 24px 2px rgb(229 24 45 / 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .constellation {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- fill the whole window
+   The shell spans the full width; on wide screens each page uses two columns. */
+.graph-field {
+  opacity: 1;
+}
+@media (min-width: 960px) {
+  .app-shell {
+    max-width: none;
+    margin: 0;
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+  .app-header {
+    padding: 0 32px;
+  }
+  .screen {
+    max-width: none;
+    width: 100%;
+    padding: 36px clamp(28px, 4vw, 64px) 56px;
+  }
+  .lede {
+    max-width: 70ch;
+  }
+  .next-visit {
+    max-width: none;
+  }
+}
+@media (min-width: 1280px) {
+  /* Priority: greeting, alerts and the next visit on the left; the full list on the right */
+  .today {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    column-gap: clamp(28px, 3vw, 56px);
+    align-items: start;
+  }
+  .today > * {
+    grid-column: 1;
+  }
+  .today > .section-heading {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 4px;
+  }
+  .today > .priority-list {
+    grid-column: 2;
+    grid-row: 2 / span 12;
+    max-height: calc(100dvh - 210px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .today > .footnote {
+    grid-column: 2;
+    grid-row: 14;
+  }
+
+  /* Search: find on the left, upload and its analysis on the right */
+  .page > section:has(> .search-form) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    column-gap: clamp(28px, 3vw, 56px);
+    align-items: start;
+  }
+  .page > section:has(> .search-form) > * {
+    grid-column: 1;
+  }
+  .page > section:has(> .search-form) > .page-rule {
+    display: none;
+  }
+  .page > section:has(> .search-form) > .upload {
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    padding: 24px;
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sheet);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Customer: the brief on the left, merged rows on the right */
+  .page > article:has(.merge-trace) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(28px, 3vw, 56px);
+    align-items: start;
+  }
+  .page > article:has(.merge-trace) > * {
+    grid-column: 1;
+  }
+  .page > article:has(.merge-trace) > .merge-trace {
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    position: sticky;
+    top: 92px;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .page > article:has(.merge-trace) > .merge-trace .section-heading {
+    margin-top: 0;
+  }
+
+  /* Alerts and How it works: cards in a grid */
+  .alerts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  .alerts > :not(.alert-card) {
+    grid-column: 1 / -1;
+  }
+  .alerts .alert-card {
+    margin: 0;
+  }
+  .how {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  .how > h1,
+  .how > .lede {
+    grid-column: 1 / -1;
+  }
+  .how .how-block {
+    margin: 0;
+  }
+
+  /* Review and Settings read best a little narrower, centred in the space */
+  .page > section:has(> .review-progress),
+  .page > section:has(> .settings),
+  .page > section:has(.settings) {
+    max-width: 980px;
+  }
+}
+@media (min-width: 1700px) {
+  .how {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The page colour lives on <html> only: a coloured <body> would paint over the background
+   layers (glows, grid and the graph animation), which sit behind the page content. */
+html {
+  background: var(--paper);
+}
+body {
+  background: transparent;
+}
+
+/* Smooth on any laptop: cards use a near-solid colour instead of blurring the moving
+   background behind them (re-blurring every frame is what costs the most). */
+:root {
+  --sheet: rgb(18 19 30 / 0.92);
+}
+.ledger,
+.how-block,
+.alert-card,
+.evidence-card,
+.review-pair,
+.analysis-tiles > div,
+.figures > div,
+.sample-button,
+.upload-history li,
+.evidence-note,
+.empty,
+.tabbar,
+.page > section:has(> .search-form) > .upload {
+  backdrop-filter: none;
+}
+/* Text that sits straight on the background stays easy to read when nodes pass behind it */
+.lede,
+.dateline,
+.count-line,
+.footnote,
+.section-heading,
+.page h1,
+.brief-stage,
+.identity-hint {
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 0.9),
+    0 0 14px rgb(12 13 21 / 0.95);
+}
+.page h1 {
+  filter: drop-shadow(0 2px 10px rgb(12 13 21 / 0.9));
+  text-shadow: none;
+}

@@ -4,7 +4,7 @@ from __future__ import annotations
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from api import routes_core, routes_import
+from api import routes_core, routes_import, routes_rep
 from datasets import DatasetHub
 from db import Store, on_vercel
 from settings import LAN_ORIGIN_REGEX, get_settings
@@ -47,6 +47,7 @@ def create_app(store: Store | None = None) -> FastAPI:
     app.middleware_stack = None
     app.include_router(routes_explain.router, prefix="/api/v1", tags=["how it works"])
     app.include_router(routes_alerts.router, prefix="/api/v1", tags=["alerts"])
+    app.include_router(routes_rep.router, prefix="/api/v1", tags=["rep"])
     app.include_router(routes_live.router, prefix="/api/v1", tags=["live upload"])
     app.include_router(routes_simulate.router, prefix="/api/v1", tags=["simulator"])
     app.include_router(routes_auth.router, prefix="/api/v1", tags=["sign-in"])

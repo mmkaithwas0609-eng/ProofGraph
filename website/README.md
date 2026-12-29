@@ -2,53 +2,46 @@
 
 Team MARSZ · Code Red '26 · Think Robotics PS 01. Every customer fact, with its proof.
 
-The site opens on **real public data** and can switch to a synthetic test set. A line at the top of every page says which one is showing.
+The website answers three questions for a sales manager: **who should my reps approach next**, **can I trust this
+customer record**, and **how were its rows merged**.
 
-| Data | What it holds | Used for |
-|---|---|---|
-| **Real** (default) | 2,012 company registrations from the Udyam register (data.gov.in) and 116 drone bids from 22 GeM buyers | Search, leads, territory, graph, alerts, Ask |
-| **Synthetic** (`demo600`) | 600 invented records with a known answer key | Accuracy: 98.8% of true matches found, 0.75% wrong merges |
-
-Public sources hold no orders, GSTINs, phone numbers or emails, so the real view shows none. Accuracy cannot be measured on real
-companies, because nobody publishes an answer key for them.
-
-**If something fails:** real data cannot load → the backend serves synthetic data and says why. The backend is down → each page
-shows its built-in synthetic copy. No Ollama → Ask shows the closest records word for word.
-
-![Home screen](docs/screenshots/desktop-home.png)
-
-| Customer brief | Accuracy |
+| Page | What it is for |
 |---|---|
-| ![Brief](docs/screenshots/desktop-brief.png) | ![Accuracy](docs/screenshots/desktop-accuracy.png) |
+| **Priority** | Customers ranked by how recent and how important they are. The top 20 have their merges checked for false merges first, and each shows the result |
+| **Search** (find or upload) | Hybrid search in one pass: keyword (BM25 + GSTIN, PAN, phone, PIN) + meaning (names in any order) + spelling (character vectors), no language model, so it answers in milliseconds. Below it, upload a CSV, Excel or Tally file: every row's result (joined which customer, by which clue), that customer's priority, and the merge check, with **Excel and CSV downloads** |
+| **Customer** | The pitch, the merged rows in the order they joined with the clue that joined each one, and every fact with a confidence stamp |
+| **Alerts** | Suspected false merges with the two sides; Split or Keep |
+| **Review** | One doubtful pair at a time; each answer teaches the matcher |
+| **How it works** | The four rules (priority, search, merging, confidence) with live numbers from the server |
 
-## How it works (the glass box)
+It shares its design with the ProofGraph rep app: the dark look with red highlights, the same fonts, confidence badges and components.
 
-The site opens on a landing page. **Open the app** leads to the dashboard, and the menu group "How it works" shows
-every score being made, with live numbers from the same engine:
+![Priority](docs/screenshots/priority.png)
 
-| Page | What to show a judge |
+| Customer: merged rows | After an upload |
 |---|---|
-| Pipeline | One company through collect, clean, match, claims, show |
-| Scoring Lab | "Worked example": same phone + near-identical name, z = 5, p = 0.993, merge. Switch clues on and off; compare learned weights |
-| Confidence Lab | Drag a source's age and watch the confidence fall |
-| Knowledge graph | A live 3D scene. Replay shows the records joining link by link; Whole network shows every customer, click one to go inside |
-| Segments | Value, missing parts and alerts by city, build, stage or source |
-| Alerts | Three planted false merges. Split them and the false-merge rate falls from 0.75% to 0% |
-| Live upload | "Orders that raise alerts": 6 rows, 2 new alerts, counts before and after |
-| Simulator | Switch the false-merge guard off; run the benchmark on 15 datasets |
+| ![Customer](docs/screenshots/customer.png) | ![Upload analysis](docs/screenshots/upload-analysis.png) |
 
-An 8-minute order: Pipeline, Scoring Lab, Confidence Lab, Knowledge graph, Alerts (split one), Live upload, Segments,
-Simulator. **Live upload → Start the demo again** puts the data back afterwards.
-
-**Pause motion** (bottom of the menu) stops every animation, for a slow laptop or projector.
-
-Endpoints, formulas and design choices: [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md).
-
-**Which data loads?** Real data, from `backend/data/records_real.csv`. To start on another set, put `DATASET=demo600` or
-`DATASET=full` in `backend/.env`. Each set has its own database file.
+The site opens on **real public data** (2,012 Udyam registrations and 116 drone bids from 22 GeM buyers). Public sources hold
+no orders, GSTINs, phones or emails, so on real data the priority list is led by live tenders. To demo merges, false merges
+and orders, start on the synthetic 600-row set: put `DATASET=demo600` in `backend\.env`.
 
 **Refresh the real data:** download the Udyam list from https://www.data.gov.in/resource/list-msme-registered-units-under-udyam, then
 run `python build_real.py "C:\path\to\file.csv"` in `backend`.
+
+## API used by the website
+
+| Endpoint | What it returns |
+|---|---|
+| `GET /api/v1/priority` | Ranked customers with importance, recency and stage, and the merge check for the top 20 |
+| `GET /api/v1/find?q=` | Hybrid search results with the keyword, meaning and spelling scores and the time taken |
+| `GET /api/v1/account/{id}` | The customer brief: pitch and facts with confidence |
+| `GET /api/v1/account/{id}/merge` | Merged rows in joining order, each with the clues for and against |
+| `GET /api/v1/alerts`, `/alerts/stream` | Open false-merge alerts, live |
+| `POST /api/v1/import`, `/dataset/demo600` | Upload a file; put the starting data back |
+| `GET /api/v1/imports/{id}/analysis` (`.xlsx`, `.csv`) | What an upload did: every row's customer, clue, priority and merge check; as Excel or CSV |
+
+Formulas and design choices: [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md).
 
 ## Put it online (Vercel)
 
@@ -60,7 +53,7 @@ npx.cmd vercel --prod
 ```
 
 Accept the suggested answers. The last command prints the site's address. No settings or database are needed. On the hosted copy, uploads,
-labels and sign-ins are temporary, and Ask runs without a language model because Ollama only runs on a laptop.
+labels and alert decisions are temporary. Nothing needs a language model, so the hosted copy works the same as a laptop.
 
 ## Run on Windows (easiest)
 
@@ -142,31 +135,14 @@ every 3 seconds instead.
 
 Do not commit the database connection string or `.env.local`. Local development continues to use `backend/data/proofgraph.db`.
 
-## How the Ask page and Model Comparison work
-
-Ask reads scored claims from the active dataset, including rows uploaded during the session; the synthetic claims stub is test-only.
-W1's rules set confidence and state. Local keyword/vector search finds those facts, and the grounded answer keeps only cited, checked sentences.
-When Ollama is unavailable, Ask labels its real keyword-only results; a genuine backend failure is separately labeled saved demo data.
-Model Comparison shows saved benchmark reports from each laptop; no laptop reports are committed, so the table is empty until runs are saved.
-Run a benchmark on each laptop and keep both JSON reports in `backend/eval/benchmark_results`.
-**Local check (2026-12-29):** Ollama lists the required local models. On the unchanged 30-question set, the pre-fix baseline was hit@8 29/30, groundedness 40.2%, faithfulness 44.0%, and answer accuracy 8/30.
-After structured answers, Nomic task prefixes, and normalized grounding checks, it measured hit@8 28/30, groundedness 75.6%, faithfulness 69.6%, accuracy 19/30, and median 4.66 seconds.
-Seven answers used the separate “Direct from records” fallback; they are not counted as correct LLM answers.
-An untouched 15-question holdout, evaluated once after the fixes, measured hit@8 10/15, groundedness 73.3%, faithfulness 66.2%, accuracy 4/15, and median 4.25 seconds; it has no pre-fix score by design.
-The Simulator uses `/api/v1/simulate` in memory and does not change the loaded dataset; the nine How-it-works pages do not need that router.
-Sign-in is off by default (`REQUIRE_SIGN_IN=0` when unset). If enabled, Ask, benchmark runs, uploads, and alert decisions require login.
-The auth router manages signup, signin, signout, and sessions; judges can use the demo without an account under the default setting.
-
 ## Demo controls
 
 | Want | Do |
 |---|---|
 | Make the shipped dataset again | `cd backend` then `python generator.py --seed 10 --records 3000 --noise 0.35 --output data`, delete `data/proofgraph.db`, restart |
 | A different size or mess level | Same command with another `--records` (80–5000), `--seed` or `--noise` (0–0.8) |
-| Smaller dataset from the dashboard | Accuracy page → "Test on a new dataset" (uses companies, not records) |
 | Back to the shipped dataset | Delete `backend/data/proofgraph.db` and restart the backend |
-| Backend down during the demo | Browser console: `useMocks(true)`; undo with `useMocks(null)` |
-| Jump to search | Press `/` |
+| Backend down during the demo | Settings (gear) → Demo data: the site shows saved sample replies |
 
 `/api/dataset/regenerate` overwrites `backend/data/records.csv` and `truth.csv`. Commit them first if you want to keep them.
 
@@ -180,6 +156,7 @@ proofgraph/
 |   |-- schemas.py         M4  section 6 response shapes
 |   |-- db.py              M4  SQLite, M1 -> M2 record adapter, cached engine state
 |   |-- search.py          M4  search, account brief, territory, leads
+|   |-- rep.py                 priority list, hybrid search, merge trace
 |   |-- privacy.py         M4  find and erase a person, DPDP receipts
 |   |-- common.py          M2  name, PAN, PIN, GSTIN rules
 |   |-- resolver.py        M2  evidence points, staged merges, review queue
@@ -191,7 +168,7 @@ proofgraph/
 |   |-- mocks/             M4  one real response per endpoint
 |   |-- reports/           M1  audit and naive-baseline reports
 |   `-- tests/             each owner's tests + test_api.py (M4)
-`-- frontend/              M3  React + Vite dashboard (8 screens)
+`-- frontend/                  React + Vite website (6 pages), same design as the rep app
 ```
 
 See [INTEGRATION_REPORT_W1_W2.md](INTEGRATION_REPORT_W1_W2.md) for final integration checks; the original

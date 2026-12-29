@@ -99,3 +99,22 @@ Useful parts: `PageIntro`, `Formula`, `SourceTag`, `AccountPicker`, and the `sav
 
 If a call fails, the page shows `frontend/src/mocks/explain.json` with a "Showing saved demo data" notice. After changing
 an endpoint, start the backend on a fresh `demo600` database and run `node scripts/save-demo-replies.mjs` in `frontend/`.
+
+## Priority, hybrid search and merge trace (`backend/rep.py`)
+
+**Who to approach first** (`GET /api/v1/priority`):
+`priority = 100 × (0.45 × importance + 0.40 × recency + 0.15 × stage)`.
+Importance is the customer's spend percentile among all customers; buyers with no orders use their lead strength
+(live tenders, hiring, registered activity) scaled to 0–0.8. Recency is `0.5^(days since last activity / 30)`.
+Stage: tendering 1.0, evaluating 0.9, reorder due 0.7, active buyer 0.4, prospect 0.1.
+The top 20 are matched first: each one's merge goes through the false-merge rules before anyone else's, and the result
+(merge looks right, check the merge, possible false merge) is returned with it. Cached until the data changes.
+
+**Hybrid search** (`GET /api/v1/find`): `score = 0.45 × keyword + 0.25 × meaning + 0.30 × spelling`, one pass, no language model.
+Keyword is BM25 over every field of every row (an exact GSTIN, PAN, phone or PIN scores 1.0). Meaning is the best of a
+word-order-free name match and a word-by-word fuzzy match on normalised names. Spelling is the cosine between 2,048-dimension
+hashed character 3-gram vectors. The index is rebuilt once per change to the data; a search takes about 1–20 ms.
+
+**Merge trace** (`GET /api/v1/account/{id}/merge`): the customer's rows in joining order. The first row is the most reliable
+source; each next row is the one with the strongest link (Prim's algorithm on match probability) to the rows already joined,
+returned with the clues for and against that link. Activity rows (tenders, job posts, website visits) are listed separately.
